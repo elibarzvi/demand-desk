@@ -1,111 +1,111 @@
 {
-  "generatedAt": "2026-11-29T21:49:58.373Z",
-  "date": "2026-11-29",
-  "count": 47,
+  "generatedAt": "2026-11-30T02:47:19.185Z",
+  "date": "2026-11-30",
+  "count": 39,
   "alerts": [
     {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "type": "breakout",
       "severity": "high",
       "series": "fp.p90Price",
       "metric": "Fashionphile 90th-pct price",
       "brand": "Celine",
-      "value": 2350,
-      "z": -4.89,
+      "value": 2385,
+      "z": -4.22,
       "baseline": 2605,
-      "changePct": -9.79,
-      "message": "Celine Fashionphile 90th-pct price at 2350 is -9.79% vs its 82-day normal of 2605 (z=-4.89)."
+      "changePct": -8.45,
+      "message": "Celine Fashionphile 90th-pct price at 2385 is -8.45% vs its 83-day normal of 2605 (z=-4.22)."
     },
     {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "type": "breakout",
       "severity": "high",
       "series": "fp.medianPrice",
       "metric": "Fashionphile median price",
       "brand": "Hermès",
-      "value": 5605,
-      "z": -4.26,
+      "value": 5695,
+      "z": -3.62,
       "baseline": 6205,
-      "changePct": -9.67,
-      "message": "Hermès Fashionphile median price at 5605 is -9.67% vs its 95-day normal of 6205 (z=-4.26)."
+      "changePct": -8.22,
+      "message": "Hermès Fashionphile median price at 5695 is -8.22% vs its 96-day normal of 6205 (z=-3.62)."
     },
     {
-      "date": "2026-11-29",
-      "type": "breakout",
-      "severity": "high",
-      "series": "ebay.listings",
-      "metric": "eBay active listings",
-      "brand": "Goyard",
-      "value": 9284,
-      "z": 3.33,
-      "baseline": 8200,
-      "changePct": 13.22,
-      "message": "Goyard eBay active listings at 9284 is +13.22% vs its 115-day normal of 8200 (z=3.33)."
-    },
-    {
-      "date": "2026-11-29",
-      "type": "breakout",
-      "severity": "high",
-      "series": "fp.turnover",
-      "metric": "Daily sell-through %",
-      "brand": "Louis Vuitton",
-      "value": 4.46,
-      "z": 3.1,
-      "baseline": 2.69,
-      "changePct": 65.8,
-      "message": "Louis Vuitton Daily sell-through % at 4.46 is +65.8% vs its 94-day normal of 2.69 (z=3.1)."
-    },
-    {
-      "date": "2026-11-29",
-      "type": "breakout",
-      "severity": "high",
-      "series": "ebay.listings",
-      "metric": "eBay active listings",
-      "brand": "Dior",
-      "value": 133845,
-      "z": 3.1,
-      "baseline": 123097.5,
-      "changePct": 8.73,
-      "message": "Dior eBay active listings at 133845 is +8.73% vs its 115-day normal of 123097.5 (z=3.1)."
-    },
-    {
-      "date": "2026-11-29",
-      "type": "breakout",
-      "severity": "high",
-      "series": "fp.p90Price",
-      "metric": "Fashionphile 90th-pct price",
-      "brand": "The Row",
-      "value": 5995,
-      "z": 3.05,
-      "baseline": 5650,
-      "changePct": 6.11,
-      "message": "The Row Fashionphile 90th-pct price at 5995 is +6.11% vs its 95-day normal of 5650 (z=3.05)."
-    },
-    {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "type": "stale-source",
       "severity": "high",
       "series": "mirror",
       "brand": null,
-      "unchangedDays": 60,
+      "unchangedDays": 61,
       "lastChanged": "2026-09-30",
-      "message": "Source \"mirror\" has returned identical data for 60 consecutive days (last change 2026-09-30)."
+      "message": "Source \"mirror\" has returned identical data for 61 consecutive days (last change 2026-09-30)."
     },
     {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
+      "type": "breakout",
+      "severity": "medium",
+      "series": "ebay.listings",
+      "metric": "eBay active listings",
+      "brand": "Goyard",
+      "value": 9284,
+      "z": 2.84,
+      "baseline": 8231,
+      "changePct": 12.79,
+      "message": "Goyard eBay active listings at 9284 is +12.79% vs its 116-day normal of 8231 (z=2.84)."
+    },
+    {
+      "date": "2026-11-30",
+      "type": "breakout",
+      "severity": "medium",
+      "series": "ebay.listings",
+      "metric": "eBay active listings",
+      "brand": "Dior",
+      "value": 133959,
+      "z": 2.8,
+      "baseline": 123985.5,
+      "changePct": 8.04,
+      "message": "Dior eBay active listings at 133959 is +8.04% vs its 116-day normal of 123985.5 (z=2.8)."
+    },
+    {
+      "date": "2026-11-30",
+      "type": "breakout",
+      "severity": "medium",
+      "series": "trends.interest",
+      "metric": "Google Trends relative interest",
+      "brand": "Goyard",
+      "value": 0.356,
+      "z": 2.55,
+      "baseline": 0.28,
+      "changePct": 26.49,
+      "message": "Goyard Google Trends relative interest at 0.356 is +26.49% vs its 32-day normal of 0.28 (z=2.55)."
+    },
+    {
+      "date": "2026-11-30",
+      "type": "breakout",
+      "severity": "medium",
+      "series": "trends.interest",
+      "metric": "Google Trends relative interest",
+      "brand": "Hermès",
+      "value": 0.7705,
+      "z": -2.43,
+      "baseline": 0.94,
+      "changePct": -18.37,
+      "message": "Hermès Google Trends relative interest at 0.7705 is -18.37% vs its 32-day normal of 0.94 (z=-2.43)."
+    },
+    {
+      "date": "2026-11-30",
       "type": "breakout",
       "severity": "medium",
       "series": "trends.interest",
       "metric": "Google Trends relative interest",
       "brand": "Celine",
-      "value": 0.394,
-      "z": -2.63,
+      "value": 0.3814,
+      "z": -2.41,
       "baseline": 0.46,
-      "changePct": -15.05,
-      "message": "Celine Google Trends relative interest at 0.394 is -15.05% vs its 32-day normal of 0.46 (z=-2.63)."
+      "changePct": -17.9,
+      "message": "Celine Google Trends relative interest at 0.3814 is -17.9% vs its 32-day normal of 0.46 (z=-2.41)."
     },
     {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "type": "breakout",
       "severity": "medium",
       "series": "fp.medianPrice",
@@ -115,23 +115,23 @@
       "z": -2.39,
       "baseline": 2095,
       "changePct": -4.77,
-      "message": "Dior Fashionphile median price at 1995 is -4.77% vs its 95-day normal of 2095 (z=-2.39)."
+      "message": "Dior Fashionphile median price at 1995 is -4.77% vs its 96-day normal of 2095 (z=-2.39)."
     },
     {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "type": "breakout",
       "severity": "medium",
       "series": "fp.medianPrice",
       "metric": "Fashionphile median price",
       "brand": "Chanel",
-      "value": 3710,
-      "z": -2.37,
+      "value": 3720,
+      "z": -2.25,
       "baseline": 3895,
-      "changePct": -4.75,
-      "message": "Chanel Fashionphile median price at 3710 is -4.75% vs its 95-day normal of 3895 (z=-2.37)."
+      "changePct": -4.49,
+      "message": "Chanel Fashionphile median price at 3720 is -4.49% vs its 96-day normal of 3895 (z=-2.25)."
     },
     {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "type": "breakout",
       "severity": "medium",
       "series": "fp.medianPrice",
@@ -141,36 +141,23 @@
       "z": -2.21,
       "baseline": 1355,
       "changePct": -4.43,
-      "message": "Louis Vuitton Fashionphile median price at 1295 is -4.43% vs its 95-day normal of 1355 (z=-2.21)."
+      "message": "Louis Vuitton Fashionphile median price at 1295 is -4.43% vs its 96-day normal of 1355 (z=-2.21)."
     },
     {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "type": "breakout",
       "severity": "medium",
       "series": "trends.interest",
       "metric": "Google Trends relative interest",
-      "brand": "Goyard",
-      "value": 0.2273,
-      "z": -2.2,
-      "baseline": 0.29,
-      "changePct": -20.55,
-      "message": "Goyard Google Trends relative interest at 0.2273 is -20.55% vs its 32-day normal of 0.29 (z=-2.2)."
+      "brand": "Chanel",
+      "value": 2.3902,
+      "z": 2.04,
+      "baseline": 2.13,
+      "changePct": 12.12,
+      "message": "Chanel Google Trends relative interest at 2.3902 is +12.12% vs its 32-day normal of 2.13 (z=2.04)."
     },
     {
-      "date": "2026-11-29",
-      "type": "breakout",
-      "severity": "medium",
-      "series": "fp.medianPrice",
-      "metric": "Fashionphile median price",
-      "brand": "Bottega Veneta",
-      "value": 1405,
-      "z": -2.13,
-      "baseline": 1467.5,
-      "changePct": -4.26,
-      "message": "Bottega Veneta Fashionphile median price at 1405 is -4.26% vs its 82-day normal of 1467.5 (z=-2.13)."
-    },
-    {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "type": "stale-source",
       "severity": "medium",
       "series": "stockx_goyard",
@@ -180,7 +167,7 @@
       "message": "Source \"stockx_goyard\" has returned identical data for 3 consecutive days (last change 2026-10-09)."
     },
     {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "type": "stale-source",
       "severity": "medium",
       "series": "stockx_brands",
@@ -190,95 +177,29 @@
       "message": "Source \"stockx_brands\" has returned identical data for 3 consecutive days (last change 2026-10-09)."
     },
     {
-      "date": "2026-11-29",
-      "type": "weekly-move",
-      "severity": "medium",
-      "series": "fp.turnover",
-      "metric": "Daily sell-through %",
-      "brand": "Goyard",
-      "value": 7.07,
-      "wowPct": 32.89,
-      "message": "Goyard Daily sell-through % moved +32.89% in 7 days to 7.07."
-    },
-    {
-      "date": "2026-11-29",
-      "type": "weekly-move",
-      "severity": "medium",
-      "series": "fp.turnover",
-      "metric": "Daily sell-through %",
-      "brand": "Dior",
-      "value": 3.36,
-      "wowPct": -42.56,
-      "message": "Dior Daily sell-through % moved -42.56% in 7 days to 3.36."
-    },
-    {
-      "date": "2026-11-29",
-      "type": "weekly-move",
-      "severity": "medium",
-      "series": "fp.turnover",
-      "metric": "Daily sell-through %",
-      "brand": "Celine",
-      "value": 2.58,
-      "wowPct": -39.58,
-      "message": "Celine Daily sell-through % moved -39.58% in 7 days to 2.58."
-    },
-    {
-      "date": "2026-11-29",
-      "type": "weekly-move",
-      "severity": "medium",
-      "series": "fp.daysToSell",
-      "metric": "Median days to sell",
-      "brand": "Hermès",
-      "value": 35,
-      "wowPct": -31.37,
-      "message": "Hermès Median days to sell moved -31.37% in 7 days to 35."
-    },
-    {
-      "date": "2026-11-29",
-      "type": "weekly-move",
-      "severity": "medium",
-      "series": "fp.daysToSell",
-      "metric": "Median days to sell",
-      "brand": "Goyard",
-      "value": 65,
-      "wowPct": 44.44,
-      "message": "Goyard Median days to sell moved +44.44% in 7 days to 65."
-    },
-    {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "type": "weekly-move",
       "severity": "medium",
       "series": "fp.daysToSell",
       "metric": "Median days to sell",
       "brand": "The Row",
-      "value": 20,
-      "wowPct": -75,
-      "message": "The Row Median days to sell moved -75% in 7 days to 20."
+      "value": 21,
+      "wowPct": -57.14,
+      "message": "The Row Median days to sell moved -57.14% in 7 days to 21."
     },
     {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "type": "weekly-move",
       "severity": "medium",
       "series": "fp.daysToSell",
       "metric": "Median days to sell",
       "brand": "Cartier",
-      "value": 53,
-      "wowPct": 60.61,
-      "message": "Cartier Median days to sell moved +60.61% in 7 days to 53."
+      "value": 13,
+      "wowPct": -67.5,
+      "message": "Cartier Median days to sell moved -67.5% in 7 days to 13."
     },
     {
-      "date": "2026-11-29",
-      "type": "weekly-move",
-      "severity": "medium",
-      "series": "fp.daysToSell",
-      "metric": "Median days to sell",
-      "brand": "Bottega Veneta",
-      "value": 46,
-      "wowPct": 109.09,
-      "message": "Bottega Veneta Median days to sell moved +109.09% in 7 days to 46."
-    },
-    {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "type": "systemic",
       "severity": "medium",
       "series": "fp.listingsAll",
@@ -289,7 +210,7 @@
       "message": "Fashionphile listings (all categories) fell across 13 of 11 brands at once. A move that broad is usually a measurement or supply-side artifact rather than 13 separate market events."
     },
     {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "type": "systemic",
       "severity": "medium",
       "series": "fp.listings",
@@ -300,246 +221,235 @@
       "message": "Fashionphile listings (tracked segment) fell across 13 of 11 brands at once. A move that broad is usually a measurement or supply-side artifact rather than 13 separate market events."
     },
     {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
+      "type": "systemic",
+      "severity": "medium",
+      "series": "fp.turnover",
+      "brand": null,
+      "metric": "Daily sell-through %",
+      "affected": 17,
+      "of": 11,
+      "message": "Daily sell-through % rose across 17 of 11 brands at once. A move that broad is usually a measurement or supply-side artifact rather than 17 separate market events."
+    },
+    {
+      "date": "2026-11-30",
       "type": "streak",
       "severity": "low",
       "series": "fp.listingsAll",
       "metric": "Fashionphile listings (all categories)",
       "brand": "Hermès",
-      "value": 2168,
-      "streak": -4,
-      "message": "Hermès Fashionphile listings (all categories) has fallen 4 days straight to 2168."
+      "value": 2138,
+      "streak": -5,
+      "message": "Hermès Fashionphile listings (all categories) has fallen 5 days straight to 2138."
     },
     {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "type": "streak",
       "severity": "low",
       "series": "fp.listingsAll",
       "metric": "Fashionphile listings (all categories)",
       "brand": "Chanel",
-      "value": 4579,
-      "streak": -4,
-      "message": "Chanel Fashionphile listings (all categories) has fallen 4 days straight to 4579."
+      "value": 4526,
+      "streak": -5,
+      "message": "Chanel Fashionphile listings (all categories) has fallen 5 days straight to 4526."
     },
     {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "type": "streak",
       "severity": "low",
       "series": "fp.listingsAll",
       "metric": "Fashionphile listings (all categories)",
       "brand": "Louis Vuitton",
-      "value": 7348,
-      "streak": -4,
-      "message": "Louis Vuitton Fashionphile listings (all categories) has fallen 4 days straight to 7348."
+      "value": 7230,
+      "streak": -5,
+      "message": "Louis Vuitton Fashionphile listings (all categories) has fallen 5 days straight to 7230."
     },
     {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "type": "streak",
       "severity": "low",
       "series": "fp.listingsAll",
       "metric": "Fashionphile listings (all categories)",
       "brand": "Dior",
-      "value": 1023,
-      "streak": -4,
-      "message": "Dior Fashionphile listings (all categories) has fallen 4 days straight to 1023."
+      "value": 1006,
+      "streak": -5,
+      "message": "Dior Fashionphile listings (all categories) has fallen 5 days straight to 1006."
     },
     {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "type": "streak",
       "severity": "low",
       "series": "fp.listingsAll",
       "metric": "Fashionphile listings (all categories)",
       "brand": "Cartier",
-      "value": 354,
-      "streak": -4,
-      "message": "Cartier Fashionphile listings (all categories) has fallen 4 days straight to 354."
+      "value": 343,
+      "streak": -5,
+      "message": "Cartier Fashionphile listings (all categories) has fallen 5 days straight to 343."
     },
     {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "type": "streak",
       "severity": "low",
       "series": "fp.listingsAll",
       "metric": "Fashionphile listings (all categories)",
       "brand": "Prada",
-      "value": 668,
-      "streak": -4,
-      "message": "Prada Fashionphile listings (all categories) has fallen 4 days straight to 668."
+      "value": 661,
+      "streak": -5,
+      "message": "Prada Fashionphile listings (all categories) has fallen 5 days straight to 661."
     },
     {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "type": "streak",
       "severity": "low",
       "series": "fp.listingsAll",
       "metric": "Fashionphile listings (all categories)",
       "brand": "Bottega Veneta",
-      "value": 598,
-      "streak": -4,
-      "message": "Bottega Veneta Fashionphile listings (all categories) has fallen 4 days straight to 598."
+      "value": 595,
+      "streak": -5,
+      "message": "Bottega Veneta Fashionphile listings (all categories) has fallen 5 days straight to 595."
     },
     {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "type": "streak",
       "severity": "low",
       "series": "fp.listingsAll",
       "metric": "Fashionphile listings (all categories)",
       "brand": "Celine",
-      "value": 600,
-      "streak": -4,
-      "message": "Celine Fashionphile listings (all categories) has fallen 4 days straight to 600."
+      "value": 592,
+      "streak": -5,
+      "message": "Celine Fashionphile listings (all categories) has fallen 5 days straight to 592."
     },
     {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "type": "streak",
       "severity": "low",
       "series": "fp.listings",
       "metric": "Fashionphile listings (tracked segment)",
       "brand": "Hermès",
-      "value": 1136,
-      "streak": -4,
-      "message": "Hermès Fashionphile listings (tracked segment) has fallen 4 days straight to 1136."
+      "value": 1126,
+      "streak": -5,
+      "message": "Hermès Fashionphile listings (tracked segment) has fallen 5 days straight to 1126."
     },
     {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "type": "streak",
       "severity": "low",
       "series": "fp.listings",
       "metric": "Fashionphile listings (tracked segment)",
       "brand": "Chanel",
-      "value": 2746,
-      "streak": -4,
-      "message": "Chanel Fashionphile listings (tracked segment) has fallen 4 days straight to 2746."
+      "value": 2712,
+      "streak": -5,
+      "message": "Chanel Fashionphile listings (tracked segment) has fallen 5 days straight to 2712."
     },
     {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "type": "streak",
       "severity": "low",
       "series": "fp.listings",
       "metric": "Fashionphile listings (tracked segment)",
       "brand": "Louis Vuitton",
-      "value": 5488,
-      "streak": -4,
-      "message": "Louis Vuitton Fashionphile listings (tracked segment) has fallen 4 days straight to 5488."
+      "value": 5404,
+      "streak": -5,
+      "message": "Louis Vuitton Fashionphile listings (tracked segment) has fallen 5 days straight to 5404."
     },
     {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "type": "streak",
       "severity": "low",
       "series": "fp.listings",
       "metric": "Fashionphile listings (tracked segment)",
       "brand": "Goyard",
-      "value": 212,
-      "streak": -4,
-      "message": "Goyard Fashionphile listings (tracked segment) has fallen 4 days straight to 212."
+      "value": 207,
+      "streak": -5,
+      "message": "Goyard Fashionphile listings (tracked segment) has fallen 5 days straight to 207."
     },
     {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "type": "streak",
       "severity": "low",
       "series": "fp.listings",
       "metric": "Fashionphile listings (tracked segment)",
       "brand": "Dior",
-      "value": 695,
-      "streak": -4,
-      "message": "Dior Fashionphile listings (tracked segment) has fallen 4 days straight to 695."
+      "value": 681,
+      "streak": -5,
+      "message": "Dior Fashionphile listings (tracked segment) has fallen 5 days straight to 681."
     },
     {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "type": "streak",
       "severity": "low",
       "series": "fp.listings",
       "metric": "Fashionphile listings (tracked segment)",
       "brand": "Cartier",
-      "value": 300,
-      "streak": -4,
-      "message": "Cartier Fashionphile listings (tracked segment) has fallen 4 days straight to 300."
+      "value": 289,
+      "streak": -5,
+      "message": "Cartier Fashionphile listings (tracked segment) has fallen 5 days straight to 289."
     },
     {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "type": "streak",
       "severity": "low",
       "series": "fp.listings",
       "metric": "Fashionphile listings (tracked segment)",
       "brand": "Prada",
-      "value": 485,
-      "streak": -4,
-      "message": "Prada Fashionphile listings (tracked segment) has fallen 4 days straight to 485."
+      "value": 483,
+      "streak": -5,
+      "message": "Prada Fashionphile listings (tracked segment) has fallen 5 days straight to 483."
     },
     {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "type": "streak",
       "severity": "low",
       "series": "fp.listings",
       "metric": "Fashionphile listings (tracked segment)",
       "brand": "Bottega Veneta",
-      "value": 496,
-      "streak": -4,
-      "message": "Bottega Veneta Fashionphile listings (tracked segment) has fallen 4 days straight to 496."
+      "value": 494,
+      "streak": -5,
+      "message": "Bottega Veneta Fashionphile listings (tracked segment) has fallen 5 days straight to 494."
     },
     {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "type": "streak",
       "severity": "low",
       "series": "fp.listings",
       "metric": "Fashionphile listings (tracked segment)",
       "brand": "Celine",
-      "value": 492,
-      "streak": -4,
-      "message": "Celine Fashionphile listings (tracked segment) has fallen 4 days straight to 492."
+      "value": 483,
+      "streak": -5,
+      "message": "Celine Fashionphile listings (tracked segment) has fallen 5 days straight to 483."
     },
     {
-      "date": "2026-11-29",
-      "type": "weekly-move",
-      "severity": "low",
-      "series": "fp.turnover",
-      "metric": "Daily sell-through %",
-      "brand": "Hermès",
-      "value": 5.51,
-      "wowPct": -16.01,
-      "message": "Hermès Daily sell-through % moved -16.01% in 7 days to 5.51."
-    },
-    {
-      "date": "2026-11-29",
-      "type": "weekly-move",
-      "severity": "low",
-      "series": "fp.turnover",
-      "metric": "Daily sell-through %",
-      "brand": "Bottega Veneta",
-      "value": 4.48,
-      "wowPct": 15.76,
-      "message": "Bottega Veneta Daily sell-through % moved +15.76% in 7 days to 4.48."
-    },
-    {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "type": "weekly-move",
       "severity": "low",
       "series": "fp.daysToSell",
       "metric": "Median days to sell",
-      "brand": "Chanel",
-      "value": 53,
-      "wowPct": 15.22,
-      "message": "Chanel Median days to sell moved +15.22% in 7 days to 53."
+      "brand": "Goyard",
+      "value": 39,
+      "wowPct": -17.02,
+      "message": "Goyard Median days to sell moved -17.02% in 7 days to 39."
     },
     {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "type": "weekly-move",
       "severity": "low",
       "series": "fp.daysToSell",
       "metric": "Median days to sell",
-      "brand": "Prada",
-      "value": 31,
-      "wowPct": -18.42,
-      "message": "Prada Median days to sell moved -18.42% in 7 days to 31."
+      "brand": "Dior",
+      "value": 48,
+      "wowPct": -18.64,
+      "message": "Dior Median days to sell moved -18.64% in 7 days to 48."
     },
     {
-      "date": "2026-11-29",
+      "date": "2026-11-30",
       "type": "weekly-move",
       "severity": "low",
       "series": "fp.daysToSell",
       "metric": "Median days to sell",
       "brand": "Celine",
-      "value": 71,
-      "wowPct": 18.33,
-      "message": "Celine Median days to sell moved +18.33% in 7 days to 71."
+      "value": 67,
+      "wowPct": -17.28,
+      "message": "Celine Median days to sell moved -17.28% in 7 days to 67."
     }
   ]
 }
