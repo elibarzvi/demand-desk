@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-02T05:49:34.663Z",
+  "generatedAt": "2026-12-02T12:34:25.347Z",
   "date": "2026-12-02",
-  "count": 26,
+  "count": 27,
   "alerts": [
     {
       "date": "2026-12-02",
@@ -33,19 +33,6 @@
       "date": "2026-12-02",
       "type": "breakout",
       "severity": "high",
-      "series": "trends.interest",
-      "metric": "Google Trends relative interest",
-      "brand": "Cartier",
-      "value": 0.7466,
-      "z": -3.74,
-      "baseline": 0.89,
-      "changePct": -15.83,
-      "message": "Cartier Google Trends relative interest at 0.7466 is -15.83% vs its 31-day normal of 0.89 (z=-3.74)."
-    },
-    {
-      "date": "2026-12-02",
-      "type": "breakout",
-      "severity": "high",
       "series": "fp.p90Price",
       "metric": "Fashionphile 90th-pct price",
       "brand": "Celine",
@@ -59,14 +46,40 @@
       "date": "2026-12-02",
       "type": "breakout",
       "severity": "high",
+      "series": "trends.interest",
+      "metric": "Google Trends relative interest",
+      "brand": "Celine",
+      "value": 0.3743,
+      "z": -3.08,
+      "baseline": 0.47,
+      "changePct": -21.16,
+      "message": "Celine Google Trends relative interest at 0.3743 is -21.16% vs its 31-day normal of 0.47 (z=-3.08)."
+    },
+    {
+      "date": "2026-12-02",
+      "type": "breakout",
+      "severity": "high",
+      "series": "trends.interest",
+      "metric": "Google Trends relative interest",
+      "brand": "Cartier",
+      "value": 0.7684,
+      "z": -3.05,
+      "baseline": 0.88,
+      "changePct": -12.32,
+      "message": "Cartier Google Trends relative interest at 0.7684 is -12.32% vs its 31-day normal of 0.88 (z=-3.05)."
+    },
+    {
+      "date": "2026-12-02",
+      "type": "breakout",
+      "severity": "high",
       "series": "ebay.listings",
       "metric": "eBay active listings",
       "brand": "Goyard",
-      "value": 9374,
-      "z": 3,
+      "value": 9382,
+      "z": 3.03,
       "baseline": 8233.5,
-      "changePct": 13.85,
-      "message": "Goyard eBay active listings at 9374 is +13.85% vs its 118-day normal of 8233.5 (z=3)."
+      "changePct": 13.95,
+      "message": "Goyard eBay active listings at 9382 is +13.95% vs its 118-day normal of 8233.5 (z=3.03)."
     },
     {
       "date": "2026-12-02",
@@ -95,27 +108,14 @@
       "date": "2026-12-02",
       "type": "breakout",
       "severity": "medium",
-      "series": "trends.interest",
-      "metric": "Google Trends relative interest",
-      "brand": "Celine",
-      "value": 0.3733,
-      "z": -2.24,
-      "baseline": 0.47,
-      "changePct": -19.77,
-      "message": "Celine Google Trends relative interest at 0.3733 is -19.77% vs its 31-day normal of 0.47 (z=-2.24)."
-    },
-    {
-      "date": "2026-12-02",
-      "type": "breakout",
-      "severity": "medium",
       "series": "fp.medianPrice",
       "metric": "Fashionphile median price",
       "brand": "Chanel",
-      "value": 3725,
-      "z": -2.12,
+      "value": 3730,
+      "z": -2.06,
       "baseline": 3890,
-      "changePct": -4.24,
-      "message": "Chanel Fashionphile median price at 3725 is -4.24% vs its 98-day normal of 3890 (z=-2.12)."
+      "changePct": -4.11,
+      "message": "Chanel Fashionphile median price at 3730 is -4.11% vs its 98-day normal of 3890 (z=-2.06)."
     },
     {
       "date": "2026-12-02",
@@ -177,6 +177,17 @@
       "severity": "medium",
       "series": "fp.daysToSell",
       "metric": "Median days to sell",
+      "brand": "Dior",
+      "value": 38,
+      "wowPct": 31.03,
+      "message": "Dior Median days to sell moved +31.03% in 7 days to 38."
+    },
+    {
+      "date": "2026-12-02",
+      "type": "weekly-move",
+      "severity": "medium",
+      "series": "fp.daysToSell",
+      "metric": "Median days to sell",
       "brand": "The Row",
       "value": 13,
       "wowPct": -80.88,
@@ -189,9 +200,9 @@
       "series": "fp.daysToSell",
       "metric": "Median days to sell",
       "brand": "Cartier",
-      "value": 29,
-      "wowPct": 52.63,
-      "message": "Cartier Median days to sell moved +52.63% in 7 days to 29."
+      "value": 38,
+      "wowPct": 100,
+      "message": "Cartier Median days to sell moved +100% in 7 days to 38."
     },
     {
       "date": "2026-12-02",
@@ -211,9 +222,9 @@
       "series": "fp.daysToSell",
       "metric": "Median days to sell",
       "brand": "Bottega Veneta",
-      "value": 10,
-      "wowPct": -80.39,
-      "message": "Bottega Veneta Median days to sell moved -80.39% in 7 days to 10."
+      "value": 12,
+      "wowPct": -76.47,
+      "message": "Bottega Veneta Median days to sell moved -76.47% in 7 days to 12."
     },
     {
       "date": "2026-12-02",
@@ -233,9 +244,9 @@
       "series": "fp.listings",
       "brand": null,
       "metric": "Fashionphile listings (tracked segment)",
-      "affected": 17,
+      "affected": 16,
       "of": 11,
-      "message": "Fashionphile listings (tracked segment) fell across 17 of 11 brands at once. A move that broad is usually a measurement or supply-side artifact rather than 17 separate market events."
+      "message": "Fashionphile listings (tracked segment) fell across 16 of 11 brands at once. A move that broad is usually a measurement or supply-side artifact rather than 16 separate market events."
     },
     {
       "date": "2026-12-02",
@@ -255,9 +266,9 @@
       "series": "fp.listingsAll",
       "metric": "Fashionphile listings (all categories)",
       "brand": "Goyard",
-      "value": 249,
+      "value": 248,
       "streak": -5,
-      "message": "Goyard Fashionphile listings (all categories) has fallen 5 days straight to 249."
+      "message": "Goyard Fashionphile listings (all categories) has fallen 5 days straight to 248."
     },
     {
       "date": "2026-12-02",
@@ -288,20 +299,20 @@
       "series": "fp.listings",
       "metric": "Fashionphile listings (tracked segment)",
       "brand": "Cartier",
-      "value": 255,
+      "value": 254,
       "streak": -7,
-      "message": "Cartier Fashionphile listings (tracked segment) has fallen 7 days straight to 255."
+      "message": "Cartier Fashionphile listings (tracked segment) has fallen 7 days straight to 254."
     },
     {
       "date": "2026-12-02",
-      "type": "weekly-move",
+      "type": "streak",
       "severity": "low",
-      "series": "fp.daysToSell",
-      "metric": "Median days to sell",
-      "brand": "Hermès",
-      "value": 39,
-      "wowPct": -15.22,
-      "message": "Hermès Median days to sell moved -15.22% in 7 days to 39."
+      "series": "trends.interest",
+      "metric": "Google Trends relative interest",
+      "brand": "Rolex",
+      "value": 1.4872,
+      "streak": 5,
+      "message": "Rolex Google Trends relative interest has risen 5 days straight to 1.4872."
     }
   ]
 }
