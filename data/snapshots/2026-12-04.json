@@ -1,12 +1,16 @@
 {
   "date": "2026-12-04",
-  "capturedAt": "2026-12-04T10:43:03.183Z",
+  "capturedAt": "2026-12-04T17:02:32.878Z",
   "capture": {
     "method": "scrape",
     "errors": [
       {
+        "source": "mygemma",
+        "error": "not diffed, implausible counts: Cartier: absent from this capture; Prada: absent from this capture"
+      },
+      {
         "source": "rebag",
-        "error": "not diffed, implausible counts: Cartier: absent from this capture; Prada: absent from this capture; Louis Vuitton: absent from this capture; Goyard: absent from this capture; Bottega Veneta: absent from this capture"
+        "error": "not diffed, implausible counts: Celine: absent from this capture; Louis Vuitton: absent from this capture; Goyard: absent from this capture; Bottega Veneta: absent from this capture"
       }
     ],
     "freshness": {
@@ -16,27 +20,27 @@
         "lastChanged": "2026-09-30"
       },
       "fashionphile": {
-        "fingerprint": "8d252ba27de9",
+        "fingerprint": "34621c782b83",
         "unchangedDays": 0,
         "lastChanged": "2026-12-04"
       },
       "fp_sell_through": {
-        "fingerprint": "fbad09ba39f8",
+        "fingerprint": "940a73a524bc",
         "unchangedDays": 0,
         "lastChanged": "2026-12-04"
       },
       "mygemma": {
-        "fingerprint": "655c5659c537",
+        "fingerprint": "97d43dd436aa",
         "unchangedDays": 0,
         "lastChanged": "2026-12-04"
       },
       "rebag": {
-        "fingerprint": "d169764ed6b7",
+        "fingerprint": "695ebbc75929",
         "unchangedDays": 0,
         "lastChanged": "2026-12-04"
       },
       "ebay": {
-        "fingerprint": "654fba29c6a3",
+        "fingerprint": "da0573669637",
         "unchangedDays": 0,
         "lastChanged": "2026-12-04"
       },
@@ -46,7 +50,7 @@
         "lastChanged": "2026-11-16"
       },
       "google_trends": {
-        "fingerprint": "8dbf689cc9b5",
+        "fingerprint": "0c2c75d5fc79",
         "unchangedDays": 0,
         "lastChanged": "2026-12-04"
       },
@@ -307,22 +311,22 @@
         {
           "brand": "Hermès",
           "segment": "Handbags",
-          "live": 1148,
-          "liveAll": 2159,
+          "live": 1173,
+          "liveAll": 2193,
           "exactHistogram": true,
           "price": {
-            "p10": 2460,
+            "p10": 2465,
             "p25": 3295,
-            "median": 5885,
+            "median": 5845,
             "p75": 14995,
             "p90": 26995,
             "min": 425,
             "max": 243795,
-            "mean": 10967
+            "mean": 10914
           },
           "condition": {
-            "Excellent": 610,
-            "Shows Wear": 448,
+            "Excellent": 624,
+            "Shows Wear": 459,
             "Giftable": 83,
             "Worn": 4,
             "New": 3
@@ -331,45 +335,45 @@
         {
           "brand": "Chanel",
           "segment": "Handbags",
-          "live": 2831,
-          "liveAll": 4604,
+          "live": 2873,
+          "liveAll": 4667,
           "exactHistogram": true,
           "price": {
             "p10": 2085,
-            "p25": 2720,
+            "p25": 2725,
             "median": 3795,
-            "p75": 5350,
-            "p90": 7650,
+            "p75": 5395,
+            "p90": 7670,
             "min": 425,
             "max": 72075,
-            "mean": 4451
+            "mean": 4457
           },
           "condition": {
-            "Excellent": 1537,
-            "Shows Wear": 1149,
-            "Giftable": 80,
-            "New": 54,
+            "Excellent": 1551,
+            "Shows Wear": 1174,
+            "Giftable": 82,
+            "New": 55,
             "Worn": 9
           }
         },
         {
           "brand": "The Row",
           "segment": "Handbags",
-          "live": 120,
-          "liveAll": 124,
+          "live": 121,
+          "liveAll": 125,
           "exactHistogram": true,
           "price": {
-            "p10": 765,
-            "p25": 1230,
+            "p10": 825,
+            "p25": 1250,
             "median": 2085,
             "p75": 4270,
             "p90": 5695,
             "min": 535,
             "max": 6995,
-            "mean": 2758
+            "mean": 2747
           },
           "condition": {
-            "Excellent": 78,
+            "Excellent": 79,
             "Shows Wear": 37,
             "New": 3
           }
@@ -377,23 +381,23 @@
         {
           "brand": "Louis Vuitton",
           "segment": "Handbags",
-          "live": 5313,
-          "liveAll": 7110,
+          "live": 5415,
+          "liveAll": 7227,
           "exactHistogram": true,
           "price": {
-            "p10": 695,
+            "p10": 700,
             "p25": 895,
             "median": 1295,
             "p75": 1950,
             "p90": 2655,
             "min": 325,
             "max": 15260,
-            "mean": 1560
+            "mean": 1561
           },
           "condition": {
-            "Shows Wear": 3902,
-            "Excellent": 1349,
-            "Worn": 48,
+            "Shows Wear": 3989,
+            "Excellent": 1366,
+            "Worn": 47,
             "Giftable": 6,
             "New": 2
           }
@@ -401,22 +405,22 @@
         {
           "brand": "Goyard",
           "segment": "Handbags",
-          "live": 190,
-          "liveAll": 247,
+          "live": 196,
+          "liveAll": 254,
           "exactHistogram": true,
           "price": {
             "p10": 1650,
-            "p25": 2020,
+            "p25": 1995,
             "median": 2425,
-            "p75": 2995,
-            "p90": 3550,
+            "p75": 2910,
+            "p90": 3505,
             "min": 1075,
-            "max": 6095,
-            "mean": 2572
+            "max": 5495,
+            "mean": 2546
           },
           "condition": {
-            "Excellent": 120,
-            "Shows Wear": 60,
+            "Excellent": 124,
+            "Shows Wear": 62,
             "New": 8,
             "Worn": 1
           }
@@ -424,22 +428,22 @@
         {
           "brand": "Dior",
           "segment": "Handbags",
-          "live": 716,
-          "liveAll": 1048,
+          "live": 725,
+          "liveAll": 1058,
           "exactHistogram": true,
           "price": {
             "p10": 985,
-            "p25": 1420,
-            "median": 1995,
-            "p75": 2850,
+            "p25": 1435,
+            "median": 2025,
+            "p75": 2875,
             "p90": 3595,
             "min": 450,
             "max": 12825,
-            "mean": 2277
+            "mean": 2282
           },
           "condition": {
-            "Shows Wear": 369,
-            "Excellent": 339,
+            "Shows Wear": 371,
+            "Excellent": 346,
             "Worn": 5,
             "New": 2,
             "Giftable": 1
@@ -448,23 +452,23 @@
         {
           "brand": "Cartier",
           "segment": "Fine jewelry",
-          "live": 310,
-          "liveAll": 369,
+          "live": 315,
+          "liveAll": 376,
           "exactHistogram": true,
           "price": {
             "p10": 1150,
             "p25": 1495,
-            "median": 2555,
-            "p75": 5450,
-            "p90": 7545,
+            "median": 2595,
+            "p75": 5495,
+            "p90": 7500,
             "min": 615,
-            "max": 24750,
-            "mean": 3870
+            "max": 23375,
+            "mean": 3880
           },
           "condition": {
-            "Shows Wear": 154,
-            "Excellent": 150,
-            "Giftable": 4,
+            "Shows Wear": 157,
+            "Excellent": 151,
+            "Giftable": 5,
             "New": 1,
             "Worn": 1
           }
@@ -472,22 +476,22 @@
         {
           "brand": "Prada",
           "segment": "Handbags",
-          "live": 501,
-          "liveAll": 671,
+          "live": 509,
+          "liveAll": 678,
           "exactHistogram": true,
           "price": {
-            "p10": 590,
-            "p25": 825,
+            "p10": 595,
+            "p25": 830,
             "median": 1195,
-            "p75": 1565,
-            "p90": 2195,
+            "p75": 1595,
+            "p90": 2205,
             "min": 275,
-            "max": 3995,
-            "mean": 1305
+            "max": 4595,
+            "mean": 1319
           },
           "condition": {
             "Shows Wear": 290,
-            "Excellent": 204,
+            "Excellent": 212,
             "New": 3,
             "Worn": 3,
             "Giftable": 1
@@ -496,22 +500,22 @@
         {
           "brand": "Bottega Veneta",
           "segment": "Handbags",
-          "live": 528,
-          "liveAll": 631,
+          "live": 535,
+          "liveAll": 640,
           "exactHistogram": true,
           "price": {
-            "p10": 795,
+            "p10": 785,
             "p25": 1040,
-            "median": 1450,
-            "p75": 2295,
+            "median": 1435,
+            "p75": 2290,
             "p90": 3505,
             "min": 445,
             "max": 6645,
-            "mean": 1805
+            "mean": 1795
           },
           "condition": {
-            "Excellent": 339,
-            "Shows Wear": 185,
+            "Excellent": 342,
+            "Shows Wear": 189,
             "Worn": 2,
             "New": 1
           }
@@ -519,22 +523,22 @@
         {
           "brand": "Celine",
           "segment": "Handbags",
-          "live": 477,
-          "liveAll": 591,
+          "live": 481,
+          "liveAll": 597,
           "exactHistogram": true,
           "price": {
-            "p10": 795,
-            "p25": 985,
+            "p10": 805,
+            "p25": 995,
             "median": 1230,
-            "p75": 1765,
+            "p75": 1780,
             "p90": 2450,
             "min": 355,
             "max": 6645,
-            "mean": 1452
+            "mean": 1456
           },
           "condition": {
             "Shows Wear": 249,
-            "Excellent": 224,
+            "Excellent": 228,
             "New": 2,
             "Worn": 1
           }
@@ -559,13 +563,13 @@
         {
           "brand": "Hermès",
           "model": "Birkin 30",
-          "live": 47,
-          "matchedBeforeFilter": 47,
+          "live": 48,
+          "matchedBeforeFilter": 48,
           "price": {
             "p10": 13995,
             "p25": 15995,
             "median": 18995,
-            "p75": 25265,
+            "p75": 24995,
             "p90": 30995,
             "min": 12825,
             "max": 135995
@@ -574,11 +578,11 @@
         {
           "brand": "Hermès",
           "model": "Kelly",
-          "live": 220,
-          "matchedBeforeFilter": 245,
+          "live": 223,
+          "matchedBeforeFilter": 248,
           "price": {
-            "p10": 11350,
-            "p25": 15195,
+            "p10": 11395,
+            "p25": 15480,
             "median": 22995,
             "p75": 28950,
             "p90": 32995,
@@ -604,14 +608,14 @@
         {
           "brand": "Hermès",
           "model": "Lindy",
-          "live": 43,
-          "matchedBeforeFilter": 43,
+          "live": 47,
+          "matchedBeforeFilter": 47,
           "price": {
             "p10": 4595,
             "p25": 5395,
             "median": 7645,
             "p75": 8995,
-            "p90": 9970,
+            "p90": 9985,
             "min": 3560,
             "max": 10995
           }
@@ -619,10 +623,10 @@
         {
           "brand": "Chanel",
           "model": "Double Flap",
-          "live": 188,
-          "matchedBeforeFilter": 188,
+          "live": 194,
+          "matchedBeforeFilter": 194,
           "price": {
-            "p10": 5025,
+            "p10": 5095,
             "p25": 5995,
             "median": 7095,
             "p75": 8095,
@@ -634,13 +638,13 @@
         {
           "brand": "Chanel",
           "model": "Chanel 19",
-          "live": 120,
-          "matchedBeforeFilter": 141,
+          "live": 121,
+          "matchedBeforeFilter": 142,
           "price": {
-            "p10": 2295,
-            "p25": 3195,
-            "median": 3705,
-            "p75": 4175,
+            "p10": 2445,
+            "p25": 3225,
+            "median": 3750,
+            "p75": 4195,
             "p90": 4595,
             "min": 1560,
             "max": 5995
@@ -649,10 +653,10 @@
         {
           "brand": "Chanel",
           "model": "Boy",
-          "live": 167,
-          "matchedBeforeFilter": 181,
+          "live": 174,
+          "matchedBeforeFilter": 188,
           "price": {
-            "p10": 2250,
+            "p10": 2290,
             "p25": 2750,
             "median": 3295,
             "p75": 3825,
@@ -664,14 +668,14 @@
         {
           "brand": "Chanel",
           "model": "Wallet On Chain",
-          "live": 184,
-          "matchedBeforeFilter": 184,
+          "live": 190,
+          "matchedBeforeFilter": 190,
           "price": {
-            "p10": 2075,
+            "p10": 2065,
             "p25": 2395,
             "median": 2845,
             "p75": 3595,
-            "p90": 4080,
+            "p90": 4025,
             "min": 1250,
             "max": 5995
           }
@@ -679,14 +683,14 @@
         {
           "brand": "Louis Vuitton",
           "model": "Neverfull",
-          "live": 233,
-          "matchedBeforeFilter": 233,
+          "live": 241,
+          "matchedBeforeFilter": 241,
           "price": {
             "p10": 1095,
-            "p25": 1260,
+            "p25": 1275,
             "median": 1450,
             "p75": 1935,
-            "p90": 2515,
+            "p90": 2495,
             "min": 395,
             "max": 5250
           }
@@ -694,8 +698,8 @@
         {
           "brand": "Louis Vuitton",
           "model": "Speedy",
-          "live": 343,
-          "matchedBeforeFilter": 343,
+          "live": 351,
+          "matchedBeforeFilter": 351,
           "price": {
             "p10": 995,
             "p25": 1195,
@@ -709,13 +713,13 @@
         {
           "brand": "Louis Vuitton",
           "model": "Alma",
-          "live": 235,
-          "matchedBeforeFilter": 235,
+          "live": 237,
+          "matchedBeforeFilter": 237,
           "price": {
             "p10": 710,
             "p25": 795,
-            "median": 1185,
-            "p75": 1570,
+            "median": 1150,
+            "p75": 1565,
             "p90": 2155,
             "min": 535,
             "max": 4595
@@ -724,13 +728,13 @@
         {
           "brand": "Louis Vuitton",
           "model": "Pochette Metis",
-          "live": 74,
-          "matchedBeforeFilter": 74,
+          "live": 71,
+          "matchedBeforeFilter": 71,
           "price": {
-            "p10": 1435,
+            "p10": 1440,
             "p25": 1695,
-            "median": 2040,
-            "p75": 2495,
+            "median": 2095,
+            "p75": 2505,
             "p90": 2850,
             "min": 1230,
             "max": 3695
@@ -739,11 +743,11 @@
         {
           "brand": "Dior",
           "model": "Lady Dior",
-          "live": 156,
-          "matchedBeforeFilter": 169,
+          "live": 158,
+          "matchedBeforeFilter": 171,
           "price": {
             "p10": 1895,
-            "p25": 2465,
+            "p25": 2495,
             "median": 3145,
             "p75": 3795,
             "p90": 4295,
@@ -754,8 +758,8 @@
         {
           "brand": "Dior",
           "model": "Saddle",
-          "live": 81,
-          "matchedBeforeFilter": 119,
+          "live": 85,
+          "matchedBeforeFilter": 124,
           "price": {
             "p10": 1420,
             "p25": 1565,
@@ -769,15 +773,15 @@
         {
           "brand": "Goyard",
           "model": "Saint Louis",
-          "live": 55,
-          "matchedBeforeFilter": 55,
+          "live": 57,
+          "matchedBeforeFilter": 57,
           "price": {
-            "p10": 1750,
+            "p10": 1665,
             "p25": 1940,
-            "median": 2230,
-            "p75": 2515,
+            "median": 2155,
+            "p75": 2465,
             "p90": 3270,
-            "min": 1420,
+            "min": 1345,
             "max": 4495
           }
         },
@@ -802,7 +806,7 @@
           "live": 34,
           "matchedBeforeFilter": 36,
           "price": {
-            "p10": 3905,
+            "p10": 3695,
             "p25": 4695,
             "median": 5350,
             "p75": 5860,
@@ -814,13 +818,13 @@
         {
           "brand": "Cartier",
           "model": "LOVE",
-          "live": 62,
-          "matchedBeforeFilter": 62,
+          "live": 65,
+          "matchedBeforeFilter": 65,
           "price": {
             "p10": 1950,
-            "p25": 4550,
+            "p25": 4500,
             "median": 5505,
-            "p75": 6750,
+            "p75": 6565,
             "p90": 8395,
             "min": 1075,
             "max": 20695
@@ -835,22 +839,22 @@
             "p10": 750,
             "p25": 1010,
             "median": 1195,
-            "p75": 1495,
-            "p90": 2395,
+            "p75": 1705,
+            "p90": 2545,
             "min": 675,
-            "max": 2660
+            "max": 2845
           }
         },
         {
           "brand": "Prada",
           "model": "Re-Edition",
-          "live": 75,
-          "matchedBeforeFilter": 75,
+          "live": 76,
+          "matchedBeforeFilter": 76,
           "price": {
             "p10": 650,
             "p25": 805,
             "median": 1195,
-            "p75": 1450,
+            "p75": 1440,
             "p90": 1795,
             "min": 555,
             "max": 2695
@@ -859,14 +863,14 @@
         {
           "brand": "Bottega Veneta",
           "model": "Cassette",
-          "live": 78,
-          "matchedBeforeFilter": 82,
+          "live": 80,
+          "matchedBeforeFilter": 84,
           "price": {
             "p10": 625,
-            "p25": 795,
+            "p25": 755,
             "median": 1015,
             "p75": 1295,
-            "p90": 1615,
+            "p90": 1610,
             "min": 445,
             "max": 1895
           }
@@ -889,13 +893,13 @@
         {
           "brand": "Bottega Veneta",
           "model": "Andiamo",
-          "live": 40,
-          "matchedBeforeFilter": 40,
+          "live": 41,
+          "matchedBeforeFilter": 41,
           "price": {
-            "p10": 2795,
-            "p25": 2995,
-            "median": 3795,
-            "p75": 4095,
+            "p10": 2800,
+            "p25": 3015,
+            "median": 3895,
+            "p75": 4195,
             "p90": 4495,
             "min": 2005,
             "max": 6645
@@ -904,14 +908,14 @@
         {
           "brand": "Celine",
           "model": "Triomphe",
-          "live": 174,
-          "matchedBeforeFilter": 193,
+          "live": 177,
+          "matchedBeforeFilter": 196,
           "price": {
             "p10": 895,
             "p25": 1100,
-            "median": 1460,
+            "median": 1495,
             "p75": 2040,
-            "p90": 2460,
+            "p90": 2465,
             "min": 695,
             "max": 3335
           }
@@ -919,15 +923,15 @@
         {
           "brand": "Celine",
           "model": "Luggage",
-          "live": 60,
-          "matchedBeforeFilter": 60,
+          "live": 59,
+          "matchedBeforeFilter": 59,
           "price": {
-            "p10": 850,
-            "p25": 995,
+            "p10": 860,
+            "p25": 1075,
             "median": 1185,
             "p75": 1650,
-            "p90": 2335,
-            "min": 650,
+            "p90": 2595,
+            "min": 740,
             "max": 5945
           }
         }
@@ -936,14 +940,14 @@
     "fp_sell_through": {
       "status": "ok",
       "via": "sku-diff",
-      "windowHours": 13.67,
+      "windowHours": 19.98,
       "brands": {
         "Hermès": {
-          "live": 1148,
-          "arrivals": 34,
+          "live": 1173,
+          "arrivals": 59,
           "departures": 23,
           "turnoverPct": 2.02,
-          "turnoverPctPerDay": 3.55,
+          "turnoverPctPerDay": 2.43,
           "medianDaysToSell": 108,
           "medianDeparturePrice": 7495,
           "events": [
@@ -1157,13 +1161,13 @@
           ]
         },
         "Chanel": {
-          "live": 2831,
-          "arrivals": 85,
-          "departures": 57,
-          "turnoverPct": 2.03,
-          "turnoverPctPerDay": 3.56,
-          "medianDaysToSell": 52,
-          "medianDeparturePrice": 3595,
+          "live": 2873,
+          "arrivals": 137,
+          "departures": 67,
+          "turnoverPct": 2.39,
+          "turnoverPctPerDay": 2.87,
+          "medianDaysToSell": 50,
+          "medianDeparturePrice": 3995,
           "events": [
             {
               "sku": "1768469",
@@ -1191,6 +1195,15 @@
               "firstSeen": "2026-10-13",
               "days": 205,
               "observedDays": 52
+            },
+            {
+              "sku": "1881623",
+              "model": null,
+              "price": 6995,
+              "listed": "2026-05-20",
+              "firstSeen": "2026-10-16",
+              "days": 198,
+              "observedDays": 49
             },
             {
               "sku": "1888128",
@@ -1283,6 +1296,15 @@
               "observedDays": 3
             },
             {
+              "sku": "1926183",
+              "model": "Chanel 19",
+              "price": 1795,
+              "listed": "2026-07-17",
+              "firstSeen": "2026-11-05",
+              "days": 140,
+              "observedDays": 29
+            },
+            {
               "sku": "1927359",
               "model": "Boy",
               "price": 3495,
@@ -1355,6 +1377,15 @@
               "observedDays": 40
             },
             {
+              "sku": "1951276",
+              "model": null,
+              "price": 4315,
+              "listed": "2026-08-07",
+              "firstSeen": "2026-11-19",
+              "days": 119,
+              "observedDays": 15
+            },
+            {
               "sku": "1955398",
               "model": null,
               "price": 1495,
@@ -1400,6 +1431,15 @@
               "observedDays": 8
             },
             {
+              "sku": "1975485",
+              "model": null,
+              "price": 2420,
+              "listed": "2026-09-14",
+              "firstSeen": "2026-12-01",
+              "days": 81,
+              "observedDays": 3
+            },
+            {
               "sku": "1978063",
               "model": null,
               "price": 5695,
@@ -1436,6 +1476,24 @@
               "observedDays": 49
             },
             {
+              "sku": "1991773",
+              "model": null,
+              "price": 6645,
+              "listed": "2026-10-15",
+              "firstSeen": "2026-11-20",
+              "days": 50,
+              "observedDays": 14
+            },
+            {
+              "sku": "1992717",
+              "model": null,
+              "price": 3890,
+              "listed": "2026-10-15",
+              "firstSeen": "2026-11-28",
+              "days": 50,
+              "observedDays": 6
+            },
+            {
               "sku": "1995642",
               "model": null,
               "price": 4695,
@@ -1461,6 +1519,15 @@
               "firstSeen": "2026-10-31",
               "days": 34,
               "observedDays": 34
+            },
+            {
+              "sku": "1998738",
+              "model": null,
+              "price": 1525,
+              "listed": "2026-10-28",
+              "firstSeen": "2026-11-24",
+              "days": 37,
+              "observedDays": 10
             },
             {
               "sku": "1998899",
@@ -1562,6 +1629,15 @@
               "observedDays": 2
             },
             {
+              "sku": "2014301",
+              "model": null,
+              "price": 7495,
+              "listed": "2026-12-02",
+              "firstSeen": "2026-12-02",
+              "days": 2,
+              "observedDays": 2
+            },
+            {
               "sku": "2014932",
               "model": "Wallet On Chain",
               "price": 1895,
@@ -1625,6 +1701,15 @@
               "observedDays": 1
             },
             {
+              "sku": "2022738",
+              "model": null,
+              "price": 7595,
+              "listed": "2026-12-01",
+              "firstSeen": "2026-12-03",
+              "days": 3,
+              "observedDays": 1
+            },
+            {
               "sku": "2023053",
               "model": null,
               "price": 12600,
@@ -1637,6 +1722,15 @@
               "sku": "2024579",
               "model": null,
               "price": 4595,
+              "listed": "2026-12-03",
+              "firstSeen": "2026-12-03",
+              "days": 1,
+              "observedDays": 1
+            },
+            {
+              "sku": "2026503",
+              "model": null,
+              "price": 5995,
               "listed": "2026-12-03",
               "firstSeen": "2026-12-03",
               "days": 1,
@@ -1681,11 +1775,11 @@
           ]
         },
         "The Row": {
-          "live": 120,
-          "arrivals": 3,
+          "live": 121,
+          "arrivals": 4,
           "departures": 1,
           "turnoverPct": 0.85,
-          "turnoverPctPerDay": 1.49,
+          "turnoverPctPerDay": 1.02,
           "medianDaysToSell": 10,
           "medianDeparturePrice": 6495,
           "events": [
@@ -1701,13 +1795,13 @@
           ]
         },
         "Louis Vuitton": {
-          "live": 5313,
-          "arrivals": 116,
-          "departures": 107,
-          "turnoverPct": 2.02,
-          "turnoverPctPerDay": 3.55,
-          "medianDaysToSell": 85,
-          "medianDeparturePrice": 1595,
+          "live": 5415,
+          "arrivals": 249,
+          "departures": 138,
+          "turnoverPct": 2.6,
+          "turnoverPctPerDay": 3.12,
+          "medianDaysToSell": 60,
+          "medianDeparturePrice": 1650,
           "events": [
             {
               "sku": "1744123",
@@ -1834,6 +1928,15 @@
               "firstSeen": "2026-11-20",
               "days": 161,
               "observedDays": 14
+            },
+            {
+              "sku": "1916563",
+              "model": null,
+              "price": 740,
+              "listed": "2026-07-02",
+              "firstSeen": "2026-10-13",
+              "days": 155,
+              "observedDays": 52
             },
             {
               "sku": "1920655",
@@ -1971,6 +2074,15 @@
               "observedDays": 22
             },
             {
+              "sku": "1937715",
+              "model": null,
+              "price": 2895,
+              "listed": "2026-07-20",
+              "firstSeen": "2026-11-01",
+              "days": 137,
+              "observedDays": 33
+            },
+            {
               "sku": "1937841",
               "model": null,
               "price": 1750,
@@ -2088,6 +2200,15 @@
               "observedDays": 50
             },
             {
+              "sku": "1954805",
+              "model": "Alma",
+              "price": 760,
+              "listed": "2026-09-09",
+              "firstSeen": "2026-11-15",
+              "days": 86,
+              "observedDays": 19
+            },
+            {
               "sku": "1955330",
               "model": null,
               "price": 2795,
@@ -2158,6 +2279,15 @@
               "firstSeen": "2026-10-13",
               "days": 106,
               "observedDays": 52
+            },
+            {
+              "sku": "1958849",
+              "model": null,
+              "price": 1995,
+              "listed": "2026-08-22",
+              "firstSeen": "2026-11-02",
+              "days": 104,
+              "observedDays": 32
             },
             {
               "sku": "1959406",
@@ -2232,6 +2362,24 @@
               "observedDays": 71
             },
             {
+              "sku": "1967040",
+              "model": null,
+              "price": 1195,
+              "listed": "2026-09-24",
+              "firstSeen": "2026-10-27",
+              "days": 71,
+              "observedDays": 38
+            },
+            {
+              "sku": "1967043",
+              "model": null,
+              "price": 1250,
+              "listed": "2026-10-01",
+              "firstSeen": "2026-10-01",
+              "days": 64,
+              "observedDays": 64
+            },
+            {
               "sku": "1969312",
               "model": null,
               "price": 3595,
@@ -2250,6 +2398,15 @@
               "observedDays": 78
             },
             {
+              "sku": "1973276",
+              "model": null,
+              "price": 1295,
+              "listed": "2026-09-15",
+              "firstSeen": "2026-09-15",
+              "days": 80,
+              "observedDays": 80
+            },
+            {
               "sku": "1975098",
               "model": null,
               "price": 1295,
@@ -2257,6 +2414,15 @@
               "firstSeen": "2026-09-25",
               "days": 70,
               "observedDays": 70
+            },
+            {
+              "sku": "1975203",
+              "model": null,
+              "price": 2395,
+              "listed": "2026-10-06",
+              "firstSeen": "2026-10-06",
+              "days": 59,
+              "observedDays": 59
             },
             {
               "sku": "1977791",
@@ -2268,6 +2434,15 @@
               "observedDays": 57
             },
             {
+              "sku": "1979021",
+              "model": null,
+              "price": 1095,
+              "listed": "2026-10-05",
+              "firstSeen": "2026-10-05",
+              "days": 60,
+              "observedDays": 60
+            },
+            {
               "sku": "1980917",
               "model": null,
               "price": 1660,
@@ -2275,6 +2450,24 @@
               "firstSeen": "2026-11-07",
               "days": 66,
               "observedDays": 27
+            },
+            {
+              "sku": "1982494",
+              "model": null,
+              "price": 1795,
+              "listed": "2026-10-05",
+              "firstSeen": "2026-10-13",
+              "days": 60,
+              "observedDays": 52
+            },
+            {
+              "sku": "1982837",
+              "model": null,
+              "price": 2495,
+              "listed": "2026-10-02",
+              "firstSeen": "2026-10-02",
+              "days": 63,
+              "observedDays": 63
             },
             {
               "sku": "1984054",
@@ -2304,6 +2497,15 @@
               "observedDays": 15
             },
             {
+              "sku": "1988335",
+              "model": null,
+              "price": 2195,
+              "listed": "2026-10-10",
+              "firstSeen": "2026-10-10",
+              "days": 55,
+              "observedDays": 55
+            },
+            {
               "sku": "1993431",
               "model": "Speedy",
               "price": 995,
@@ -2311,6 +2513,15 @@
               "firstSeen": "2026-10-17",
               "days": 48,
               "observedDays": 48
+            },
+            {
+              "sku": "1994340",
+              "model": null,
+              "price": 850,
+              "listed": "2026-10-20",
+              "firstSeen": "2026-10-20",
+              "days": 45,
+              "observedDays": 45
             },
             {
               "sku": "1995327",
@@ -2322,6 +2533,24 @@
               "observedDays": 18
             },
             {
+              "sku": "1995370",
+              "model": "Alma",
+              "price": 1295,
+              "listed": "2026-10-29",
+              "firstSeen": "2026-10-30",
+              "days": 36,
+              "observedDays": 35
+            },
+            {
+              "sku": "1996114",
+              "model": null,
+              "price": 2195,
+              "listed": "2026-10-23",
+              "firstSeen": "2026-11-11",
+              "days": 42,
+              "observedDays": 23
+            },
+            {
               "sku": "1997730",
               "model": "Alma",
               "price": 595,
@@ -2329,15 +2558,6 @@
               "firstSeen": "2026-10-24",
               "days": 41,
               "observedDays": 41
-            },
-            {
-              "sku": "1998978",
-              "model": null,
-              "price": 1610,
-              "listed": "2026-10-27",
-              "firstSeen": "2026-11-25",
-              "days": 38,
-              "observedDays": 9
             },
             {
               "sku": "1999543",
@@ -2358,6 +2578,15 @@
               "observedDays": 35
             },
             {
+              "sku": "2000628",
+              "model": null,
+              "price": 2595,
+              "listed": "2026-11-06",
+              "firstSeen": "2026-12-01",
+              "days": 28,
+              "observedDays": 3
+            },
+            {
               "sku": "2000908",
               "model": "Speedy",
               "price": 1495,
@@ -2374,6 +2603,15 @@
               "firstSeen": "2026-11-26",
               "days": 24,
               "observedDays": 8
+            },
+            {
+              "sku": "2000995",
+              "model": "Speedy",
+              "price": 1250,
+              "listed": "2026-11-25",
+              "firstSeen": "2026-11-25",
+              "days": 9,
+              "observedDays": 9
             },
             {
               "sku": "2003121",
@@ -2394,6 +2632,15 @@
               "observedDays": 29
             },
             {
+              "sku": "2005326",
+              "model": "Speedy",
+              "price": 2350,
+              "listed": "2026-11-06",
+              "firstSeen": "2026-11-22",
+              "days": 28,
+              "observedDays": 12
+            },
+            {
               "sku": "2005463",
               "model": "Speedy",
               "price": 1595,
@@ -2412,6 +2659,15 @@
               "observedDays": 28
             },
             {
+              "sku": "2006091",
+              "model": null,
+              "price": 3995,
+              "listed": "2026-11-07",
+              "firstSeen": "2026-11-07",
+              "days": 27,
+              "observedDays": 27
+            },
+            {
               "sku": "2006099",
               "model": null,
               "price": 450,
@@ -2419,6 +2675,15 @@
               "firstSeen": "2026-11-04",
               "days": 30,
               "observedDays": 30
+            },
+            {
+              "sku": "2006457",
+              "model": "Alma",
+              "price": 895,
+              "listed": "2026-11-04",
+              "firstSeen": "2026-11-05",
+              "days": 30,
+              "observedDays": 29
             },
             {
               "sku": "2006822",
@@ -2439,6 +2704,24 @@
               "observedDays": 27
             },
             {
+              "sku": "2008115",
+              "model": null,
+              "price": 1850,
+              "listed": "2026-11-18",
+              "firstSeen": "2026-11-18",
+              "days": 16,
+              "observedDays": 16
+            },
+            {
+              "sku": "2008290",
+              "model": null,
+              "price": 2095,
+              "listed": "2026-11-17",
+              "firstSeen": "2026-11-17",
+              "days": 17,
+              "observedDays": 17
+            },
+            {
               "sku": "2010993",
               "model": null,
               "price": 1250,
@@ -2457,6 +2740,15 @@
               "observedDays": 27
             },
             {
+              "sku": "2011959",
+              "model": null,
+              "price": 1650,
+              "listed": "2026-11-24",
+              "firstSeen": "2026-11-24",
+              "days": 10,
+              "observedDays": 10
+            },
+            {
               "sku": "2012165",
               "model": null,
               "price": 650,
@@ -2464,6 +2756,42 @@
               "firstSeen": "2026-11-13",
               "days": 21,
               "observedDays": 21
+            },
+            {
+              "sku": "2012694",
+              "model": null,
+              "price": 2795,
+              "listed": "2026-11-24",
+              "firstSeen": "2026-11-24",
+              "days": 10,
+              "observedDays": 10
+            },
+            {
+              "sku": "2013538",
+              "model": "Speedy",
+              "price": 880,
+              "listed": "2026-12-03",
+              "firstSeen": "2026-12-03",
+              "days": 1,
+              "observedDays": 1
+            },
+            {
+              "sku": "2013748",
+              "model": "Pochette Metis",
+              "price": 2250,
+              "listed": "2026-12-01",
+              "firstSeen": "2026-12-02",
+              "days": 3,
+              "observedDays": 2
+            },
+            {
+              "sku": "2014535",
+              "model": "Pochette Metis",
+              "price": 2095,
+              "listed": "2026-12-02",
+              "firstSeen": "2026-12-02",
+              "days": 2,
+              "observedDays": 2
             },
             {
               "sku": "2014632",
@@ -2493,6 +2821,15 @@
               "observedDays": 2
             },
             {
+              "sku": "2017707",
+              "model": null,
+              "price": 2695,
+              "listed": "2026-11-28",
+              "firstSeen": "2026-11-28",
+              "days": 6,
+              "observedDays": 6
+            },
+            {
               "sku": "2018042",
               "model": null,
               "price": 2695,
@@ -2502,13 +2839,13 @@
               "observedDays": 1
             },
             {
-              "sku": "2018734",
-              "model": "Speedy",
-              "price": 1595,
-              "listed": "2026-11-21",
-              "firstSeen": "2026-11-21",
-              "days": 13,
-              "observedDays": 13
+              "sku": "2019389",
+              "model": "Pochette Metis",
+              "price": 1395,
+              "listed": "2026-12-02",
+              "firstSeen": "2026-12-02",
+              "days": 2,
+              "observedDays": 2
             },
             {
               "sku": "2019396",
@@ -2529,6 +2866,24 @@
               "observedDays": 10
             },
             {
+              "sku": "2020123",
+              "model": "Pochette Metis",
+              "price": 2095,
+              "listed": "2026-11-25",
+              "firstSeen": "2026-11-25",
+              "days": 9,
+              "observedDays": 9
+            },
+            {
+              "sku": "2020905",
+              "model": "Pochette Metis",
+              "price": 1450,
+              "listed": "2026-12-03",
+              "firstSeen": "2026-12-03",
+              "days": 1,
+              "observedDays": 1
+            },
+            {
               "sku": "2021100",
               "model": null,
               "price": 1025,
@@ -2545,6 +2900,15 @@
               "firstSeen": "2026-11-27",
               "days": 7,
               "observedDays": 7
+            },
+            {
+              "sku": "2021752",
+              "model": "Alma",
+              "price": 1295,
+              "listed": "2026-12-03",
+              "firstSeen": "2026-12-03",
+              "days": 1,
+              "observedDays": 1
             },
             {
               "sku": "2022070",
@@ -2599,6 +2963,15 @@
               "firstSeen": "2026-11-28",
               "days": 6,
               "observedDays": 6
+            },
+            {
+              "sku": "2024337",
+              "model": "Pochette Metis",
+              "price": 1795,
+              "listed": "2026-11-28",
+              "firstSeen": "2026-12-02",
+              "days": 6,
+              "observedDays": 2
             },
             {
               "sku": "2024987",
@@ -2675,13 +3048,13 @@
           ]
         },
         "Goyard": {
-          "live": 190,
-          "arrivals": 5,
-          "departures": 3,
-          "turnoverPct": 1.6,
-          "turnoverPctPerDay": 2.81,
-          "medianDaysToSell": 30,
-          "medianDeparturePrice": 2795,
+          "live": 196,
+          "arrivals": 12,
+          "departures": 4,
+          "turnoverPct": 2.13,
+          "turnoverPctPerDay": 2.56,
+          "medianDaysToSell": 16,
+          "medianDeparturePrice": 3295,
           "events": [
             {
               "sku": "1964429",
@@ -2702,6 +3075,15 @@
               "observedDays": 29
             },
             {
+              "sku": "2011720",
+              "model": null,
+              "price": 6095,
+              "listed": "2026-12-02",
+              "firstSeen": "2026-12-03",
+              "days": 2,
+              "observedDays": 1
+            },
+            {
               "sku": "2026448",
               "model": "Belvedere",
               "price": 2795,
@@ -2713,13 +3095,13 @@
           ]
         },
         "Dior": {
-          "live": 716,
-          "arrivals": 25,
-          "departures": 11,
-          "turnoverPct": 1.57,
-          "turnoverPctPerDay": 2.76,
-          "medianDaysToSell": 115,
-          "medianDeparturePrice": 1650,
+          "live": 725,
+          "arrivals": 35,
+          "departures": 12,
+          "turnoverPct": 1.71,
+          "turnoverPctPerDay": 2.05,
+          "medianDaysToSell": 124,
+          "medianDeparturePrice": 1623,
           "events": [
             {
               "sku": "1797194",
@@ -2729,6 +3111,15 @@
               "firstSeen": "2026-09-07",
               "days": 321,
               "observedDays": 88
+            },
+            {
+              "sku": "1829690",
+              "model": null,
+              "price": 980,
+              "listed": "2026-03-06",
+              "firstSeen": "2026-12-02",
+              "days": 273,
+              "observedDays": 2
             },
             {
               "sku": "1862634",
@@ -2823,13 +3214,13 @@
           ]
         },
         "Cartier": {
-          "live": 310,
-          "arrivals": 26,
-          "departures": 3,
-          "turnoverPct": 1.05,
-          "turnoverPctPerDay": 1.84,
-          "medianDaysToSell": 35,
-          "medianDeparturePrice": 1995,
+          "live": 315,
+          "arrivals": 33,
+          "departures": 5,
+          "turnoverPct": 1.74,
+          "turnoverPctPerDay": 2.09,
+          "medianDaysToSell": 3,
+          "medianDeparturePrice": 6595,
           "events": [
             {
               "sku": "1966984",
@@ -2850,6 +3241,15 @@
               "observedDays": 35
             },
             {
+              "sku": "2006573",
+              "model": "LOVE",
+              "price": 7995,
+              "listed": "2026-12-03",
+              "firstSeen": "2026-12-03",
+              "days": 1,
+              "observedDays": 1
+            },
+            {
               "sku": "2013889",
               "model": "LOVE",
               "price": 6595,
@@ -2857,17 +3257,26 @@
               "firstSeen": "2026-12-03",
               "days": 2,
               "observedDays": 1
+            },
+            {
+              "sku": "2017856",
+              "model": "LOVE",
+              "price": 8095,
+              "listed": "2026-12-01",
+              "firstSeen": "2026-12-02",
+              "days": 3,
+              "observedDays": 2
             }
           ]
         },
         "Prada": {
-          "live": 501,
-          "arrivals": 10,
-          "departures": 13,
-          "turnoverPct": 2.58,
-          "turnoverPctPerDay": 4.53,
-          "medianDaysToSell": 122,
-          "medianDeparturePrice": 1435,
+          "live": 509,
+          "arrivals": 21,
+          "departures": 16,
+          "turnoverPct": 3.17,
+          "turnoverPctPerDay": 3.81,
+          "medianDaysToSell": 118,
+          "medianDeparturePrice": 1273,
           "events": [
             {
               "sku": "1806591",
@@ -2960,6 +3369,24 @@
               "observedDays": 24
             },
             {
+              "sku": "1986611",
+              "model": null,
+              "price": 1185,
+              "listed": "2026-10-10",
+              "firstSeen": "2026-12-03",
+              "days": 55,
+              "observedDays": 1
+            },
+            {
+              "sku": "1997768",
+              "model": null,
+              "price": 595,
+              "listed": "2026-11-03",
+              "firstSeen": "2026-11-03",
+              "days": 31,
+              "observedDays": 31
+            },
+            {
               "sku": "2008674",
               "model": null,
               "price": 625,
@@ -2985,18 +3412,36 @@
               "firstSeen": "2026-11-25",
               "days": 9,
               "observedDays": 9
+            },
+            {
+              "sku": "2026449",
+              "model": "Galleria",
+              "price": 1250,
+              "listed": "2026-12-03",
+              "firstSeen": "2026-12-03",
+              "days": 1,
+              "observedDays": 1
             }
           ]
         },
         "Bottega Veneta": {
-          "live": 528,
-          "arrivals": 9,
-          "departures": 3,
-          "turnoverPct": 0.57,
-          "turnoverPctPerDay": 1,
-          "medianDaysToSell": 29,
-          "medianDeparturePrice": 1095,
+          "live": 535,
+          "arrivals": 19,
+          "departures": 6,
+          "turnoverPct": 1.15,
+          "turnoverPctPerDay": 1.38,
+          "medianDaysToSell": 23,
+          "medianDeparturePrice": 1705,
           "events": [
+            {
+              "sku": "1945834",
+              "model": null,
+              "price": 2180,
+              "listed": "2026-07-31",
+              "firstSeen": "2026-09-09",
+              "days": 126,
+              "observedDays": 86
+            },
             {
               "sku": "1948704",
               "model": null,
@@ -3007,6 +3452,15 @@
               "observedDays": 86
             },
             {
+              "sku": "1991174",
+              "model": null,
+              "price": 3295,
+              "listed": "2026-11-17",
+              "firstSeen": "2026-11-17",
+              "days": 17,
+              "observedDays": 17
+            },
+            {
               "sku": "1994599",
               "model": null,
               "price": 1095,
@@ -3014,6 +3468,15 @@
               "firstSeen": "2026-11-05",
               "days": 29,
               "observedDays": 29
+            },
+            {
+              "sku": "2015290",
+              "model": null,
+              "price": 2695,
+              "listed": "2026-12-02",
+              "firstSeen": "2026-12-02",
+              "days": 2,
+              "observedDays": 2
             },
             {
               "sku": "2022975",
@@ -3027,12 +3490,12 @@
           ]
         },
         "Celine": {
-          "live": 477,
-          "arrivals": 4,
-          "departures": 14,
-          "turnoverPct": 2.87,
-          "turnoverPctPerDay": 5.04,
-          "medianDaysToSell": 103,
+          "live": 481,
+          "arrivals": 10,
+          "departures": 16,
+          "turnoverPct": 3.29,
+          "turnoverPctPerDay": 3.95,
+          "medianDaysToSell": 79,
           "medianDeparturePrice": 1200,
           "events": [
             {
@@ -3135,6 +3598,15 @@
               "observedDays": 2
             },
             {
+              "sku": "2014017",
+              "model": "Luggage",
+              "price": 650,
+              "listed": "2026-11-20",
+              "firstSeen": "2026-11-20",
+              "days": 14,
+              "observedDays": 14
+            },
+            {
               "sku": "2021516",
               "model": "Triomphe",
               "price": 2450,
@@ -3142,6 +3614,15 @@
               "firstSeen": "2026-11-27",
               "days": 7,
               "observedDays": 7
+            },
+            {
+              "sku": "2026494",
+              "model": null,
+              "price": 1495,
+              "listed": "2026-12-03",
+              "firstSeen": "2026-12-03",
+              "days": 1,
+              "observedDays": 1
             },
             {
               "sku": "2026670",
@@ -3189,6 +3670,12 @@
           "medianDaysToSell": 136,
           "medianPrice": 3495
         },
+        "Chanel 19": {
+          "brand": "Chanel",
+          "sold": 1,
+          "medianDaysToSell": 140,
+          "medianPrice": 1795
+        },
         "Double Flap": {
           "brand": "Chanel",
           "sold": 1,
@@ -3209,9 +3696,9 @@
         },
         "Alma": {
           "brand": "Louis Vuitton",
-          "sold": 7,
-          "medianDaysToSell": 135,
-          "medianPrice": 1695
+          "sold": 11,
+          "medianDaysToSell": 86,
+          "medianPrice": 1295
         },
         "Neverfull": {
           "brand": "Louis Vuitton",
@@ -3221,15 +3708,15 @@
         },
         "Pochette Metis": {
           "brand": "Louis Vuitton",
-          "sold": 3,
-          "medianDaysToSell": 128,
+          "sold": 9,
+          "medianDaysToSell": 6,
           "medianPrice": 1995
         },
         "Speedy": {
           "brand": "Louis Vuitton",
-          "sold": 11,
-          "medianDaysToSell": 13,
-          "medianPrice": 1495
+          "sold": 13,
+          "medianDaysToSell": 9,
+          "medianPrice": 1395
         },
         "Belvedere": {
           "brand": "Goyard",
@@ -3251,9 +3738,9 @@
         },
         "LOVE": {
           "brand": "Cartier",
-          "sold": 1,
+          "sold": 3,
           "medianDaysToSell": 2,
-          "medianPrice": 6595
+          "medianPrice": 7995
         },
         "Re-Edition": {
           "brand": "Prada",
@@ -3261,11 +3748,17 @@
           "medianDaysToSell": 153,
           "medianPrice": 995
         },
+        "Galleria": {
+          "brand": "Prada",
+          "sold": 1,
+          "medianDaysToSell": 1,
+          "medianPrice": 1250
+        },
         "Luggage": {
           "brand": "Celine",
-          "sold": 4,
-          "medianDaysToSell": 109,
-          "medianPrice": 1033
+          "sold": 5,
+          "medianDaysToSell": 56,
+          "medianPrice": 1015
         },
         "Triomphe": {
           "brand": "Celine",
@@ -3278,22 +3771,22 @@
     "mygemma": {
       "status": "ok",
       "label": "myGemma",
-      "pages": 72,
-      "products": 14118,
-      "live": 1209,
+      "pages": 64,
+      "products": 10957,
+      "live": 1048,
       "focus": [
         {
           "brand": "Hermès",
-          "live": 201,
+          "live": 203,
           "price": {
             "min": 150,
             "max": 295000,
-            "p10": 825,
-            "p25": 1650,
-            "median": 3800,
+            "p10": 800,
+            "p25": 1450,
+            "median": 3600,
             "p75": 8400,
-            "p90": 17000,
-            "mean": 9008
+            "p90": 15750,
+            "mean": 8896
           }
         },
         {
@@ -3312,7 +3805,7 @@
         },
         {
           "brand": "Louis Vuitton",
-          "live": 299,
+          "live": 297,
           "price": {
             "min": 225,
             "max": 18500,
@@ -3321,7 +3814,7 @@
             "median": 1750,
             "p75": 2350,
             "p90": 3000,
-            "mean": 2018
+            "mean": 2016
           }
         },
         {
@@ -3336,34 +3829,6 @@
             "p75": 2350,
             "p90": 3000,
             "mean": 1885
-          }
-        },
-        {
-          "brand": "Cartier",
-          "live": 74,
-          "price": {
-            "min": 825,
-            "max": 32500,
-            "p10": 1250,
-            "p25": 2050,
-            "median": 3800,
-            "p75": 7600,
-            "p90": 9100,
-            "mean": 5143
-          }
-        },
-        {
-          "brand": "Prada",
-          "live": 88,
-          "price": {
-            "min": 225,
-            "max": 3350,
-            "p10": 800,
-            "p25": 1050,
-            "median": 1300,
-            "p75": 1750,
-            "p90": 2350,
-            "mean": 1415
           }
         },
         {
@@ -3382,16 +3847,16 @@
         },
         {
           "brand": "Celine",
-          "live": 42,
+          "live": 43,
           "price": {
-            "min": 350,
+            "min": 225,
             "max": 3450,
-            "p10": 675,
+            "p10": 650,
             "p25": 850,
-            "median": 1350,
+            "median": 1250,
             "p75": 1750,
             "p90": 1950,
-            "mean": 1393
+            "mean": 1365
           }
         }
       ],
@@ -3399,18 +3864,21 @@
         "The Row",
         "Goyard"
       ],
-      "suspect": [],
+      "suspect": [
+        "Cartier: absent from this capture",
+        "Prada: absent from this capture"
+      ],
       "sellThrough": {
         "status": "ok",
         "via": "sku-diff",
-        "windowHours": 13.66,
+        "windowHours": 19.98,
         "brands": {
           "Hermès": {
-            "live": 201,
-            "arrivals": 0,
+            "live": 203,
+            "arrivals": 2,
             "departures": 2,
             "turnoverPct": 0.99,
-            "turnoverPctPerDay": 1.74,
+            "turnoverPctPerDay": 1.19,
             "medianDaysToSell": 85,
             "medianDeparturePrice": 925,
             "events": [
@@ -3439,7 +3907,7 @@
             "arrivals": 0,
             "departures": 4,
             "turnoverPct": 1.06,
-            "turnoverPctPerDay": 1.86,
+            "turnoverPctPerDay": 1.27,
             "medianDaysToSell": 25,
             "medianDeparturePrice": 4325,
             "events": [
@@ -3482,13 +3950,13 @@
             ]
           },
           "Louis Vuitton": {
-            "live": 299,
-            "arrivals": 0,
-            "departures": 4,
-            "turnoverPct": 1.32,
-            "turnoverPctPerDay": 2.32,
-            "medianDaysToSell": 49,
-            "medianDeparturePrice": 1875,
+            "live": 297,
+            "arrivals": 1,
+            "departures": 7,
+            "turnoverPct": 2.31,
+            "turnoverPctPerDay": 2.77,
+            "medianDaysToSell": 32,
+            "medianDeparturePrice": 1950,
             "events": [
               {
                 "sku": "152773",
@@ -3497,6 +3965,15 @@
                 "listed": "2026-07-28",
                 "firstSeen": "2026-10-14",
                 "days": 129,
+                "observedDays": 51
+              },
+              {
+                "sku": "157496",
+                "model": null,
+                "price": 2350,
+                "listed": "2026-08-03",
+                "firstSeen": "2026-10-14",
+                "days": 123,
                 "observedDays": 51
               },
               {
@@ -3516,6 +3993,24 @@
                 "firstSeen": "2026-11-02",
                 "days": 32,
                 "observedDays": 32
+              },
+              {
+                "sku": "160686",
+                "model": null,
+                "price": 1950,
+                "listed": "2026-11-22",
+                "firstSeen": "2026-11-23",
+                "days": 12,
+                "observedDays": 11
+              },
+              {
+                "sku": "160934",
+                "model": null,
+                "price": 675,
+                "listed": "2026-12-02",
+                "firstSeen": "2026-12-03",
+                "days": 2,
+                "observedDays": 1
               },
               {
                 "sku": "Z160797",
@@ -3538,64 +4033,6 @@
             "medianDeparturePrice": null,
             "events": []
           },
-          "Cartier": {
-            "live": 74,
-            "arrivals": 5,
-            "departures": 3,
-            "turnoverPct": 4.17,
-            "turnoverPctPerDay": 7.33,
-            "medianDaysToSell": 17,
-            "medianDeparturePrice": 4750,
-            "events": [
-              {
-                "sku": "160126",
-                "model": null,
-                "price": 4750,
-                "listed": "2026-11-09",
-                "firstSeen": "2026-11-09",
-                "days": 25,
-                "observedDays": 25
-              },
-              {
-                "sku": "160346",
-                "model": null,
-                "price": 4700,
-                "listed": "2026-11-17",
-                "firstSeen": "2026-11-17",
-                "days": 17,
-                "observedDays": 17
-              },
-              {
-                "sku": "Z160722",
-                "model": null,
-                "price": 5450,
-                "listed": "2026-11-23",
-                "firstSeen": "2026-11-23",
-                "days": 11,
-                "observedDays": 11
-              }
-            ]
-          },
-          "Prada": {
-            "live": 88,
-            "arrivals": 3,
-            "departures": 1,
-            "turnoverPct": 1.16,
-            "turnoverPctPerDay": 2.04,
-            "medianDaysToSell": 12,
-            "medianDeparturePrice": 375,
-            "events": [
-              {
-                "sku": "160732",
-                "model": null,
-                "price": 375,
-                "listed": "2026-11-22",
-                "firstSeen": "2026-11-23",
-                "days": 12,
-                "observedDays": 11
-              }
-            ]
-          },
           "Bottega Veneta": {
             "live": 44,
             "arrivals": 0,
@@ -3607,8 +4044,8 @@
             "events": []
           },
           "Celine": {
-            "live": 42,
-            "arrivals": 0,
+            "live": 43,
+            "arrivals": 1,
             "departures": 0,
             "turnoverPct": 0,
             "turnoverPctPerDay": 0,
@@ -3622,27 +4059,27 @@
     "rebag": {
       "status": "ok",
       "label": "Rebag",
-      "pages": 142,
-      "products": 18378,
-      "live": 18378,
+      "pages": 155,
+      "products": 31318,
+      "live": 21867,
       "focus": [
         {
           "brand": "Hermès",
-          "live": 5922,
+          "live": 5916,
           "price": {
             "min": 290,
             "max": 38875,
             "p10": 615,
             "p25": 910,
-            "median": 2260,
-            "p75": 4165,
+            "median": 2265,
+            "p75": 4170,
             "p90": 12105,
-            "mean": 4176
+            "mean": 4177
           }
         },
         {
           "brand": "Chanel",
-          "live": 7796,
+          "live": 7801,
           "price": {
             "min": 300,
             "max": 25750,
@@ -3650,7 +4087,7 @@
             "p25": 1015,
             "median": 2680,
             "p75": 4165,
-            "p90": 5545,
+            "p90": 5535,
             "mean": 2891
           }
         },
@@ -3670,7 +4107,7 @@
         },
         {
           "brand": "Dior",
-          "live": 2756,
+          "live": 2752,
           "price": {
             "min": 210,
             "max": 10695,
@@ -3679,28 +4116,41 @@
             "median": 1850,
             "p75": 2575,
             "p90": 3545,
-            "mean": 1845
+            "mean": 1847
           }
         },
         {
-          "brand": "Celine",
-          "live": 1822,
+          "brand": "Cartier",
+          "live": 3095,
           "price": {
             "min": 310,
-            "max": 8050,
-            "p10": 595,
+            "max": 25400,
+            "p10": 1365,
+            "p25": 1790,
+            "median": 2260,
+            "p75": 3045,
+            "p90": 4790,
+            "mean": 2815
+          }
+        },
+        {
+          "brand": "Prada",
+          "live": 2221,
+          "price": {
+            "min": 160,
+            "max": 26880,
+            "p10": 645,
             "p25": 845,
-            "median": 1225,
-            "p75": 1910,
-            "p90": 2695,
-            "mean": 1458
+            "median": 1160,
+            "p75": 1700,
+            "p90": 2195,
+            "mean": 1375
           }
         }
       ],
       "empty": [],
       "suspect": [
-        "Cartier: absent from this capture",
-        "Prada: absent from this capture",
+        "Celine: absent from this capture",
         "Louis Vuitton: absent from this capture",
         "Goyard: absent from this capture",
         "Bottega Veneta: absent from this capture"
@@ -3708,17 +4158,26 @@
       "sellThrough": {
         "status": "ok",
         "via": "sku-diff",
-        "windowHours": 13.65,
+        "windowHours": 19.98,
         "brands": {
           "Hermès": {
-            "live": 5922,
-            "arrivals": 217,
-            "departures": 59,
-            "turnoverPct": 1.02,
-            "turnoverPctPerDay": 1.79,
-            "medianDaysToSell": 22,
-            "medianDeparturePrice": 1550,
+            "live": 5916,
+            "arrivals": 219,
+            "departures": 67,
+            "turnoverPct": 1.16,
+            "turnoverPctPerDay": 1.39,
+            "medianDaysToSell": 28,
+            "medianDeparturePrice": 1605,
             "events": [
+              {
+                "sku": "14491640",
+                "model": null,
+                "price": 1605,
+                "listed": "2026-10-21",
+                "firstSeen": "2026-10-21",
+                "days": 44,
+                "observedDays": 44
+              },
               {
                 "sku": "144102536",
                 "model": null,
@@ -3729,12 +4188,30 @@
                 "observedDays": 52
               },
               {
+                "sku": "144116319",
+                "model": null,
+                "price": 1320,
+                "listed": "2026-08-25",
+                "firstSeen": "2026-10-13",
+                "days": 101,
+                "observedDays": 52
+              },
+              {
                 "sku": "144118168",
                 "model": null,
                 "price": 1180,
                 "listed": "2026-07-10",
                 "firstSeen": "2026-10-13",
                 "days": 147,
+                "observedDays": 52
+              },
+              {
+                "sku": "144134545",
+                "model": null,
+                "price": 1245,
+                "listed": "2026-08-25",
+                "firstSeen": "2026-10-13",
+                "days": 101,
                 "observedDays": 52
               },
               {
@@ -3874,6 +4351,15 @@
               },
               {
                 "sku": "144166527",
+                "model": null,
+                "price": 840,
+                "listed": "2026-10-15",
+                "firstSeen": "2026-10-15",
+                "days": 50,
+                "observedDays": 50
+              },
+              {
+                "sku": "144169943",
                 "model": null,
                 "price": 840,
                 "listed": "2026-10-15",
@@ -4134,6 +4620,15 @@
                 "observedDays": 1
               },
               {
+                "sku": "144187218",
+                "model": null,
+                "price": 12075,
+                "listed": "2026-12-03",
+                "firstSeen": "2026-12-03",
+                "days": 1,
+                "observedDays": 1
+              },
+              {
                 "sku": "144187410",
                 "model": null,
                 "price": 2680,
@@ -4188,6 +4683,15 @@
                 "observedDays": 52
               },
               {
+                "sku": "444291/5",
+                "model": null,
+                "price": 2430,
+                "listed": "2026-08-15",
+                "firstSeen": "2026-10-13",
+                "days": 111,
+                "observedDays": 52
+              },
+              {
                 "sku": "445173/2",
                 "model": null,
                 "price": 770,
@@ -4224,6 +4728,15 @@
                 "observedDays": 34
               },
               {
+                "sku": "449272/1",
+                "model": null,
+                "price": 2015,
+                "listed": "2026-11-06",
+                "firstSeen": "2026-11-06",
+                "days": 28,
+                "observedDays": 28
+              },
+              {
                 "sku": "472519/3",
                 "model": null,
                 "price": 3085,
@@ -4231,6 +4744,15 @@
                 "firstSeen": "2026-11-12",
                 "days": 22,
                 "observedDays": 22
+              },
+              {
+                "sku": "469126/30",
+                "model": null,
+                "price": 21900,
+                "listed": "2026-11-19",
+                "firstSeen": "2026-11-19",
+                "days": 15,
+                "observedDays": 15
               },
               {
                 "sku": "469863/5",
@@ -4253,13 +4775,13 @@
             ]
           },
           "Chanel": {
-            "live": 7796,
-            "arrivals": 169,
-            "departures": 85,
-            "turnoverPct": 1.1,
-            "turnoverPctPerDay": 1.93,
-            "medianDaysToSell": 17,
-            "medianDeparturePrice": 1420,
+            "live": 7801,
+            "arrivals": 182,
+            "departures": 93,
+            "turnoverPct": 1.21,
+            "turnoverPctPerDay": 1.45,
+            "medianDaysToSell": 22,
+            "medianDeparturePrice": 1510,
             "events": [
               {
                 "sku": "14436492",
@@ -4268,6 +4790,24 @@
                 "listed": "2025-12-22",
                 "firstSeen": "2026-10-13",
                 "days": 347,
+                "observedDays": 52
+              },
+              {
+                "sku": "144106930",
+                "model": null,
+                "price": 1845,
+                "listed": "2026-10-21",
+                "firstSeen": "2026-10-21",
+                "days": 44,
+                "observedDays": 44
+              },
+              {
+                "sku": "144123292",
+                "model": null,
+                "price": 1065,
+                "listed": "2026-07-23",
+                "firstSeen": "2026-10-13",
+                "days": 134,
                 "observedDays": 52
               },
               {
@@ -4323,6 +4863,15 @@
                 "firstSeen": "2026-10-13",
                 "days": 64,
                 "observedDays": 52
+              },
+              {
+                "sku": "144167700",
+                "model": null,
+                "price": 1480,
+                "listed": "2026-10-15",
+                "firstSeen": "2026-10-15",
+                "days": 50,
+                "observedDays": 50
               },
               {
                 "sku": "144170024",
@@ -4775,6 +5324,15 @@
                 "observedDays": 1
               },
               {
+                "sku": "144186083",
+                "model": null,
+                "price": 1280,
+                "listed": "2026-12-03",
+                "firstSeen": "2026-12-03",
+                "days": 1,
+                "observedDays": 1
+              },
+              {
                 "sku": "144186422",
                 "model": null,
                 "price": 510,
@@ -4874,9 +5432,27 @@
                 "observedDays": 52
               },
               {
+                "sku": "459419/1",
+                "model": null,
+                "price": 6565,
+                "listed": "2026-09-22",
+                "firstSeen": "2026-10-13",
+                "days": 73,
+                "observedDays": 52
+              },
+              {
                 "sku": "457854/1",
                 "model": null,
                 "price": 4305,
+                "listed": "2026-09-29",
+                "firstSeen": "2026-10-13",
+                "days": 66,
+                "observedDays": 52
+              },
+              {
+                "sku": "455461/1",
+                "model": null,
+                "price": 3755,
                 "listed": "2026-09-29",
                 "firstSeen": "2026-10-13",
                 "days": 66,
@@ -4955,6 +5531,15 @@
                 "observedDays": 31
               },
               {
+                "sku": "468889/7",
+                "model": null,
+                "price": 2485,
+                "listed": "2026-11-21",
+                "firstSeen": "2026-11-21",
+                "days": 13,
+                "observedDays": 13
+              },
+              {
                 "sku": "471015/3",
                 "model": null,
                 "price": 3070,
@@ -5018,6 +5603,15 @@
                 "observedDays": 1
               },
               {
+                "sku": "462685/2",
+                "model": null,
+                "price": 5830,
+                "listed": "2026-12-03",
+                "firstSeen": "2026-12-03",
+                "days": 1,
+                "observedDays": 1
+              },
+              {
                 "sku": "471011/1",
                 "model": null,
                 "price": 6255,
@@ -5039,14 +5633,50 @@
             "events": []
           },
           "Dior": {
-            "live": 2756,
-            "arrivals": 56,
-            "departures": 13,
-            "turnoverPct": 0.48,
-            "turnoverPctPerDay": 0.84,
-            "medianDaysToSell": 22,
-            "medianDeparturePrice": 2140,
+            "live": 2752,
+            "arrivals": 60,
+            "departures": 21,
+            "turnoverPct": 0.77,
+            "turnoverPctPerDay": 0.92,
+            "medianDaysToSell": 43,
+            "medianDeparturePrice": 830,
             "events": [
+              {
+                "sku": "14418646",
+                "model": null,
+                "price": 480,
+                "listed": "2026-06-04",
+                "firstSeen": "2026-10-13",
+                "days": 183,
+                "observedDays": 52
+              },
+              {
+                "sku": "144116304",
+                "model": null,
+                "price": 830,
+                "listed": "2026-08-25",
+                "firstSeen": "2026-10-13",
+                "days": 101,
+                "observedDays": 52
+              },
+              {
+                "sku": "144135340",
+                "model": null,
+                "price": 390,
+                "listed": "2026-08-07",
+                "firstSeen": "2026-10-13",
+                "days": 119,
+                "observedDays": 52
+              },
+              {
+                "sku": "144159358",
+                "model": null,
+                "price": 740,
+                "listed": "2026-09-24",
+                "firstSeen": "2026-10-13",
+                "days": 71,
+                "observedDays": 52
+              },
               {
                 "sku": "144160078",
                 "model": null,
@@ -5055,6 +5685,15 @@
                 "firstSeen": "2026-11-19",
                 "days": 15,
                 "observedDays": 15
+              },
+              {
+                "sku": "144164112",
+                "model": null,
+                "price": 350,
+                "listed": "2026-10-08",
+                "firstSeen": "2026-10-13",
+                "days": 57,
+                "observedDays": 52
               },
               {
                 "sku": "144174162",
@@ -5111,12 +5750,30 @@
                 "observedDays": 52
               },
               {
+                "sku": "406432/123",
+                "model": null,
+                "price": 1050,
+                "listed": "2026-06-29",
+                "firstSeen": "2026-10-13",
+                "days": 158,
+                "observedDays": 52
+              },
+              {
                 "sku": "442385/1",
                 "model": null,
                 "price": 2805,
                 "listed": "2026-07-07",
                 "firstSeen": "2026-10-13",
                 "days": 150,
+                "observedDays": 52
+              },
+              {
+                "sku": "439984/1",
+                "model": null,
+                "price": 2360,
+                "listed": "2026-07-14",
+                "firstSeen": "2026-10-13",
+                "days": 143,
                 "observedDays": 52
               },
               {
@@ -5156,6 +5813,15 @@
                 "observedDays": 18
               },
               {
+                "sku": "473695/1",
+                "model": null,
+                "price": 2695,
+                "listed": "2026-11-26",
+                "firstSeen": "2026-11-26",
+                "days": 8,
+                "observedDays": 8
+              },
+              {
                 "sku": "474029/1",
                 "model": null,
                 "price": 635,
@@ -5166,86 +5832,511 @@
               }
             ]
           },
-          "Celine": {
-            "live": 1822,
-            "arrivals": 19,
-            "departures": 8,
-            "turnoverPct": 0.44,
-            "turnoverPctPerDay": 0.77,
-            "medianDaysToSell": 17,
-            "medianDeparturePrice": 1298,
+          "Cartier": {
+            "live": 3095,
+            "arrivals": 72,
+            "departures": 41,
+            "turnoverPct": 1.34,
+            "turnoverPctPerDay": 1.61,
+            "medianDaysToSell": 22,
+            "medianDeparturePrice": 2050,
             "events": [
               {
-                "sku": "144177161",
+                "sku": "14474705",
                 "model": null,
-                "price": 405,
+                "price": 1645,
+                "listed": "2026-03-27",
+                "firstSeen": "2026-10-14",
+                "days": 252,
+                "observedDays": 51
+              },
+              {
+                "sku": "144100537",
+                "model": null,
+                "price": 780,
+                "listed": "2026-05-28",
+                "firstSeen": "2026-10-14",
+                "days": 190,
+                "observedDays": 51
+              },
+              {
+                "sku": "144106932",
+                "model": null,
+                "price": 7895,
+                "listed": "2026-10-21",
+                "firstSeen": "2026-10-22",
+                "days": 44,
+                "observedDays": 43
+              },
+              {
+                "sku": "144107300",
+                "model": null,
+                "price": 2205,
+                "listed": "2026-06-10",
+                "firstSeen": "2026-10-14",
+                "days": 177,
+                "observedDays": 51
+              },
+              {
+                "sku": "144113420",
+                "model": null,
+                "price": 3160,
+                "listed": "2026-06-25",
+                "firstSeen": "2026-10-14",
+                "days": 162,
+                "observedDays": 51
+              },
+              {
+                "sku": "144132964",
+                "model": null,
+                "price": 4230,
+                "listed": "2026-07-30",
+                "firstSeen": "2026-10-14",
+                "days": 127,
+                "observedDays": 51
+              },
+              {
+                "sku": "144136420",
+                "model": null,
+                "price": 940,
+                "listed": "2026-08-07",
+                "firstSeen": "2026-10-14",
+                "days": 119,
+                "observedDays": 51
+              },
+              {
+                "sku": "144155916",
+                "model": null,
+                "price": 6330,
+                "listed": "2026-09-17",
+                "firstSeen": "2026-10-14",
+                "days": 78,
+                "observedDays": 51
+              },
+              {
+                "sku": "144160882",
+                "model": null,
+                "price": 1005,
+                "listed": "2026-10-01",
+                "firstSeen": "2026-10-14",
+                "days": 64,
+                "observedDays": 51
+              },
+              {
+                "sku": "144164015",
+                "model": null,
+                "price": 1405,
+                "listed": "2026-10-08",
+                "firstSeen": "2026-10-14",
+                "days": 57,
+                "observedDays": 51
+              },
+              {
+                "sku": "144174155",
+                "model": null,
+                "price": 2450,
+                "listed": "2026-11-05",
+                "firstSeen": "2026-11-05",
+                "days": 29,
+                "observedDays": 29
+              },
+              {
+                "sku": "144174156",
+                "model": null,
+                "price": 3695,
+                "listed": "2026-11-05",
+                "firstSeen": "2026-11-05",
+                "days": 29,
+                "observedDays": 29
+              },
+              {
+                "sku": "144176640",
+                "model": null,
+                "price": 2970,
                 "listed": "2026-11-12",
-                "firstSeen": "2026-11-12",
+                "firstSeen": "2026-11-13",
                 "days": 22,
-                "observedDays": 22
+                "observedDays": 21
               },
               {
-                "sku": "144178460",
+                "sku": "144176649",
                 "model": null,
-                "price": 1215,
+                "price": 2090,
+                "listed": "2026-11-12",
+                "firstSeen": "2026-11-13",
+                "days": 22,
+                "observedDays": 21
+              },
+              {
+                "sku": "144176652",
+                "model": null,
+                "price": 1800,
+                "listed": "2026-11-12",
+                "firstSeen": "2026-11-13",
+                "days": 22,
+                "observedDays": 21
+              },
+              {
+                "sku": "144176699",
+                "model": null,
+                "price": 1975,
+                "listed": "2026-11-12",
+                "firstSeen": "2026-11-13",
+                "days": 22,
+                "observedDays": 21
+              },
+              {
+                "sku": "144176703",
+                "model": null,
+                "price": 2070,
+                "listed": "2026-11-12",
+                "firstSeen": "2026-11-13",
+                "days": 22,
+                "observedDays": 21
+              },
+              {
+                "sku": "144176812",
+                "model": null,
+                "price": 1760,
+                "listed": "2026-11-12",
+                "firstSeen": "2026-11-13",
+                "days": 22,
+                "observedDays": 21
+              },
+              {
+                "sku": "144176813",
+                "model": null,
+                "price": 8800,
+                "listed": "2026-11-12",
+                "firstSeen": "2026-11-13",
+                "days": 22,
+                "observedDays": 21
+              },
+              {
+                "sku": "144176814",
+                "model": null,
+                "price": 8985,
+                "listed": "2026-11-12",
+                "firstSeen": "2026-11-13",
+                "days": 22,
+                "observedDays": 21
+              },
+              {
+                "sku": "144178801",
+                "model": null,
+                "price": 2050,
                 "listed": "2026-11-17",
-                "firstSeen": "2026-11-18",
+                "firstSeen": "2026-11-17",
                 "days": 17,
-                "observedDays": 16
+                "observedDays": 17
               },
               {
-                "sku": "144178468",
+                "sku": "144179421",
                 "model": null,
-                "price": 1380,
+                "price": 3315,
                 "listed": "2026-11-17",
-                "firstSeen": "2026-11-18",
+                "firstSeen": "2026-11-17",
                 "days": 17,
-                "observedDays": 16
+                "observedDays": 17
               },
               {
-                "sku": "144185923",
+                "sku": "144179422",
                 "model": null,
-                "price": 670,
+                "price": 1960,
+                "listed": "2026-11-17",
+                "firstSeen": "2026-11-17",
+                "days": 17,
+                "observedDays": 17
+              },
+              {
+                "sku": "144179423",
+                "model": null,
+                "price": 1650,
+                "listed": "2026-11-17",
+                "firstSeen": "2026-11-17",
+                "days": 17,
+                "observedDays": 17
+              },
+              {
+                "sku": "144179474",
+                "model": null,
+                "price": 795,
+                "listed": "2026-11-17",
+                "firstSeen": "2026-11-17",
+                "days": 17,
+                "observedDays": 17
+              },
+              {
+                "sku": "144179478",
+                "model": null,
+                "price": 4520,
+                "listed": "2026-11-17",
+                "firstSeen": "2026-11-17",
+                "days": 17,
+                "observedDays": 17
+              },
+              {
+                "sku": "144179479",
+                "model": null,
+                "price": 6045,
+                "listed": "2026-11-17",
+                "firstSeen": "2026-11-17",
+                "days": 17,
+                "observedDays": 17
+              },
+              {
+                "sku": "144179482",
+                "model": null,
+                "price": 1630,
+                "listed": "2026-11-17",
+                "firstSeen": "2026-11-17",
+                "days": 17,
+                "observedDays": 17
+              },
+              {
+                "sku": "144179488",
+                "model": null,
+                "price": 2535,
+                "listed": "2026-11-17",
+                "firstSeen": "2026-11-17",
+                "days": 17,
+                "observedDays": 17
+              },
+              {
+                "sku": "144179489",
+                "model": null,
+                "price": 1600,
+                "listed": "2026-11-17",
+                "firstSeen": "2026-11-17",
+                "days": 17,
+                "observedDays": 17
+              },
+              {
+                "sku": "144179595",
+                "model": null,
+                "price": 1470,
+                "listed": "2026-11-17",
+                "firstSeen": "2026-11-17",
+                "days": 17,
+                "observedDays": 17
+              },
+              {
+                "sku": "144179596",
+                "model": null,
+                "price": 1895,
+                "listed": "2026-11-17",
+                "firstSeen": "2026-11-17",
+                "days": 17,
+                "observedDays": 17
+              },
+              {
+                "sku": "144179855",
+                "model": null,
+                "price": 3090,
+                "listed": "2026-11-17",
+                "firstSeen": "2026-11-17",
+                "days": 17,
+                "observedDays": 17
+              },
+              {
+                "sku": "144179884",
+                "model": null,
+                "price": 3180,
+                "listed": "2026-11-17",
+                "firstSeen": "2026-11-17",
+                "days": 17,
+                "observedDays": 17
+              },
+              {
+                "sku": "144183058",
+                "model": null,
+                "price": 1930,
+                "listed": "2026-11-24",
+                "firstSeen": "2026-11-26",
+                "days": 10,
+                "observedDays": 8
+              },
+              {
+                "sku": "144186048",
+                "model": null,
+                "price": 1575,
                 "listed": "2026-12-03",
                 "firstSeen": "2026-12-03",
                 "days": 1,
                 "observedDays": 1
               },
               {
-                "sku": "144187418",
+                "sku": "473825/28",
                 "model": null,
-                "price": 375,
+                "price": 1200,
+                "listed": "2026-11-28",
+                "firstSeen": "2026-11-28",
+                "days": 6,
+                "observedDays": 6
+              },
+              {
+                "sku": "470021/1",
+                "model": null,
+                "price": 2140,
+                "listed": "2026-11-19",
+                "firstSeen": "2026-11-19",
+                "days": 15,
+                "observedDays": 15
+              },
+              {
+                "sku": "445026/1",
+                "model": null,
+                "price": 6280,
+                "listed": "2026-09-03",
+                "firstSeen": "2026-10-14",
+                "days": 92,
+                "observedDays": 51
+              },
+              {
+                "sku": "435179/1",
+                "model": null,
+                "price": 1450,
+                "listed": "2026-06-25",
+                "firstSeen": "2026-10-14",
+                "days": 162,
+                "observedDays": 51
+              },
+              {
+                "sku": "420181/12",
+                "model": null,
+                "price": 1630,
+                "listed": "2026-04-09",
+                "firstSeen": "2026-10-14",
+                "days": 239,
+                "observedDays": 51
+              }
+            ]
+          },
+          "Prada": {
+            "live": 2221,
+            "arrivals": 11,
+            "departures": 13,
+            "turnoverPct": 0.58,
+            "turnoverPctPerDay": 0.7,
+            "medianDaysToSell": 17,
+            "medianDeparturePrice": 1130,
+            "events": [
+              {
+                "sku": "144122019",
+                "model": null,
+                "price": 1320,
+                "listed": "2026-08-25",
+                "firstSeen": "2026-10-13",
+                "days": 101,
+                "observedDays": 52
+              },
+              {
+                "sku": "144130299",
+                "model": null,
+                "price": 845,
+                "listed": "2026-10-14",
+                "firstSeen": "2026-10-14",
+                "days": 51,
+                "observedDays": 51
+              },
+              {
+                "sku": "144141683",
+                "model": null,
+                "price": 945,
+                "listed": "2026-11-19",
+                "firstSeen": "2026-11-19",
+                "days": 15,
+                "observedDays": 15
+              },
+              {
+                "sku": "144169292",
+                "model": null,
+                "price": 910,
                 "listed": "2026-12-03",
                 "firstSeen": "2026-12-03",
                 "days": 1,
                 "observedDays": 1
               },
               {
-                "sku": "432836/1",
+                "sku": "144181372",
                 "model": null,
-                "price": 1615,
-                "listed": "2026-05-23",
+                "price": 1010,
+                "listed": "2026-11-17",
+                "firstSeen": "2026-11-19",
+                "days": 17,
+                "observedDays": 15
+              },
+              {
+                "sku": "144181568",
+                "model": null,
+                "price": 1360,
+                "listed": "2026-11-17",
+                "firstSeen": "2026-11-19",
+                "days": 17,
+                "observedDays": 15
+              },
+              {
+                "sku": "144184931",
+                "model": null,
+                "price": 905,
+                "listed": "2026-11-24",
+                "firstSeen": "2026-11-24",
+                "days": 10,
+                "observedDays": 10
+              },
+              {
+                "sku": "443844/3",
+                "model": null,
+                "price": 2015,
+                "listed": "2026-07-14",
                 "firstSeen": "2026-10-13",
-                "days": 195,
+                "days": 143,
                 "observedDays": 52
               },
               {
-                "sku": "447472/3",
+                "sku": "463804/4",
                 "model": null,
-                "price": 3365,
-                "listed": "2026-09-21",
-                "firstSeen": "2026-10-13",
-                "days": 74,
-                "observedDays": 52
+                "price": 1600,
+                "listed": "2026-11-05",
+                "firstSeen": "2026-11-05",
+                "days": 29,
+                "observedDays": 29
               },
               {
-                "sku": "400119/3",
+                "sku": "471225/1",
                 "model": null,
-                "price": 1705,
-                "listed": "2026-12-02",
-                "firstSeen": "2026-12-03",
-                "days": 2,
-                "observedDays": 1
+                "price": 1130,
+                "listed": "2026-11-10",
+                "firstSeen": "2026-11-10",
+                "days": 24,
+                "observedDays": 24
+              },
+              {
+                "sku": "470699/1",
+                "model": null,
+                "price": 490,
+                "listed": "2026-11-21",
+                "firstSeen": "2026-11-21",
+                "days": 13,
+                "observedDays": 13
+              },
+              {
+                "sku": "473524/4",
+                "model": null,
+                "price": 1310,
+                "listed": "2026-11-21",
+                "firstSeen": "2026-11-21",
+                "days": 13,
+                "observedDays": 13
+              },
+              {
+                "sku": "473574/32",
+                "model": null,
+                "price": 1250,
+                "listed": "2026-11-28",
+                "firstSeen": "2026-11-30",
+                "days": 6,
+                "observedDays": 4
               }
             ]
           }
@@ -5258,57 +6349,57 @@
       "focus": [
         {
           "brand": "Hermès",
-          "total": 287618,
+          "total": 287729,
           "low": 100
         },
         {
           "brand": "Chanel",
-          "total": 227308,
+          "total": 228392,
           "low": 100
         },
         {
           "brand": "The Row",
-          "total": 5515,
+          "total": 5519,
           "low": 101
         },
         {
           "brand": "Louis Vuitton",
-          "total": 680917,
+          "total": 681657,
           "low": 100
         },
         {
           "brand": "Goyard",
-          "total": 9322,
+          "total": 9359,
           "low": 100
         },
         {
           "brand": "Dior",
-          "total": 132205,
+          "total": 132827,
           "low": 100
         },
         {
           "brand": "Cartier",
-          "total": 91146,
+          "total": 91455,
           "low": 100
         },
         {
           "brand": "Rolex",
-          "total": 158105,
+          "total": 158069,
           "low": 100
         },
         {
           "brand": "Prada",
-          "total": 223171,
+          "total": 223724,
           "low": 100
         },
         {
           "brand": "Bottega Veneta",
-          "total": 71716,
+          "total": 71760,
           "low": 100
         },
         {
           "brand": "Celine",
-          "total": 94251,
+          "total": 94786,
           "low": 100
         }
       ]
@@ -5389,7 +6480,7 @@
           "series": [
             {
               "date": "2026-11-04",
-              "value": 48
+              "value": 49
             },
             {
               "date": "2026-11-05",
@@ -5417,7 +6508,7 @@
             },
             {
               "date": "2026-11-11",
-              "value": 58
+              "value": 59
             },
             {
               "date": "2026-11-12",
@@ -5429,7 +6520,7 @@
             },
             {
               "date": "2026-11-14",
-              "value": 70
+              "value": 71
             },
             {
               "date": "2026-11-15",
@@ -5445,51 +6536,51 @@
             },
             {
               "date": "2026-11-18",
-              "value": 57
+              "value": 58
             },
             {
               "date": "2026-11-19",
-              "value": 64
+              "value": 65
             },
             {
               "date": "2026-11-20",
-              "value": 69
+              "value": 70
             },
             {
               "date": "2026-11-21",
-              "value": 77
-            },
-            {
-              "date": "2026-11-22",
-              "value": 83
-            },
-            {
-              "date": "2026-11-23",
-              "value": 71
-            },
-            {
-              "date": "2026-11-24",
-              "value": 68
-            },
-            {
-              "date": "2026-11-25",
-              "value": 71
-            },
-            {
-              "date": "2026-11-26",
               "value": 80
             },
             {
-              "date": "2026-11-27",
-              "value": 98
+              "date": "2026-11-22",
+              "value": 85
             },
             {
-              "date": "2026-11-28",
+              "date": "2026-11-23",
+              "value": 73
+            },
+            {
+              "date": "2026-11-24",
+              "value": 69
+            },
+            {
+              "date": "2026-11-25",
+              "value": 72
+            },
+            {
+              "date": "2026-11-26",
+              "value": 78
+            },
+            {
+              "date": "2026-11-27",
               "value": 100
             },
             {
+              "date": "2026-11-28",
+              "value": 99
+            },
+            {
               "date": "2026-11-29",
-              "value": 95
+              "value": 96
             },
             {
               "date": "2026-11-30",
@@ -5501,21 +6592,21 @@
             },
             {
               "date": "2026-12-02",
-              "value": 71
+              "value": 70
             },
             {
               "date": "2026-12-03",
-              "value": 74
+              "value": 73
             },
             {
               "date": "2026-12-04",
-              "value": 90
+              "value": 78
             }
           ],
           "rel": [
             {
               "date": "2026-11-04",
-              "value": 2.0545
+              "value": 2.0731
             },
             {
               "date": "2026-11-05",
@@ -5523,119 +6614,119 @@
             },
             {
               "date": "2026-11-06",
-              "value": 2.0031
+              "value": 1.9969
             },
             {
               "date": "2026-11-07",
-              "value": 1.9869
+              "value": 2.0127
             },
             {
               "date": "2026-11-08",
-              "value": 2.0749
+              "value": 2.0852
             },
             {
               "date": "2026-11-09",
-              "value": 1.9511
+              "value": 1.9333
             },
             {
               "date": "2026-11-10",
-              "value": 2.0155
+              "value": 2.0281
             },
             {
               "date": "2026-11-11",
-              "value": 1.9938
+              "value": 2.0031
             },
             {
               "date": "2026-11-12",
-              "value": 2.1529
+              "value": 2.1662
             },
             {
               "date": "2026-11-13",
-              "value": 2.1789
+              "value": 2.1651
             },
             {
               "date": "2026-11-14",
-              "value": 2.1212
+              "value": 2.1515
             },
             {
               "date": "2026-11-15",
-              "value": 2.2173
+              "value": 2.1768
             },
             {
               "date": "2026-11-16",
-              "value": 2.2522
-            },
-            {
-              "date": "2026-11-17",
-              "value": 2.1728
-            },
-            {
-              "date": "2026-11-18",
-              "value": 1.9533
-            },
-            {
-              "date": "2026-11-19",
-              "value": 2.1796
-            },
-            {
-              "date": "2026-11-20",
-              "value": 2.2725
-            },
-            {
-              "date": "2026-11-21",
-              "value": 2.2115
-            },
-            {
-              "date": "2026-11-22",
-              "value": 2.3114
-            },
-            {
-              "date": "2026-11-23",
-              "value": 2.2188
-            },
-            {
-              "date": "2026-11-24",
-              "value": 2.119
-            },
-            {
-              "date": "2026-11-25",
-              "value": 2.1634
-            },
-            {
-              "date": "2026-11-26",
-              "value": 2.2392
-            },
-            {
-              "date": "2026-11-27",
-              "value": 2.2136
-            },
-            {
-              "date": "2026-11-28",
-              "value": 2.3013
-            },
-            {
-              "date": "2026-11-29",
-              "value": 2.2967
-            },
-            {
-              "date": "2026-11-30",
               "value": 2.2449
             },
             {
+              "date": "2026-11-17",
+              "value": 2.1662
+            },
+            {
+              "date": "2026-11-18",
+              "value": 2.0063
+            },
+            {
+              "date": "2026-11-19",
+              "value": 2.2274
+            },
+            {
+              "date": "2026-11-20",
+              "value": 2.2714
+            },
+            {
+              "date": "2026-11-21",
+              "value": 2.2386
+            },
+            {
+              "date": "2026-11-22",
+              "value": 2.2855
+            },
+            {
+              "date": "2026-11-23",
+              "value": 2.2368
+            },
+            {
+              "date": "2026-11-24",
+              "value": 2.1495
+            },
+            {
+              "date": "2026-11-25",
+              "value": 2.1458
+            },
+            {
+              "date": "2026-11-26",
+              "value": 2.1661
+            },
+            {
+              "date": "2026-11-27",
+              "value": 2.2671
+            },
+            {
+              "date": "2026-11-28",
+              "value": 2.2491
+            },
+            {
+              "date": "2026-11-29",
+              "value": 2.2754
+            },
+            {
+              "date": "2026-11-30",
+              "value": 2.2329
+            },
+            {
               "date": "2026-12-01",
-              "value": 2.2175
+              "value": 2.2111
             },
             {
               "date": "2026-12-02",
-              "value": 2.1877
+              "value": 2.1442
             },
             {
               "date": "2026-12-03",
-              "value": 2.2611
+              "value": 2.2238
             },
             {
               "date": "2026-12-04",
-              "value": 2.2603
+              "value": 2.2396
             }
           ]
         },
@@ -5658,39 +6749,39 @@
             },
             {
               "date": "2026-11-07",
-              "value": 59
+              "value": 55
             },
             {
               "date": "2026-11-08",
-              "value": 60
+              "value": 59
             },
             {
               "date": "2026-11-09",
-              "value": 47
-            },
-            {
-              "date": "2026-11-10",
-              "value": 46
-            },
-            {
-              "date": "2026-11-11",
-              "value": 46
-            },
-            {
-              "date": "2026-11-12",
-              "value": 53
-            },
-            {
-              "date": "2026-11-13",
               "value": 48
             },
             {
+              "date": "2026-11-10",
+              "value": 45
+            },
+            {
+              "date": "2026-11-11",
+              "value": 48
+            },
+            {
+              "date": "2026-11-12",
+              "value": 49
+            },
+            {
+              "date": "2026-11-13",
+              "value": 47
+            },
+            {
               "date": "2026-11-14",
-              "value": 54
+              "value": 53
             },
             {
               "date": "2026-11-15",
-              "value": 60
+              "value": 65
             },
             {
               "date": "2026-11-16",
@@ -5702,15 +6793,15 @@
             },
             {
               "date": "2026-11-18",
-              "value": 51
+              "value": 47
             },
             {
               "date": "2026-11-19",
-              "value": 53
+              "value": 48
             },
             {
               "date": "2026-11-20",
-              "value": 49
+              "value": 51
             },
             {
               "date": "2026-11-21",
@@ -5718,61 +6809,61 @@
             },
             {
               "date": "2026-11-22",
-              "value": 62
+              "value": 64
             },
             {
               "date": "2026-11-23",
-              "value": 55
+              "value": 57
             },
             {
               "date": "2026-11-24",
-              "value": 57
-            },
-            {
-              "date": "2026-11-25",
               "value": 52
             },
             {
-              "date": "2026-11-26",
-              "value": 57
-            },
-            {
-              "date": "2026-11-27",
-              "value": 80
-            },
-            {
-              "date": "2026-11-28",
-              "value": 77
-            },
-            {
-              "date": "2026-11-29",
-              "value": 70
-            },
-            {
-              "date": "2026-11-30",
-              "value": 59
-            },
-            {
-              "date": "2026-12-01",
-              "value": 59
-            },
-            {
-              "date": "2026-12-02",
-              "value": 58
-            },
-            {
-              "date": "2026-12-03",
+              "date": "2026-11-25",
               "value": 55
             },
             {
+              "date": "2026-11-26",
+              "value": 60
+            },
+            {
+              "date": "2026-11-27",
+              "value": 77
+            },
+            {
+              "date": "2026-11-28",
+              "value": 81
+            },
+            {
+              "date": "2026-11-29",
+              "value": 73
+            },
+            {
+              "date": "2026-11-30",
+              "value": 61
+            },
+            {
+              "date": "2026-12-01",
+              "value": 58
+            },
+            {
+              "date": "2026-12-02",
+              "value": 60
+            },
+            {
+              "date": "2026-12-03",
+              "value": 54
+            },
+            {
               "date": "2026-12-04",
-              "value": 68
+              "value": 59
             }
           ],
           "rel": [
             {
               "date": "2026-11-04",
-              "value": 1.4981
+              "value": 1.4808
             },
             {
               "date": "2026-11-05",
@@ -5780,119 +6871,119 @@
             },
             {
               "date": "2026-11-06",
-              "value": 1.5278
+              "value": 1.5231
             },
             {
               "date": "2026-11-07",
-              "value": 1.699
+              "value": 1.6043
             },
             {
               "date": "2026-11-08",
-              "value": 1.7054
+              "value": 1.6853
             },
             {
               "date": "2026-11-09",
-              "value": 1.581
+              "value": 1.6
             },
             {
               "date": "2026-11-10",
-              "value": 1.5714
+              "value": 1.5469
             },
             {
               "date": "2026-11-11",
-              "value": 1.5813
+              "value": 1.6296
             },
             {
               "date": "2026-11-12",
-              "value": 1.7829
+              "value": 1.6585
             },
             {
               "date": "2026-11-13",
-              "value": 1.6869
+              "value": 1.6413
             },
             {
               "date": "2026-11-14",
-              "value": 1.6364
+              "value": 1.6061
             },
             {
               "date": "2026-11-15",
-              "value": 1.7277
+              "value": 1.8376
             },
             {
               "date": "2026-11-16",
-              "value": 1.6973
+              "value": 1.6918
             },
             {
               "date": "2026-11-17",
-              "value": 1.7315
+              "value": 1.7262
             },
             {
               "date": "2026-11-18",
-              "value": 1.7477
+              "value": 1.6258
             },
             {
               "date": "2026-11-19",
-              "value": 1.805
+              "value": 1.6449
             },
             {
               "date": "2026-11-20",
-              "value": 1.6138
+              "value": 1.6549
             },
             {
               "date": "2026-11-21",
-              "value": 1.752
+              "value": 1.7069
             },
             {
               "date": "2026-11-22",
-              "value": 1.7266
+              "value": 1.7209
             },
             {
               "date": "2026-11-23",
-              "value": 1.7188
+              "value": 1.7465
             },
             {
               "date": "2026-11-24",
-              "value": 1.7762
+              "value": 1.6199
             },
             {
               "date": "2026-11-25",
-              "value": 1.5845
+              "value": 1.6391
             },
             {
               "date": "2026-11-26",
-              "value": 1.5954
+              "value": 1.6662
             },
             {
               "date": "2026-11-27",
-              "value": 1.807
+              "value": 1.7457
             },
             {
               "date": "2026-11-28",
-              "value": 1.772
+              "value": 1.8401
             },
             {
               "date": "2026-11-29",
-              "value": 1.6923
+              "value": 1.7302
             },
             {
               "date": "2026-11-30",
-              "value": 1.6556
+              "value": 1.7026
             },
             {
               "date": "2026-12-01",
-              "value": 1.7215
+              "value": 1.6874
             },
             {
               "date": "2026-12-02",
-              "value": 1.7871
+              "value": 1.8379
             },
             {
               "date": "2026-12-03",
-              "value": 1.6806
+              "value": 1.645
             },
             {
               "date": "2026-12-04",
-              "value": 1.7078
+              "value": 1.6941
             }
           ]
         },
@@ -5931,7 +7022,7 @@
             },
             {
               "date": "2026-11-11",
-              "value": 8
+              "value": 9
             },
             {
               "date": "2026-11-12",
@@ -5939,7 +7030,7 @@
             },
             {
               "date": "2026-11-13",
-              "value": 8
+              "value": 9
             },
             {
               "date": "2026-11-14",
@@ -5987,7 +7078,7 @@
             },
             {
               "date": "2026-11-25",
-              "value": 9
+              "value": 8
             },
             {
               "date": "2026-11-26",
@@ -5999,7 +7090,7 @@
             },
             {
               "date": "2026-11-28",
-              "value": 10
+              "value": 11
             },
             {
               "date": "2026-11-29",
@@ -6019,17 +7110,17 @@
             },
             {
               "date": "2026-12-03",
-              "value": 8
+              "value": 9
             },
             {
               "date": "2026-12-04",
-              "value": 9
+              "value": 8
             }
           ],
           "rel": [
             {
               "date": "2026-11-04",
-              "value": 0.2996
+              "value": 0.2962
             },
             {
               "date": "2026-11-05",
@@ -6037,35 +7128,35 @@
             },
             {
               "date": "2026-11-06",
-              "value": 0.2716
+              "value": 0.2708
             },
             {
               "date": "2026-11-07",
-              "value": 0.2592
+              "value": 0.2625
             },
             {
               "date": "2026-11-08",
-              "value": 0.2842
+              "value": 0.2856
             },
             {
               "date": "2026-11-09",
-              "value": 0.2691
+              "value": 0.2667
             },
             {
               "date": "2026-11-10",
-              "value": 0.3075
+              "value": 0.3094
             },
             {
               "date": "2026-11-11",
-              "value": 0.275
+              "value": 0.3056
             },
             {
               "date": "2026-11-12",
-              "value": 0.3364
+              "value": 0.3385
             },
             {
               "date": "2026-11-13",
-              "value": 0.2812
+              "value": 0.3143
             },
             {
               "date": "2026-11-14",
@@ -6073,83 +7164,83 @@
             },
             {
               "date": "2026-11-15",
-              "value": 0.3168
+              "value": 0.311
             },
             {
               "date": "2026-11-16",
-              "value": 0.2938
+              "value": 0.2928
             },
             {
               "date": "2026-11-17",
-              "value": 0.2716
+              "value": 0.2708
             },
             {
               "date": "2026-11-18",
-              "value": 0.3427
+              "value": 0.3459
             },
             {
               "date": "2026-11-19",
-              "value": 0.3065
+              "value": 0.3084
             },
             {
               "date": "2026-11-20",
-              "value": 0.2964
+              "value": 0.292
             },
             {
               "date": "2026-11-21",
-              "value": 0.2872
+              "value": 0.2798
             },
             {
               "date": "2026-11-22",
-              "value": 0.2785
+              "value": 0.2689
             },
             {
               "date": "2026-11-23",
-              "value": 0.2813
+              "value": 0.2758
             },
             {
               "date": "2026-11-24",
-              "value": 0.2805
+              "value": 0.2804
             },
             {
               "date": "2026-11-25",
-              "value": 0.2742
+              "value": 0.2384
             },
             {
               "date": "2026-11-26",
-              "value": 0.2799
+              "value": 0.2777
             },
             {
               "date": "2026-11-27",
-              "value": 0.2485
+              "value": 0.2494
             },
             {
               "date": "2026-11-28",
-              "value": 0.2301
+              "value": 0.2499
             },
             {
               "date": "2026-11-29",
-              "value": 0.2659
+              "value": 0.2607
             },
             {
               "date": "2026-11-30",
-              "value": 0.4209
+              "value": 0.4187
             },
             {
               "date": "2026-12-01",
-              "value": 0.2918
+              "value": 0.2909
             },
             {
               "date": "2026-12-02",
-              "value": 0.2773
+              "value": 0.2757
             },
             {
               "date": "2026-12-03",
-              "value": 0.2444
+              "value": 0.2742
             },
             {
               "date": "2026-12-04",
-              "value": 0.226
+              "value": 0.2297
             }
           ]
         },
@@ -6168,11 +7259,11 @@
             },
             {
               "date": "2026-11-06",
-              "value": 25
+              "value": 26
             },
             {
               "date": "2026-11-07",
-              "value": 30
+              "value": 29
             },
             {
               "date": "2026-11-08",
@@ -6180,7 +7271,7 @@
             },
             {
               "date": "2026-11-09",
-              "value": 25
+              "value": 26
             },
             {
               "date": "2026-11-10",
@@ -6192,11 +7283,11 @@
             },
             {
               "date": "2026-11-12",
-              "value": 28
+              "value": 29
             },
             {
               "date": "2026-11-13",
-              "value": 26
+              "value": 27
             },
             {
               "date": "2026-11-14",
@@ -6224,7 +7315,7 @@
             },
             {
               "date": "2026-11-20",
-              "value": 27
+              "value": 28
             },
             {
               "date": "2026-11-21",
@@ -6232,11 +7323,11 @@
             },
             {
               "date": "2026-11-22",
-              "value": 32
+              "value": 34
             },
             {
               "date": "2026-11-23",
-              "value": 28
+              "value": 29
             },
             {
               "date": "2026-11-24",
@@ -6252,11 +7343,11 @@
             },
             {
               "date": "2026-11-27",
-              "value": 36
+              "value": 37
             },
             {
               "date": "2026-11-28",
-              "value": 36
+              "value": 37
             },
             {
               "date": "2026-11-29",
@@ -6268,7 +7359,7 @@
             },
             {
               "date": "2026-12-01",
-              "value": 31
+              "value": 30
             },
             {
               "date": "2026-12-02",
@@ -6280,13 +7371,13 @@
             },
             {
               "date": "2026-12-04",
-              "value": 32
+              "value": 27
             }
           ],
           "rel": [
             {
               "date": "2026-11-04",
-              "value": 0.8988
+              "value": 0.8885
             },
             {
               "date": "2026-11-05",
@@ -6294,35 +7385,35 @@
             },
             {
               "date": "2026-11-06",
-              "value": 0.8488
+              "value": 0.88
             },
             {
               "date": "2026-11-07",
-              "value": 0.8639
+              "value": 0.8459
             },
             {
               "date": "2026-11-08",
-              "value": 0.8527
+              "value": 0.8569
             },
             {
               "date": "2026-11-09",
-              "value": 0.841
+              "value": 0.8667
             },
             {
               "date": "2026-11-10",
-              "value": 0.9224
-            },
-            {
-              "date": "2026-11-11",
               "value": 0.9281
             },
             {
+              "date": "2026-11-11",
+              "value": 0.9167
+            },
+            {
               "date": "2026-11-12",
-              "value": 0.9419
+              "value": 0.9815
             },
             {
               "date": "2026-11-13",
-              "value": 0.9137
+              "value": 0.9429
             },
             {
               "date": "2026-11-14",
@@ -6330,83 +7421,83 @@
             },
             {
               "date": "2026-11-15",
-              "value": 0.9503
+              "value": 0.9329
             },
             {
               "date": "2026-11-16",
-              "value": 0.8813
+              "value": 0.8784
             },
             {
               "date": "2026-11-17",
-              "value": 0.8827
+              "value": 0.88
             },
             {
               "date": "2026-11-18",
-              "value": 0.891
+              "value": 0.8994
             },
             {
               "date": "2026-11-19",
-              "value": 0.8514
+              "value": 0.8567
             },
             {
               "date": "2026-11-20",
-              "value": 0.8892
+              "value": 0.9086
             },
             {
               "date": "2026-11-21",
-              "value": 0.9191
+              "value": 0.8954
             },
             {
               "date": "2026-11-22",
-              "value": 0.8911
+              "value": 0.9142
             },
             {
               "date": "2026-11-23",
-              "value": 0.875
+              "value": 0.8886
             },
             {
               "date": "2026-11-24",
-              "value": 0.9037
+              "value": 0.9034
             },
             {
               "date": "2026-11-25",
-              "value": 0.8532
+              "value": 0.8345
             },
             {
               "date": "2026-11-26",
-              "value": 0.8957
+              "value": 0.8887
             },
             {
               "date": "2026-11-27",
-              "value": 0.8131
+              "value": 0.8388
             },
             {
               "date": "2026-11-28",
-              "value": 0.8285
+              "value": 0.8406
             },
             {
               "date": "2026-11-29",
-              "value": 0.8945
+              "value": 0.877
             },
             {
               "date": "2026-11-30",
-              "value": 0.8418
+              "value": 0.8374
             },
             {
               "date": "2026-12-01",
-              "value": 0.9045
+              "value": 0.8728
             },
             {
               "date": "2026-12-02",
-              "value": 0.8319
+              "value": 0.8271
             },
             {
               "date": "2026-12-03",
-              "value": 0.8556
+              "value": 0.8529
             },
             {
               "date": "2026-12-04",
-              "value": 0.8037
+              "value": 0.7753
             }
           ]
         },
@@ -6417,7 +7508,7 @@
           "series": [
             {
               "date": "2026-11-04",
-              "value": 36
+              "value": 37
             },
             {
               "date": "2026-11-05",
@@ -6429,11 +7520,11 @@
             },
             {
               "date": "2026-11-07",
-              "value": 56
+              "value": 57
             },
             {
               "date": "2026-11-08",
-              "value": 50
+              "value": 49
             },
             {
               "date": "2026-11-09",
@@ -6477,39 +7568,39 @@
             },
             {
               "date": "2026-11-19",
-              "value": 38
+              "value": 39
             },
             {
               "date": "2026-11-20",
-              "value": 38
-            },
-            {
-              "date": "2026-11-21",
-              "value": 45
-            },
-            {
-              "date": "2026-11-22",
-              "value": 46
-            },
-            {
-              "date": "2026-11-23",
               "value": 40
             },
             {
-              "date": "2026-11-24",
-              "value": 43
-            },
-            {
-              "date": "2026-11-25",
+              "date": "2026-11-21",
               "value": 46
             },
             {
+              "date": "2026-11-22",
+              "value": 47
+            },
+            {
+              "date": "2026-11-23",
+              "value": 43
+            },
+            {
+              "date": "2026-11-24",
+              "value": 44
+            },
+            {
+              "date": "2026-11-25",
+              "value": 49
+            },
+            {
               "date": "2026-11-26",
-              "value": 55
+              "value": 54
             },
             {
               "date": "2026-11-27",
-              "value": 58
+              "value": 55
             },
             {
               "date": "2026-11-28",
@@ -6517,15 +7608,15 @@
             },
             {
               "date": "2026-11-29",
-              "value": 54
+              "value": 56
             },
             {
               "date": "2026-11-30",
-              "value": 48
+              "value": 49
             },
             {
               "date": "2026-12-01",
-              "value": 47
+              "value": 48
             },
             {
               "date": "2026-12-02",
@@ -6537,13 +7628,13 @@
             },
             {
               "date": "2026-12-04",
-              "value": 56
+              "value": 51
             }
           ],
           "rel": [
             {
               "date": "2026-11-04",
-              "value": 1.5409
+              "value": 1.5654
             },
             {
               "date": "2026-11-05",
@@ -6551,35 +7642,35 @@
             },
             {
               "date": "2026-11-06",
-              "value": 1.5278
+              "value": 1.5231
             },
             {
               "date": "2026-11-07",
-              "value": 1.6126
+              "value": 1.6627
             },
             {
               "date": "2026-11-08",
-              "value": 1.4212
+              "value": 1.3996
             },
             {
               "date": "2026-11-09",
-              "value": 1.4465
+              "value": 1.4333
             },
             {
               "date": "2026-11-10",
-              "value": 1.3665
-            },
-            {
-              "date": "2026-11-11",
               "value": 1.375
             },
             {
+              "date": "2026-11-11",
+              "value": 1.358
+            },
+            {
               "date": "2026-11-12",
-              "value": 1.3119
+              "value": 1.32
             },
             {
               "date": "2026-11-13",
-              "value": 1.4409
+              "value": 1.4317
             },
             {
               "date": "2026-11-14",
@@ -6587,90 +7678,90 @@
             },
             {
               "date": "2026-11-15",
-              "value": 1.2958
+              "value": 1.2722
             },
             {
               "date": "2026-11-16",
-              "value": 1.273
+              "value": 1.2689
             },
             {
               "date": "2026-11-17",
-              "value": 1.358
+              "value": 1.3538
             },
             {
               "date": "2026-11-18",
-              "value": 1.405
+              "value": 1.4182
             },
             {
               "date": "2026-11-19",
-              "value": 1.2941
+              "value": 1.3364
             },
             {
               "date": "2026-11-20",
-              "value": 1.2515
+              "value": 1.2979
             },
             {
               "date": "2026-11-21",
-              "value": 1.2924
+              "value": 1.2872
             },
             {
               "date": "2026-11-22",
-              "value": 1.281
+              "value": 1.2637
             },
             {
               "date": "2026-11-23",
-              "value": 1.25
+              "value": 1.3175
             },
             {
               "date": "2026-11-24",
-              "value": 1.3399
+              "value": 1.3707
             },
             {
               "date": "2026-11-25",
-              "value": 1.4017
+              "value": 1.4603
             },
             {
               "date": "2026-11-26",
-              "value": 1.5394
+              "value": 1.4996
             },
             {
               "date": "2026-11-27",
-              "value": 1.3101
+              "value": 1.2469
             },
             {
               "date": "2026-11-28",
-              "value": 1.3117
+              "value": 1.2949
             },
             {
               "date": "2026-11-29",
-              "value": 1.3055
+              "value": 1.3273
             },
             {
               "date": "2026-11-30",
-              "value": 1.3469
+              "value": 1.3677
             },
             {
               "date": "2026-12-01",
-              "value": 1.3714
+              "value": 1.3965
             },
             {
               "date": "2026-12-02",
-              "value": 1.479
+              "value": 1.4703
             },
             {
               "date": "2026-12-03",
-              "value": 1.4361
+              "value": 1.4317
             },
             {
               "date": "2026-12-04",
-              "value": 1.4064
+              "value": 1.4644
             }
           ]
         },
         {
           "brand": "Hermès",
           "keyword": "hermes",
-          "scale": 1,
+          "scale": 1.0009,
           "series": [
             {
               "date": "2026-11-04",
@@ -6698,7 +7789,7 @@
             },
             {
               "date": "2026-11-10",
-              "value": 28
+              "value": 27
             },
             {
               "date": "2026-11-11",
@@ -6722,7 +7813,7 @@
             },
             {
               "date": "2026-11-16",
-              "value": 30
+              "value": 31
             },
             {
               "date": "2026-11-17",
@@ -6742,19 +7833,19 @@
             },
             {
               "date": "2026-11-21",
-              "value": 34
+              "value": 33
             },
             {
               "date": "2026-11-22",
-              "value": 32
+              "value": 34
             },
             {
               "date": "2026-11-23",
-              "value": 30
+              "value": 31
             },
             {
               "date": "2026-11-24",
-              "value": 29
+              "value": 30
             },
             {
               "date": "2026-11-25",
@@ -6762,7 +7853,7 @@
             },
             {
               "date": "2026-11-26",
-              "value": 30
+              "value": 29
             },
             {
               "date": "2026-11-27",
@@ -6770,7 +7861,7 @@
             },
             {
               "date": "2026-11-28",
-              "value": 36
+              "value": 35
             },
             {
               "date": "2026-11-29",
@@ -6778,11 +7869,11 @@
             },
             {
               "date": "2026-11-30",
-              "value": 32
+              "value": 31
             },
             {
               "date": "2026-12-01",
-              "value": 30
+              "value": 31
             },
             {
               "date": "2026-12-02",
@@ -6790,17 +7881,17 @@
             },
             {
               "date": "2026-12-03",
-              "value": 29
+              "value": 30
             },
             {
               "date": "2026-12-04",
-              "value": 33
+              "value": 30
             }
           ],
           "rel": [
             {
               "date": "2026-11-04",
-              "value": 1.0272
+              "value": 1.0154
             },
             {
               "date": "2026-11-05",
@@ -6808,35 +7899,35 @@
             },
             {
               "date": "2026-11-06",
-              "value": 1.0525
+              "value": 1.0492
             },
             {
               "date": "2026-11-07",
-              "value": 0.8639
+              "value": 0.8751
             },
             {
               "date": "2026-11-08",
-              "value": 0.8527
+              "value": 0.8569
             },
             {
               "date": "2026-11-09",
-              "value": 0.9083
+              "value": 0.9
             },
             {
               "date": "2026-11-10",
-              "value": 0.9565
+              "value": 0.9281
             },
             {
               "date": "2026-11-11",
-              "value": 0.9969
+              "value": 0.9846
             },
             {
               "date": "2026-11-12",
-              "value": 0.9755
+              "value": 0.9815
             },
             {
               "date": "2026-11-13",
-              "value": 0.9489
+              "value": 0.9429
             },
             {
               "date": "2026-11-14",
@@ -6844,90 +7935,90 @@
             },
             {
               "date": "2026-11-15",
-              "value": 0.8351
+              "value": 0.8198
             },
             {
               "date": "2026-11-16",
-              "value": 0.9792
+              "value": 1.0086
             },
             {
               "date": "2026-11-17",
-              "value": 0.9506
+              "value": 0.9477
             },
             {
               "date": "2026-11-18",
-              "value": 0.9252
+              "value": 0.934
             },
             {
               "date": "2026-11-19",
-              "value": 0.9195
+              "value": 0.9252
             },
             {
               "date": "2026-11-20",
-              "value": 0.9551
+              "value": 0.941
             },
             {
               "date": "2026-11-21",
-              "value": 0.9765
+              "value": 0.9234
             },
             {
               "date": "2026-11-22",
-              "value": 0.8911
+              "value": 0.9142
             },
             {
               "date": "2026-11-23",
-              "value": 0.9375
+              "value": 0.9499
             },
             {
               "date": "2026-11-24",
-              "value": 0.9037
+              "value": 0.9346
             },
             {
               "date": "2026-11-25",
-              "value": 0.9141
+              "value": 0.8941
             },
             {
               "date": "2026-11-26",
-              "value": 0.8397
+              "value": 0.8054
             },
             {
               "date": "2026-11-27",
-              "value": 0.768
+              "value": 0.7708
             },
             {
               "date": "2026-11-28",
-              "value": 0.8285
+              "value": 0.7951
             },
             {
               "date": "2026-11-29",
-              "value": 0.8703
+              "value": 0.8533
             },
             {
               "date": "2026-11-30",
-              "value": 0.898
+              "value": 0.8653
             },
             {
               "date": "2026-12-01",
-              "value": 0.8753
+              "value": 0.9019
             },
             {
               "date": "2026-12-02",
-              "value": 0.9552
+              "value": 0.9496
             },
             {
               "date": "2026-12-03",
-              "value": 0.8861
+              "value": 0.9139
             },
             {
               "date": "2026-12-04",
-              "value": 0.8288
+              "value": 0.8614
             }
           ]
         },
         {
           "brand": "The Row",
           "keyword": "the row bag",
-          "scale": 1,
+          "scale": 1.0009,
           "series": [
             {
               "date": "2026-11-04",
@@ -6975,7 +8066,7 @@
             },
             {
               "date": "2026-11-15",
-              "value": 1
+              "value": 2
             },
             {
               "date": "2026-11-16",
@@ -7057,7 +8148,7 @@
           "rel": [
             {
               "date": "2026-11-04",
-              "value": 0.0428
+              "value": 0.0423
             },
             {
               "date": "2026-11-05",
@@ -7065,35 +8156,35 @@
             },
             {
               "date": "2026-11-06",
-              "value": 0.034
+              "value": 0.0338
             },
             {
               "date": "2026-11-07",
-              "value": 0.0288
+              "value": 0.0292
             },
             {
               "date": "2026-11-08",
-              "value": 0.0284
+              "value": 0.0286
             },
             {
               "date": "2026-11-09",
-              "value": 0.0336
+              "value": 0.0333
             },
             {
               "date": "2026-11-10",
-              "value": 0.0342
-            },
-            {
-              "date": "2026-11-11",
               "value": 0.0344
             },
             {
+              "date": "2026-11-11",
+              "value": 0.034
+            },
+            {
               "date": "2026-11-12",
-              "value": 0.0336
+              "value": 0.0338
             },
             {
               "date": "2026-11-13",
-              "value": 0.0351
+              "value": 0.0349
             },
             {
               "date": "2026-11-14",
@@ -7101,39 +8192,39 @@
             },
             {
               "date": "2026-11-15",
-              "value": 0.0288
+              "value": 0.0565
             },
             {
               "date": "2026-11-16",
-              "value": 0.0326
+              "value": 0.0325
             },
             {
               "date": "2026-11-17",
-              "value": 0.034
+              "value": 0.0338
             },
             {
               "date": "2026-11-18",
-              "value": 0.0343
+              "value": 0.0346
             },
             {
               "date": "2026-11-19",
-              "value": 0.0341
+              "value": 0.0343
             },
             {
               "date": "2026-11-20",
-              "value": 0.0329
+              "value": 0.0324
             },
             {
               "date": "2026-11-21",
-              "value": 0.0287
+              "value": 0.028
             },
             {
               "date": "2026-11-22",
-              "value": 0.0278
+              "value": 0.0269
             },
             {
               "date": "2026-11-23",
-              "value": 0.0313
+              "value": 0.0306
             },
             {
               "date": "2026-11-24",
@@ -7141,54 +8232,54 @@
             },
             {
               "date": "2026-11-25",
-              "value": 0.0305
+              "value": 0.0298
             },
             {
               "date": "2026-11-26",
-              "value": 0.028
+              "value": 0.0278
             },
             {
               "date": "2026-11-27",
-              "value": 0.0226
+              "value": 0.0227
             },
             {
               "date": "2026-11-28",
-              "value": 0.023
+              "value": 0.0227
             },
             {
               "date": "2026-11-29",
-              "value": 0.0242
+              "value": 0.0237
             },
             {
               "date": "2026-11-30",
-              "value": 0.0281
+              "value": 0.0279
             },
             {
               "date": "2026-12-01",
-              "value": 0.0292
+              "value": 0.0291
             },
             {
               "date": "2026-12-02",
-              "value": 0.0308
-            },
-            {
-              "date": "2026-12-03",
               "value": 0.0306
             },
             {
+              "date": "2026-12-03",
+              "value": 0.0305
+            },
+            {
               "date": "2026-12-04",
-              "value": 0.0251
+              "value": 0.0287
             }
           ]
         },
         {
           "brand": "Dior",
           "keyword": "dior",
-          "scale": 1,
+          "scale": 1.0009,
           "series": [
             {
               "date": "2026-11-04",
-              "value": 42
+              "value": 43
             },
             {
               "date": "2026-11-05",
@@ -7200,11 +8291,11 @@
             },
             {
               "date": "2026-11-07",
-              "value": 61
+              "value": 61.1
             },
             {
               "date": "2026-11-08",
-              "value": 62
+              "value": 62.1
             },
             {
               "date": "2026-11-09",
@@ -7220,7 +8311,7 @@
             },
             {
               "date": "2026-11-12",
-              "value": 50
+              "value": 51
             },
             {
               "date": "2026-11-13",
@@ -7232,15 +8323,15 @@
             },
             {
               "date": "2026-11-15",
-              "value": 59
+              "value": 60.1
             },
             {
               "date": "2026-11-16",
-              "value": 57
+              "value": 57.1
             },
             {
               "date": "2026-11-17",
-              "value": 53
+              "value": 54
             },
             {
               "date": "2026-11-18",
@@ -7248,7 +8339,7 @@
             },
             {
               "date": "2026-11-19",
-              "value": 53
+              "value": 54
             },
             {
               "date": "2026-11-20",
@@ -7256,65 +8347,65 @@
             },
             {
               "date": "2026-11-21",
-              "value": 58
+              "value": 65.1
             },
             {
               "date": "2026-11-22",
-              "value": 64
+              "value": 66.1
             },
             {
               "date": "2026-11-23",
-              "value": 59
+              "value": 55
             },
             {
               "date": "2026-11-24",
-              "value": 58
+              "value": 58.1
             },
             {
               "date": "2026-11-25",
-              "value": 64
+              "value": 65.1
             },
             {
               "date": "2026-11-26",
-              "value": 64
+              "value": 67.1
             },
             {
               "date": "2026-11-27",
-              "value": 86
+              "value": 88.1
             },
             {
               "date": "2026-11-28",
-              "value": 83
+              "value": 82.1
             },
             {
               "date": "2026-11-29",
-              "value": 76
+              "value": 77.1
             },
             {
               "date": "2026-11-30",
-              "value": 64
+              "value": 64.1
             },
             {
               "date": "2026-12-01",
-              "value": 63
+              "value": 63.1
             },
             {
               "date": "2026-12-02",
-              "value": 58
+              "value": 57.1
             },
             {
               "date": "2026-12-03",
-              "value": 63
+              "value": 60.1
             },
             {
               "date": "2026-12-04",
-              "value": 82
+              "value": 67.1
             }
           ],
           "rel": [
             {
               "date": "2026-11-04",
-              "value": 1.7977
+              "value": 1.8192
             },
             {
               "date": "2026-11-05",
@@ -7322,35 +8413,35 @@
             },
             {
               "date": "2026-11-06",
-              "value": 1.8333
+              "value": 1.8277
             },
             {
               "date": "2026-11-07",
-              "value": 1.7565
+              "value": 1.7823
             },
             {
               "date": "2026-11-08",
-              "value": 1.7623
+              "value": 1.7738
             },
             {
               "date": "2026-11-09",
-              "value": 1.7492
+              "value": 1.7333
             },
             {
               "date": "2026-11-10",
-              "value": 1.8447
+              "value": 1.8562
             },
             {
               "date": "2026-11-11",
-              "value": 1.8219
+              "value": 1.7994
             },
             {
               "date": "2026-11-12",
-              "value": 1.682
+              "value": 1.7262
             },
             {
               "date": "2026-11-13",
-              "value": 1.722
+              "value": 1.7111
             },
             {
               "date": "2026-11-14",
@@ -7362,86 +8453,86 @@
             },
             {
               "date": "2026-11-16",
-              "value": 1.8605
+              "value": 1.8577
             },
             {
               "date": "2026-11-17",
-              "value": 1.7994
+              "value": 1.8277
             },
             {
               "date": "2026-11-18",
-              "value": 1.7819
+              "value": 1.7987
             },
             {
               "date": "2026-11-19",
-              "value": 1.805
+              "value": 1.8505
             },
             {
               "date": "2026-11-20",
-              "value": 1.8114
+              "value": 1.7847
             },
             {
               "date": "2026-11-21",
-              "value": 1.6658
+              "value": 1.8217
             },
             {
               "date": "2026-11-22",
-              "value": 1.7823
+              "value": 1.7773
             },
             {
               "date": "2026-11-23",
-              "value": 1.8438
+              "value": 1.6852
             },
             {
               "date": "2026-11-24",
-              "value": 1.8074
+              "value": 1.81
             },
             {
               "date": "2026-11-25",
-              "value": 1.9501
+              "value": 1.9401
             },
             {
               "date": "2026-11-26",
-              "value": 1.7913
+              "value": 1.8634
             },
             {
               "date": "2026-11-27",
-              "value": 1.9425
+              "value": 1.9973
             },
             {
               "date": "2026-11-28",
-              "value": 1.91
+              "value": 1.8651
             },
             {
               "date": "2026-11-29",
-              "value": 1.8374
+              "value": 1.8274
             },
             {
               "date": "2026-11-30",
-              "value": 1.7959
+              "value": 1.7891
             },
             {
               "date": "2026-12-01",
-              "value": 1.8382
+              "value": 1.8358
             },
             {
               "date": "2026-12-02",
-              "value": 1.7871
+              "value": 1.7491
             },
             {
               "date": "2026-12-03",
-              "value": 1.925
+              "value": 1.8308
             },
             {
               "date": "2026-12-04",
-              "value": 2.0594
+              "value": 1.9267
             }
           ]
         },
         {
           "brand": "Prada",
           "keyword": "prada",
-          "scale": 1,
+          "scale": 1.0009,
           "series": [
             {
               "date": "2026-11-04",
@@ -7465,7 +8556,7 @@
             },
             {
               "date": "2026-11-09",
-              "value": 39
+              "value": 40
             },
             {
               "date": "2026-11-10",
@@ -7517,15 +8608,15 @@
             },
             {
               "date": "2026-11-22",
-              "value": 44
+              "value": 45
             },
             {
               "date": "2026-11-23",
-              "value": 39
+              "value": 41
             },
             {
               "date": "2026-11-24",
-              "value": 40
+              "value": 41
             },
             {
               "date": "2026-11-25",
@@ -7537,11 +8628,11 @@
             },
             {
               "date": "2026-11-27",
-              "value": 60
+              "value": 58.1
             },
             {
               "date": "2026-11-28",
-              "value": 55
+              "value": 57.1
             },
             {
               "date": "2026-11-29",
@@ -7561,17 +8652,17 @@
             },
             {
               "date": "2026-12-03",
-              "value": 38
+              "value": 39
             },
             {
               "date": "2026-12-04",
-              "value": 46
+              "value": 41
             }
           ],
           "rel": [
             {
               "date": "2026-11-04",
-              "value": 1.1984
+              "value": 1.1846
             },
             {
               "date": "2026-11-05",
@@ -7579,35 +8670,35 @@
             },
             {
               "date": "2026-11-06",
-              "value": 1.2901
+              "value": 1.2862
             },
             {
               "date": "2026-11-07",
-              "value": 1.2958
+              "value": 1.3126
             },
             {
               "date": "2026-11-08",
-              "value": 1.2791
+              "value": 1.2854
             },
             {
               "date": "2026-11-09",
-              "value": 1.3119
+              "value": 1.3333
             },
             {
               "date": "2026-11-10",
-              "value": 1.1957
+              "value": 1.2031
             },
             {
               "date": "2026-11-11",
-              "value": 1.2719
+              "value": 1.2562
             },
             {
               "date": "2026-11-12",
-              "value": 1.1774
+              "value": 1.1846
             },
             {
               "date": "2026-11-13",
-              "value": 1.1949
+              "value": 1.1873
             },
             {
               "date": "2026-11-14",
@@ -7615,90 +8706,90 @@
             },
             {
               "date": "2026-11-15",
-              "value": 1.3246
+              "value": 1.3004
             },
             {
               "date": "2026-11-16",
-              "value": 1.1751
+              "value": 1.1713
             },
             {
               "date": "2026-11-17",
-              "value": 1.1883
+              "value": 1.1846
             },
             {
               "date": "2026-11-18",
-              "value": 1.2336
+              "value": 1.2453
             },
             {
               "date": "2026-11-19",
-              "value": 1.1579
+              "value": 1.1651
             },
             {
               "date": "2026-11-20",
-              "value": 1.2515
+              "value": 1.233
             },
             {
               "date": "2026-11-21",
-              "value": 1.235
+              "value": 1.2033
             },
             {
               "date": "2026-11-22",
-              "value": 1.2253
+              "value": 1.21
             },
             {
               "date": "2026-11-23",
-              "value": 1.2188
+              "value": 1.2563
             },
             {
               "date": "2026-11-24",
-              "value": 1.2465
+              "value": 1.2773
             },
             {
               "date": "2026-11-25",
-              "value": 1.2188
+              "value": 1.1921
             },
             {
               "date": "2026-11-26",
-              "value": 1.2316
+              "value": 1.2219
             },
             {
               "date": "2026-11-27",
-              "value": 1.3552
+              "value": 1.3172
             },
             {
               "date": "2026-11-28",
-              "value": 1.2657
+              "value": 1.2972
             },
             {
               "date": "2026-11-29",
-              "value": 1.2813
+              "value": 1.2562
             },
             {
               "date": "2026-11-30",
-              "value": 1.2347
+              "value": 1.2281
             },
             {
               "date": "2026-12-01",
-              "value": 1.2255
+              "value": 1.2219
             },
             {
               "date": "2026-12-02",
-              "value": 1.1401
+              "value": 1.1334
             },
             {
               "date": "2026-12-03",
-              "value": 1.1611
+              "value": 1.188
             },
             {
               "date": "2026-12-04",
-              "value": 1.1553
+              "value": 1.1772
             }
           ]
         },
         {
           "brand": "Bottega Veneta",
           "keyword": "bottega veneta",
-          "scale": 1.0005,
+          "scale": 1,
           "series": [
             {
               "date": "2026-11-04",
@@ -7766,7 +8857,7 @@
             },
             {
               "date": "2026-11-20",
-              "value": 5
+              "value": 4
             },
             {
               "date": "2026-11-21",
@@ -7774,7 +8865,7 @@
             },
             {
               "date": "2026-11-22",
-              "value": 5
+              "value": 6
             },
             {
               "date": "2026-11-23",
@@ -7782,7 +8873,7 @@
             },
             {
               "date": "2026-11-24",
-              "value": 4
+              "value": 5
             },
             {
               "date": "2026-11-25",
@@ -7814,21 +8905,21 @@
             },
             {
               "date": "2026-12-02",
-              "value": 4
+              "value": 5
             },
             {
               "date": "2026-12-03",
-              "value": 4
+              "value": 5
             },
             {
               "date": "2026-12-04",
-              "value": 5
+              "value": 4
             }
           ],
           "rel": [
             {
               "date": "2026-11-04",
-              "value": 0.1712
+              "value": 0.1692
             },
             {
               "date": "2026-11-05",
@@ -7836,35 +8927,35 @@
             },
             {
               "date": "2026-11-06",
-              "value": 0.1698
+              "value": 0.1692
             },
             {
               "date": "2026-11-07",
-              "value": 0.1728
+              "value": 0.175
             },
             {
               "date": "2026-11-08",
-              "value": 0.1421
+              "value": 0.1428
             },
             {
               "date": "2026-11-09",
-              "value": 0.1682
+              "value": 0.1667
             },
             {
               "date": "2026-11-10",
-              "value": 0.1366
-            },
-            {
-              "date": "2026-11-11",
               "value": 0.1375
             },
             {
+              "date": "2026-11-11",
+              "value": 0.1358
+            },
+            {
               "date": "2026-11-12",
-              "value": 0.1346
+              "value": 0.1354
             },
             {
               "date": "2026-11-13",
-              "value": 0.1406
+              "value": 0.1397
             },
             {
               "date": "2026-11-14",
@@ -7872,90 +8963,90 @@
             },
             {
               "date": "2026-11-15",
-              "value": 0.144
+              "value": 0.1414
             },
             {
               "date": "2026-11-16",
-              "value": 0.1306
+              "value": 0.1301
             },
             {
               "date": "2026-11-17",
-              "value": 0.1698
+              "value": 0.1692
             },
             {
               "date": "2026-11-18",
-              "value": 0.1713
+              "value": 0.173
             },
             {
               "date": "2026-11-19",
-              "value": 0.1703
+              "value": 0.1713
             },
             {
               "date": "2026-11-20",
-              "value": 0.1647
+              "value": 0.1298
             },
             {
               "date": "2026-11-21",
-              "value": 0.1436
-            },
-            {
-              "date": "2026-11-22",
-              "value": 0.1392
-            },
-            {
-              "date": "2026-11-23",
-              "value": 0.1563
-            },
-            {
-              "date": "2026-11-24",
-              "value": 0.1246
-            },
-            {
-              "date": "2026-11-25",
-              "value": 0.1524
-            },
-            {
-              "date": "2026-11-26",
               "value": 0.1399
             },
             {
+              "date": "2026-11-22",
+              "value": 0.1613
+            },
+            {
+              "date": "2026-11-23",
+              "value": 0.1532
+            },
+            {
+              "date": "2026-11-24",
+              "value": 0.1558
+            },
+            {
+              "date": "2026-11-25",
+              "value": 0.149
+            },
+            {
+              "date": "2026-11-26",
+              "value": 0.1389
+            },
+            {
               "date": "2026-11-27",
-              "value": 0.1355
+              "value": 0.136
             },
             {
               "date": "2026-11-28",
-              "value": 0.1381
+              "value": 0.1363
             },
             {
               "date": "2026-11-29",
-              "value": 0.1451
+              "value": 0.1422
             },
             {
               "date": "2026-11-30",
-              "value": 0.1403
+              "value": 0.1396
             },
             {
               "date": "2026-12-01",
-              "value": 0.1167
+              "value": 0.1164
             },
             {
               "date": "2026-12-02",
-              "value": 0.1232
+              "value": 0.1532
             },
             {
               "date": "2026-12-03",
-              "value": 0.1222
+              "value": 0.1523
             },
             {
               "date": "2026-12-04",
-              "value": 0.1256
+              "value": 0.1149
             }
           ]
         },
         {
           "brand": "Celine",
           "keyword": "celine",
-          "scale": 1.0005,
+          "scale": 1,
           "series": [
             {
               "date": "2026-11-04",
@@ -7971,7 +9062,7 @@
             },
             {
               "date": "2026-11-07",
-              "value": 16
+              "value": 15
             },
             {
               "date": "2026-11-08",
@@ -7995,7 +9086,7 @@
             },
             {
               "date": "2026-11-13",
-              "value": 13
+              "value": 14
             },
             {
               "date": "2026-11-14",
@@ -8031,7 +9122,7 @@
             },
             {
               "date": "2026-11-22",
-              "value": 16
+              "value": 17
             },
             {
               "date": "2026-11-23",
@@ -8043,23 +9134,23 @@
             },
             {
               "date": "2026-11-25",
-              "value": 15
+              "value": 16
             },
             {
               "date": "2026-11-26",
-              "value": 15
+              "value": 16
             },
             {
               "date": "2026-11-27",
-              "value": 17
+              "value": 18
             },
             {
               "date": "2026-11-28",
-              "value": 17
+              "value": 18
             },
             {
               "date": "2026-11-29",
-              "value": 16
+              "value": 18
             },
             {
               "date": "2026-11-30",
@@ -8067,25 +9158,25 @@
             },
             {
               "date": "2026-12-01",
-              "value": 14
+              "value": 15
             },
             {
               "date": "2026-12-02",
-              "value": 13
+              "value": 14
             },
             {
               "date": "2026-12-03",
-              "value": 13
+              "value": 15
             },
             {
               "date": "2026-12-04",
-              "value": 16
+              "value": 17
             }
           ],
           "rel": [
             {
               "date": "2026-11-04",
-              "value": 0.4708
+              "value": 0.4654
             },
             {
               "date": "2026-11-05",
@@ -8093,35 +9184,35 @@
             },
             {
               "date": "2026-11-06",
-              "value": 0.4414
+              "value": 0.44
             },
             {
               "date": "2026-11-07",
-              "value": 0.4607
+              "value": 0.4375
             },
             {
               "date": "2026-11-08",
-              "value": 0.5969
+              "value": 0.5998
             },
             {
               "date": "2026-11-09",
-              "value": 0.7401
+              "value": 0.7333
             },
             {
               "date": "2026-11-10",
-              "value": 0.6491
+              "value": 0.6531
             },
             {
               "date": "2026-11-11",
-              "value": 0.5844
+              "value": 0.5772
             },
             {
               "date": "2026-11-12",
-              "value": 0.4709
+              "value": 0.4738
             },
             {
               "date": "2026-11-13",
-              "value": 0.4569
+              "value": 0.4889
             },
             {
               "date": "2026-11-14",
@@ -8129,83 +9220,83 @@
             },
             {
               "date": "2026-11-15",
-              "value": 0.4607
+              "value": 0.4523
             },
             {
               "date": "2026-11-16",
-              "value": 0.4243
+              "value": 0.423
             },
             {
               "date": "2026-11-17",
-              "value": 0.4414
+              "value": 0.44
             },
             {
               "date": "2026-11-18",
-              "value": 0.514
+              "value": 0.5189
             },
             {
               "date": "2026-11-19",
-              "value": 0.4768
+              "value": 0.4798
             },
             {
               "date": "2026-11-20",
-              "value": 0.4611
+              "value": 0.4543
             },
             {
               "date": "2026-11-21",
-              "value": 0.4883
+              "value": 0.4757
             },
             {
               "date": "2026-11-22",
-              "value": 0.4456
-            },
-            {
-              "date": "2026-11-23",
-              "value": 0.4688
-            },
-            {
-              "date": "2026-11-24",
-              "value": 0.4674
-            },
-            {
-              "date": "2026-11-25",
               "value": 0.4571
             },
             {
+              "date": "2026-11-23",
+              "value": 0.4596
+            },
+            {
+              "date": "2026-11-24",
+              "value": 0.4673
+            },
+            {
+              "date": "2026-11-25",
+              "value": 0.4768
+            },
+            {
               "date": "2026-11-26",
-              "value": 0.4198
+              "value": 0.4443
             },
             {
               "date": "2026-11-27",
-              "value": 0.384
+              "value": 0.4081
             },
             {
               "date": "2026-11-28",
-              "value": 0.3912
+              "value": 0.4089
             },
             {
               "date": "2026-11-29",
-              "value": 0.3868
+              "value": 0.4266
             },
             {
               "date": "2026-11-30",
-              "value": 0.3929
+              "value": 0.3908
             },
             {
               "date": "2026-12-01",
-              "value": 0.4085
+              "value": 0.4364
             },
             {
               "date": "2026-12-02",
-              "value": 0.4006
+              "value": 0.4288
             },
             {
               "date": "2026-12-03",
-              "value": 0.3972
+              "value": 0.4569
             },
             {
               "date": "2026-12-04",
-              "value": 0.4018
+              "value": 0.4881
             }
           ]
         }
