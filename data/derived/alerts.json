@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-06T17:08:56.534Z",
+  "generatedAt": "2026-12-06T21:58:32.079Z",
   "date": "2026-12-06",
-  "count": 16,
+  "count": 14,
   "alerts": [
     {
       "date": "2026-12-06",
@@ -43,19 +43,6 @@
       "date": "2026-12-06",
       "type": "breakout",
       "severity": "medium",
-      "series": "trends.interest",
-      "metric": "Google Trends relative interest",
-      "brand": "Prada",
-      "value": 1.3898,
-      "z": 2.99,
-      "baseline": 1.22,
-      "changePct": 13.54,
-      "message": "Prada Google Trends relative interest at 1.3898 is +13.54% vs its 31-day normal of 1.22 (z=2.99)."
-    },
-    {
-      "date": "2026-12-06",
-      "type": "breakout",
-      "severity": "medium",
       "series": "fp.p90Price",
       "metric": "Fashionphile 90th-pct price",
       "brand": "Hermès",
@@ -71,12 +58,12 @@
       "severity": "medium",
       "series": "trends.interest",
       "metric": "Google Trends relative interest",
-      "brand": "Goyard",
-      "value": 0.2274,
-      "z": -2.37,
-      "baseline": 0.28,
-      "changePct": -19.76,
-      "message": "Goyard Google Trends relative interest at 0.2274 is -19.76% vs its 31-day normal of 0.28 (z=-2.37)."
+      "brand": "Hermès",
+      "value": 0.8061,
+      "z": -2.58,
+      "baseline": 0.93,
+      "changePct": -13.06,
+      "message": "Hermès Google Trends relative interest at 0.8061 is -13.06% vs its 31-day normal of 0.93 (z=-2.58)."
     },
     {
       "date": "2026-12-06",
@@ -85,11 +72,11 @@
       "series": "fp.listingsAll",
       "metric": "Fashionphile listings (all categories)",
       "brand": "Goyard",
-      "value": 270,
-      "z": -2.13,
+      "value": 267,
+      "z": -2.2,
       "baseline": 353.5,
-      "changePct": -23.62,
-      "message": "Goyard Fashionphile listings (all categories) at 270 is -23.62% vs its 125-day normal of 353.5 (z=-2.13)."
+      "changePct": -24.47,
+      "message": "Goyard Fashionphile listings (all categories) at 267 is -24.47% vs its 125-day normal of 353.5 (z=-2.2)."
     },
     {
       "date": "2026-12-06",
@@ -97,12 +84,25 @@
       "severity": "medium",
       "series": "trends.interest",
       "metric": "Google Trends relative interest",
-      "brand": "Hermès",
-      "value": 0.8339,
-      "z": -2.01,
-      "baseline": 0.92,
-      "changePct": -9.07,
-      "message": "Hermès Google Trends relative interest at 0.8339 is -9.07% vs its 31-day normal of 0.92 (z=-2.01)."
+      "brand": "Prada",
+      "value": 1.3002,
+      "z": 2.19,
+      "baseline": 1.23,
+      "changePct": 5.88,
+      "message": "Prada Google Trends relative interest at 1.3002 is +5.88% vs its 31-day normal of 1.23 (z=2.19)."
+    },
+    {
+      "date": "2026-12-06",
+      "type": "breakout",
+      "severity": "medium",
+      "series": "fp.listingsAll",
+      "metric": "Fashionphile listings (all categories)",
+      "brand": "Louis Vuitton",
+      "value": 7308,
+      "z": -2.07,
+      "baseline": 8707.5,
+      "changePct": -16.07,
+      "message": "Louis Vuitton Fashionphile listings (all categories) at 7308 is -16.07% vs its 125-day normal of 8707.5 (z=-2.07)."
     },
     {
       "date": "2026-12-06",
@@ -154,9 +154,9 @@
       "series": "fp.turnover",
       "brand": null,
       "metric": "Daily sell-through %",
-      "affected": 10,
+      "affected": 9,
       "of": 11,
-      "message": "Daily sell-through % fell across 10 of 11 brands at once. A move that broad is usually a measurement or supply-side artifact rather than 10 separate market events."
+      "message": "Daily sell-through % fell across 9 of 11 brands at once. A move that broad is usually a measurement or supply-side artifact rather than 9 separate market events."
     },
     {
       "date": "2026-12-06",
@@ -168,28 +168,6 @@
       "affected": 13,
       "of": 11,
       "message": "Median days to sell fell across 13 of 11 brands at once. A move that broad is usually a measurement or supply-side artifact rather than 13 separate market events."
-    },
-    {
-      "date": "2026-12-06",
-      "type": "streak",
-      "severity": "low",
-      "series": "fp.listings",
-      "metric": "Fashionphile listings (tracked segment)",
-      "brand": "Hermès",
-      "value": 1213,
-      "streak": 5,
-      "message": "Hermès Fashionphile listings (tracked segment) has risen 5 days straight to 1213."
-    },
-    {
-      "date": "2026-12-06",
-      "type": "streak",
-      "severity": "low",
-      "series": "fp.listings",
-      "metric": "Fashionphile listings (tracked segment)",
-      "brand": "Chanel",
-      "value": 2992,
-      "streak": 5,
-      "message": "Chanel Fashionphile listings (tracked segment) has risen 5 days straight to 2992."
     }
   ]
 }
