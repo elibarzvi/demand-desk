@@ -75,11 +75,21 @@ sell-through look like it had collapsed 75% across ten brands at once.
 - **Slack**, three channels by purpose: watch events, statistical alerts, and the
   daily digest with a fuller Monday edition. Every line carries a cooldown key,
   so a condition that persists is not re-sent daily.
-- **The site**, at `elibarzvi.github.io/demand-desk`. The listings browser is the
-  home page, since browsing what the watches hold is the thing actually done
-  daily; it reads watch state straight from raw.githubusercontent so it is
-  current without a rebuild. The statistics dashboard lives at `/dashboard.html`,
-  and `/listings.html` redirects to the root for links made before the swap.
+- **The site**, at `demand.byraph.com`, behind the hub's sign-on. Reached from
+  the hub card or the switcher; Slack links point at
+  `internal.byraph.com/go/demand` so they follow the address rather than naming
+  it. The listings browser is the home page, since browsing what the watches
+  hold is the thing actually done daily; it reads watch state straight from
+  raw.githubusercontent so it is current without a rebuild. The statistics
+  dashboard lives at `/dashboard.html`, and `/listings.html` redirects to the
+  root for links made before the swap.
+
+  It moved off `byraph-demand.netlify.app` on 2026-12-10 for the reason the
+  other tools moved, that the hub's session cookie stays out of cross-site
+  heuristics on a shared domain, and for one of its own: the switcher shows a
+  limited row only when it can read the hub's `byraph_tools` cookie, which is
+  written on `Domain=byraph.com` and is therefore unreadable from a netlify.app
+  address. Both the netlify.app and GitHub Pages addresses still serve.
 - **The repository**, which is the permanent record: one snapshot per day, CSV
   exports per series, and a ZIP of the whole dataset.
 
