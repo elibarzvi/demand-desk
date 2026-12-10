@@ -96,13 +96,27 @@ export function diffLive(prev, captures, date, modelBySku = new Map(), now = new
     for (const [sku, s] of todaySkus) {
       const before = prevBrand?.[sku];
       if (before) {
-        stateBrand[sku] = before;                                  // carry original dates
+        // Carry the original dates and first price, but refresh today's asking
+        // price beside them. `p` stays the price when we first saw the item and
+        // `c` is what it asks now, so a markdown is visible without asking the
+        // retailer again. `c` is only written when it differs, so an item that
+        // never moves costs nothing.
+        stateBrand[sku] = (s.price != null && s.price !== before.p)
+          ? { ...before, c: s.price }
+          : (before.c != null && s.price === before.p ? { ...before, c: undefined } : before);
+        if (stateBrand[sku].c === undefined) delete stateBrand[sku].c;
       } else {
         arrivals++;
         // The model tag is stored with the SKU so a departure can still be
         // attributed after the item has left the live index.
         const model = modelBySku.get(sku);
-        stateBrand[sku] = { f: date, l: s.listed || date, p: s.price ?? null, ...(model ? { m: model } : {}) };
+        // `h` is the retailer's own slug. Kept because it is the only way back to
+        // the listing later: an overdue row nobody can click is not worth much,
+        // and re-deriving it would mean crawling the whole collection again. It
+        // also carries the item's words, so a readable title comes out of it
+        // without storing a second copy of the same text.
+        stateBrand[sku] = { f: date, l: s.listed || date, p: s.price ?? null,
+          ...(s.handle ? { h: s.handle } : {}), ...(model ? { m: model } : {}) };
       }
     }
 

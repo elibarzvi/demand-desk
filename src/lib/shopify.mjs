@@ -196,7 +196,7 @@ export async function captureStore(store, brands, opts = {}) {
     live: live.length,
     failed, empty,
     brands: summarise(kept),
-    skus: live.map(({ sku, brand, price, listed }) => ({ sku, brand, price, listed }))
+    skus: live.map(({ sku, brand, price, listed, handle }) => ({ sku, brand, price, listed, handle }))
   };
 }
 

@@ -4,7 +4,7 @@
 // comparables, or from the wrong price band, produces a confident ranking of
 // nonsense. These pin the guards rather than the happy path.
 import assert from 'node:assert/strict';
-import { buildClearingModel, bandFor, findOverdue, enrichOverdue, MIN_BAND_COMPS } from '../src/lib/clearing.mjs';
+import { buildClearingModel, bandFor, findOverdue, enrichOverdue, enrichFromState, titleFromHandle, MIN_BAND_COMPS } from '../src/lib/clearing.mjs';
 
 // Helper: n sold rows for one brand at a given price and clearing time.
 const rows = (brand, price, days, n) =>
@@ -97,4 +97,49 @@ const boom = async () => { throw new Error('network down'); };
 const [survived] = await enrichOverdue([{ sku: '123', price: 100, ageDays: 400 }], { fetchImpl: boom });
 assert.equal(survived.ageDays, 400, 'a failed lookup must leave the row intact');
 
-console.log('[test] clearing: model, bands, overdue detection and enrichment guards passed');
+// --- three retailers, three models ----------------------------------------
+//
+// The models must never be pooled. Rebag's Hermès sits at roughly a third of
+// Fashionphile's price level and the two clear at different speeds, so a shared
+// baseline would call one shop's whole stock overdue and the other's
+// permanently fresh. This pins that they are built separately.
+{
+  const fast = buildClearingModel(rows('Hermès', 20000, 20, 200));   // clears in 20 days
+  const slow = buildClearingModel(rows('Hermès', 20000, 90, 200));   // clears in 90
+  const live = { date: today, brands: { 'Hermès': { a: { l: '2026-07-07', p: 20000 } } } };  // ~92 days old
+  assert.equal(findOverdue(live, fast, today).length, 1, 'overdue against a fast-clearing shop');
+  assert.equal(findOverdue(live, slow, today).length, 0, 'the same age is not overdue against a slow one');
+}
+
+// A row carries the source it came from, so two shops never blur together.
+{
+  const m = buildClearingModel(rows('Hermès', 20000, 20, 200));
+  const [it] = findOverdue({ date: today, brands: { 'Hermès': { a: { l: '2025-01-01', p: 20000 } } } }, m, today, { source: 'rebag' });
+  assert.equal(it.source, 'rebag');
+}
+
+// --- store rows resolve from state, with no network call -------------------
+
+// The handle is the listing's slug, so it yields both the link and a readable
+// name; storing a title as well would be a second copy of the same words.
+assert.equal(titleFromHandle('handbags-hermes-birkin-handbag-light-ostrich-with-gold-hardware-254648821'),
+  'Hermes Birkin Handbag Light Ostrich With Gold Hardware');
+assert.equal(titleFromHandle('z158804-hermes-gold-togo-birkin-25-ghw'), 'Hermes Gold Togo Birkin 25 Ghw');
+assert.equal(titleFromHandle(null), null);
+
+{
+  const [a, b] = enrichFromState([
+    { source: 'rebag', brand: 'Hermès', handle: 'handbags-hermes-birkin-25-254648821', price: 20000, currentPrice: 17000 },
+    { source: 'mygemma', brand: 'Chanel', handle: 'z1-chanel-classic-flap', price: 8000, currentPrice: null }
+  ]);
+  assert.equal(a.url, 'https://shop.rebag.com/products/handbags-hermes-birkin-25-254648821');
+  assert.ok(a.title.startsWith('Hermès '), 'the brand leads the title, since the slug may not carry it');
+  assert.equal(a.markdownPct, 15, 'a cut from 20,000 to 17,000 is 15%');
+  assert.equal(b.url, 'https://mygemma.com/products/z1-chanel-classic-flap');
+  assert.equal(b.markdownPct, undefined, 'no current price means no markdown claimed');
+}
+
+// An unknown source must not get a guessed URL.
+assert.equal(enrichFromState([{ source: 'nowhere', brand: 'X', handle: 'h', price: 1 }])[0].url, undefined);
+
+console.log('[test] clearing: per-source models, bands, overdue detection and state enrichment passed');

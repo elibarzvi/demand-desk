@@ -11,7 +11,7 @@ function build() {
 
   const hunt = [], invPriced = [], supply = [], searchRank = [], retention = [];
   const fp = [], trrClimb = [], vcRank = [], vcSelling = [], ebay = [], searchVol = [], gtrends = [];
-  const fpCondition = [], sellThrough = [], shopPrices = [], shopSell = [];
+  const fpCondition = [], sellThrough = [], shopPrices = [], shopSell = [], shopSold = [];
 
   for (const s of snaps) {
     const d = s.date;
@@ -29,7 +29,13 @@ function build() {
           p10_price: f.price?.p10 ?? '', median_price: f.price?.median ?? '',
           p90_price: f.price?.p90 ?? '', mean_price: f.price?.mean ?? '' });
       }
+      // One row per departure, the same shape as fp-sold.csv, so the clearing
+      // model can be built per retailer rather than only for Fashionphile.
       for (const [brand, v] of Object.entries(st.sellThrough?.brands || {})) {
+        for (const e of v.events || []) {
+          shopSold.push({ date: d, store: id, brand, sku: e.sku, price: e.price ?? '',
+            listed: e.listed ?? '', days_to_sell: e.days ?? '', observed_days: e.observedDays ?? '' });
+        }
         shopSell.push({ date: d, store: id, brand, live: v.live ?? '', arrivals: v.arrivals ?? '',
           departures: v.departures ?? '', turnover_pct: v.turnoverPct ?? '',
           turnover_pct_per_day: v.turnoverPctPerDay ?? '',
@@ -83,6 +89,7 @@ function build() {
     ['google-trends.csv', ['date', 'brand', 'interest'], gtrends],
     ['fashionphile.csv', ['date', 'brand', 'segment', 'listings_all', 'listings_segment', 'p10_price', 'median_price', 'p90_price', 'mean_price', 'legacy_low_price'], fp],
     ['fashionphile-condition.csv', ['date', 'brand', 'condition', 'count'], fpCondition],
+    ['store-sold.csv', ['date', 'store', 'brand', 'sku', 'price', 'listed', 'days_to_sell', 'observed_days'], shopSold],
     ['store-prices.csv', ['date', 'store', 'brand', 'live', 'p10_price', 'median_price', 'p90_price', 'mean_price'], shopPrices],
     ['store-sell-through.csv', ['date', 'store', 'brand', 'live', 'arrivals', 'departures', 'turnover_pct', 'turnover_pct_per_day', 'window_hours', 'median_days_to_sell', 'median_departure_price'], shopSell],
     ['fp-sell-through.csv', ['date', 'brand', 'live', 'arrivals', 'departures', 'turnover_pct', 'turnover_pct_per_day', 'window_hours', 'median_days_to_sell', 'median_departure_price'], sellThrough],

@@ -90,7 +90,7 @@ function daysBetween(fromIso, to) {
 // Walk the live SKU state and return everything past OVERDUE_FACTOR x its band's
 // p75. `liveState` is the gzipped state written by src/lib/sellthrough.mjs:
 // { date, brands: { [brand]: { [sku]: {f: firstSeen, l: listed, p: price, m: model} } } }.
-export function findOverdue(liveState, model, today, { factor = OVERDUE_FACTOR, minPrice = 0 } = {}) {
+export function findOverdue(liveState, model, today, { factor = OVERDUE_FACTOR, minPrice = 0, source = 'fashionphile' } = {}) {
   const out = [];
   for (const [brand, skus] of Object.entries(liveState?.brands || {})) {
     for (const [sku, r] of Object.entries(skus || {})) {
@@ -109,7 +109,11 @@ export function findOverdue(liveState, model, today, { factor = OVERDUE_FACTOR, 
       if (age <= threshold) continue;
 
       out.push({
-        sku, brand, price,
+        sku, brand, price, source,
+        handle: r.h ?? null,
+        // `c` is today's ask when it differs from the first one we saw, so a
+        // markdown is known without asking the retailer again.
+        currentPrice: r.c ?? null,
         model: r.m ?? null,
         listed: r.l ?? null,
         firstSeen: r.f ?? null,
@@ -162,4 +166,33 @@ export async function enrichOverdue(items, { limit = 60, fetchImpl = fetch } = {
 
 export function fingerprintModel(model) {
   return crypto.createHash('sha1').update(JSON.stringify(model.byBrand)).digest('hex').slice(0, 12);
+}
+
+// Store rows come back from the state alone, with no network call: the handle is
+// the listing's own slug, so it yields both the link and a readable name. A
+// stored title would be a second copy of the same words for about 40 KB a day.
+export const STORE_BASE = { mygemma: 'https://mygemma.com', rebag: 'https://shop.rebag.com' };
+
+export function titleFromHandle(handle) {
+  if (!handle) return null;
+  return String(handle)
+    .replace(/^(handbags|apparel|accessories|jewelry|jewellery|shoes|watches|z?\d+)-/, '')  // the retailer's category or id
+    .replace(/-\d{5,}$/, '')                                                               // the sku tacked on the end
+    .split('-').filter(Boolean)
+    .map(w => (/^[a-z]/.test(w) && w.length > 2 ? w[0].toUpperCase() + w.slice(1) : w.toUpperCase()))
+    .join(' ');
+}
+
+// Fill in what a store row needs from what the state already holds.
+export function enrichFromState(items) {
+  for (const it of items) {
+    const base = STORE_BASE[it.source];
+    if (!base || !it.handle) continue;
+    it.url = `${base}/products/${it.handle}`;
+    it.title = `${it.brand} ${titleFromHandle(it.handle)}`.trim();
+    if (it.currentPrice != null && it.price > 0) {
+      it.markdownPct = +(((it.price - it.currentPrice) / it.price) * 100).toFixed(1);
+    }
+  }
+  return items;
 }
