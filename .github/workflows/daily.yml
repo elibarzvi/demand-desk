@@ -47,6 +47,11 @@ permissions:
   contents: write            # commit the daily snapshot back to the repo
   pages: write               # deploy the site
   id-token: write
+  # Read-only, and needed by the deploy job's artifact poll. An explicit
+  # permissions block sets every scope it omits to none, so without this the
+  # poll's API call would 403 on all 30 attempts rather than ever seeing the
+  # artifact it is waiting for.
+  actions: read
 
 concurrency:
   group: pages
@@ -64,9 +69,6 @@ jobs:
     # 7.4 minutes before myGemma and Rebag, and those add about 6.7 more, so 30
     # leaves comfortable headroom while still catching a hang quickly.
     timeout-minutes: 30
-    environment:
-      name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
 
@@ -191,5 +193,44 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+
+  # Deploying from a second job keeps a Pages flake from marking the capture red.
+  # The data steps are the point of this workflow, so when they all pass and only
+  # the deploy breaks, that should be legible at a glance instead of showing up as
+  # a failed "Daily capture" that hides a perfectly good snapshot.
+  deploy:
+    needs: capture
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      # GitHub's artifact-list API is eventually consistent, and deploy-pages asks
+      # it for the artifact a few hundred milliseconds after the upload finalises.
+      # Lose that race and the deploy fails with 'No artifacts named github-pages'
+      # even though the upload succeeded and reported an artifact ID, which is what
+      # failed the runs on 2026-12-09 and 2026-12-10. A fixed sleep is not the fix:
+      # those two failures sat 370ms and 780ms after the upload, while runs that
+      # found the artifact sat 326ms and 444ms after it, so the delay that works is
+      # not a constant. Poll until it is genuinely listable instead.
+      - name: Wait for the Pages artifact to be listable
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for attempt in $(seq 1 30); do
+            count=$(gh api "repos/${{ github.repository }}/actions/runs/${{ github.run_id }}/artifacts?name=github-pages" --jq '.total_count' || echo "")
+            case "$count" in
+              ''|*[!0-9]*) echo "could not read the artifact count (attempt $attempt)" ;;
+              *) if [ "$count" -gt 0 ]; then
+                   echo "artifact listable after $attempt attempt(s)"
+                   exit 0
+                 fi
+                 echo "not listed yet (attempt $attempt)" ;;
+            esac
+            sleep 2
+          done
+          echo "the github-pages artifact never became listable" >&2
+          exit 1
       - id: deploy
         uses: actions/deploy-pages@v4
