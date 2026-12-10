@@ -74,7 +74,12 @@ jobs:
 
       - uses: actions/setup-node@v7
         with:
-          node-version: 20
+          # Node 20 left LTS maintenance, and the runners already force every
+          # action onto 24. Verified before bumping: derive, export and build
+          # produce byte-identical output on 24 and 20, differing only in their
+          # generatedAt timestamp, so this moved the runtime without moving a
+          # single statistic.
+          node-version: 24
           # setup-node v5 started caching automatically whenever package.json
           # carries a packageManager field. This project has no such field, no
           # lockfile and no dependencies worth caching, so the cache would not
