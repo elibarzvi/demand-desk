@@ -101,10 +101,16 @@ export function diffLive(prev, captures, date, modelBySku = new Map(), now = new
         // `c` is what it asks now, so a markdown is visible without asking the
         // retailer again. `c` is only written when it differs, so an item that
         // never moves costs nothing.
-        stateBrand[sku] = (s.price != null && s.price !== before.p)
-          ? { ...before, c: s.price }
-          : (before.c != null && s.price === before.p ? { ...before, c: undefined } : before);
-        if (stateBrand[sku].c === undefined) delete stateBrand[sku].c;
+        //
+        // The handle is backfilled here, not only on arrival. Writing it only
+        // for new items left 97% of stock without one, because almost
+        // everything live was already in state from before the field existed,
+        // and an item listed in October would never have gained one.
+        const carried = { ...before };
+        if (s.handle && !carried.h) carried.h = s.handle;
+        if (s.price != null && s.price !== before.p) carried.c = s.price;
+        else delete carried.c;
+        stateBrand[sku] = carried;
       } else {
         arrivals++;
         // The model tag is stored with the SKU so a departure can still be

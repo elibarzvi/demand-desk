@@ -142,4 +142,27 @@ assert.equal(titleFromHandle(null), null);
 // An unknown source must not get a guessed URL.
 assert.equal(enrichFromState([{ source: 'nowhere', brand: 'X', handle: 'h', price: 1 }])[0].url, undefined);
 
+// --- the handle must be backfilled, not only written on arrival ----------
+//
+// Writing it only for new items left 97% of live stock without one on the first
+// real run, because nearly everything live was already in state from before the
+// field existed. An item listed in October would never have gained a handle, so
+// its overdue row could never be clicked.
+{
+  const { diffLive } = await import('../src/lib/sellthrough.mjs');
+  const prev = { date: '2026-12-09', capturedAt: '2026-12-09T12:00:00Z',
+    brands: { T: { old: { f: '2026-10-01', l: '2026-09-01', p: 100 } } } };
+  const caps = [{ brand: 'T', live: 1, skus: [{ sku: 'old', price: 90, listed: '2026-09-01', handle: 'a-bag-123' }] }];
+  const r = diffLive(prev, caps, '2026-12-10', new Map(), new Date('2026-12-10T12:00:00Z'));
+  const rec = r.nextState.brands.T.old;
+  assert.equal(rec.h, 'a-bag-123', 'an item already in state must gain the handle');
+  assert.equal(rec.p, 100, 'the first price we saw must survive the backfill');
+  assert.equal(rec.c, 90, "and today's lower ask is recorded beside it");
+
+  // Back to the original price: the markdown must clear, not linger.
+  const back = diffLive(r.nextState, [{ brand: 'T', live: 1, skus: [{ sku: 'old', price: 100, listed: '2026-09-01', handle: 'a-bag-123' }] }],
+    '2026-12-11', new Map(), new Date('2026-12-11T12:00:00Z'));
+  assert.equal(back.nextState.brands.T.old.c, undefined, 'a price back at its first level is not a markdown');
+}
+
 console.log('[test] clearing: per-source models, bands, overdue detection and state enrichment passed');
