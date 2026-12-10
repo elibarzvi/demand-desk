@@ -70,11 +70,18 @@ jobs:
     # leaves comfortable headroom while still catching a hang quickly.
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 20
+          # setup-node v5 started caching automatically whenever package.json
+          # carries a packageManager field. This project has no such field, no
+          # lockfile and no dependencies worth caching, so the cache would not
+          # engage today. Opting out explicitly keeps the job from sitting one
+          # stray package.json field away from a cache step that fails hunting
+          # for a lockfile that does not exist.
+          package-manager-cache: false
 
       - run: npm install --no-audit --no-fund
       # Ad hoc eBay query testing. The Browse API credentials are repo secrets, so
@@ -189,8 +196,13 @@ jobs:
           if [ -z "$NETLIFY_AUTH_TOKEN" ] || [ -z "$NETLIFY_SITE_ID" ]; then echo "Netlify not set up yet; skipping"; exit 0; fi
           npx --yes netlify-cli@latest deploy --prod --dir site --site "$NETLIFY_SITE_ID" --message "daily $(date -u +%F)"
 
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - uses: actions/configure-pages@v6
+      # v4 of this action stopped including hidden files in the artifact. Nothing
+      # under site/ is a dotfile and nothing there needs a .nojekyll, so that is
+      # a no-op here, but it is the kind of change that bites silently later: a
+      # .well-known directory added to the site would be dropped without a word.
+      # v5 exposes include-hidden-files if that day ever comes.
+      - uses: actions/upload-pages-artifact@v5
         with:
           path: site
 
@@ -233,4 +245,4 @@ jobs:
           echo "the github-pages artifact never became listable" >&2
           exit 1
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

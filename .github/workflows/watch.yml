@@ -38,10 +38,17 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: 20
+          # setup-node v5 started caching automatically whenever package.json
+          # carries a packageManager field. This project has no such field, no
+          # lockfile and no dependencies worth caching, so the cache would not
+          # engage today. Opting out explicitly keeps the job from sitting one
+          # stray package.json field away from a cache step that fails hunting
+          # for a lockfile that does not exist.
+          package-manager-cache: false
       - run: npm install --no-audit --no-fund
 
       - name: Watch marketplaces
