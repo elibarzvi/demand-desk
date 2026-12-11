@@ -21,6 +21,7 @@
 // median. Half of all items are slower than the median by definition, so a
 // median threshold would flag half the market and mean nothing.
 import crypto from 'node:crypto';
+import { handlesFor } from './shopify.mjs';
 
 export const MIN_BAND_COMPS = 30;   // below this a band cannot support a threshold
 export const OVERDUE_FACTOR = 1.5;  // multiple of p75 before an item is called overdue
@@ -173,14 +174,104 @@ export function fingerprintModel(model) {
 // stored title would be a second copy of the same words for about 40 KB a day.
 export const STORE_BASE = { mygemma: 'https://mygemma.com', rebag: 'https://shop.rebag.com' };
 
-export function titleFromHandle(handle) {
+// Short tokens split two ways and no rule based on length gets both right.
+// Counted over the live handles: cc (2,185), pm (607), h (414), mm (204) and
+// gm (199) are initialisms that have to stay upper, while on (1,139), in (205),
+// de (135), a (83), to (80) and so (63) are ordinary words that read as
+// shouting when they are. The old rule uppercased everything of two letters or
+// fewer, which is why titles carried "Chanel SO Black", "Wallet ON Chain" and
+// "Clash DE Cartier". Uppercase only what is on this list; title-case the rest,
+// which is the safer default for a short token nobody has classified yet.
+const INITIALISMS = new Set([
+  'cc', 'pm', 'mm', 'gm', 'nm', 'tpm', 'bb', 'xl', 'xs', 'sm', 'lg',
+  'h', 'x', 'ii', 'iii', 'k', 'lv', 'cd', 'gg', 'tm', 'dh', 'hh', 'oz',
+  'pvc', 'usa', 'uv',
+]);
+
+// Rebag's 21 department prefixes, taken from the live handles, plus myGemma's
+// numeric id. The old list named seven of them and missed the other fourteen,
+// so titles opened with "Earrings", "Bracelet" or "Brooch". This is now only a
+// fallback: when the brand is known, cutting to it removes the department too,
+// which is why that list no longer has to keep pace with Rebag's catalogue.
+const CATEGORY_PREFIX = /^(accessories|apparel|belts|bracelet|brooch|card|cufflinks|earrings|hair|handbags?|jewell?ry|necklace|pendant|pouches|ring|scarves|shoes|sunglasses|toiletry|wallets?|watch(es)?|z?\d+)-/;
+
+const titleCase = words => words
+  .map(w => (INITIALISMS.has(w) ? w.toUpperCase() : w[0].toUpperCase() + w.slice(1)))
+  .join(' ');
+
+// The handle is `[category|id]-[brand]-[description]-[sku]`, and both ends need
+// trimming. Measured over the 42k live handles rather than guessed:
+//
+//   Leading token is one of 21 categories on Rebag (handbags, earrings, bracelet,
+//   brooch, pouches, toiletry, ...) or a numeric id on myGemma. The old list named
+//   seven and missed the rest, so roughly 7k titles opened with "Earrings" or
+//   "Bracelet". Rather than chase a list that grows whenever Rebag adds a
+//   department, this cuts to the brand, which has to be in there anyway.
+//
+//   Trailing sku is 7 to 11 digits, and on 4,206 Rebag handles a size is fused to
+//   the front of it: pm3677833, mini3921672, tpm3913655. The old /-\d{5,}$/ only
+//   matched a clean digit run, so those kept the whole thing and read "Pm3677833".
+//   Stripping just the digits keeps the size, which is the one word on a Rebag
+//   handle worth keeping: size is how a Birkin 25 is told from a 30.
+//
+//   The 5,6-digit floor is raised to 7 because myGemma puts real numbers at the
+//   end, as in a belt's "-65-26". Those are two and three digits, so they survive
+//   either way, but nothing in the data needs a floor below seven.
+export function titleFromHandle(handle, brand) {
   if (!handle) return null;
-  return String(handle)
-    .replace(/^(handbags|apparel|accessories|jewelry|jewellery|shoes|watches|z?\d+)-/, '')  // the retailer's category or id
-    .replace(/-\d{5,}$/, '')                                                               // the sku tacked on the end
-    .split('-').filter(Boolean)
-    .map(w => (/^[a-z]/.test(w) && w.length > 2 ? w[0].toUpperCase() + w.slice(1) : w.toUpperCase()))
-    .join(' ');
+  const trimmed = String(handle).replace(/-?\d{7,}$/, '');
+  let h = null;
+
+  // Cut past the brand, taking the category prefix with it.
+  if (brand) {
+    // Longest alias first. Dior's are ['dior', 'christian-dior'], and matching
+    // the short one cuts inside "christian-dior" and leaves "Christian" behind.
+    const aliases = [...handlesFor(brand)].sort((a, b) => b.length - a.length);
+    // FIRST occurrence, not the last. Cutting to the last destroys real words
+    // whenever the house name sits inside the model name: Cartier's "Clash de
+    // Cartier" and "Panthère de Cartier" both collapsed to a bare "Bracelet",
+    // and Dior's "Diortravel" and "Diorama" are the same shape.
+    const cut = str => {
+      for (const a of aliases) {
+        const at = str.indexOf(`${a}-`);
+        if (at >= 0) return str.slice(at + a.length + 1);
+        // The handle can also end on the brand, as in bracelet-hermes-1447283.
+        // Returning '' says "found it, nothing follows", which is distinct from
+        // the null below: null falls through to the department strip, and that
+        // would hand the brand back for the caller to prepend onto itself.
+        if (str === a || str.endsWith(`-${a}`)) return '';
+      }
+      return null;
+    };
+    const once = cut(trimmed);
+    if (once !== null) {
+      h = once;
+      // The brand can repeat straight after itself, or across a gender word:
+      // Rebag writes both shoes-hermes-hermes-studded-boots and
+      // apparel-hermes-womens-hermes-cardigan. Keep taking a repeat off the
+      // front while one is there. Only a LEADING repeat is taken, which is what
+      // keeps the brand inside a model name safe: "Black Quilted Lambskin
+      // Chanel 19" and "Clash De Cartier" never start the remainder, so they
+      // survive while "Hermès Hermes Studded Boots" does not.
+      for (let i = 0; i < 4; i++) {
+        const g = h.match(/^(womens|mens)-/);
+        const rest = g ? h.slice(g[0].length) : h;
+        if (!aliases.some(a => rest === a || rest.startsWith(`${a}-`))) {
+          if (g) h = rest;
+          break;
+        }
+        h = cut(rest) ?? rest;
+      }
+    }
+  }
+
+  // No brand to cut to, or a handle that never names it. Strip the department
+  // word instead and leave the rest, which keeps the brand in the title for a
+  // caller that is not going to prepend it.
+  if (h === null) h = trimmed.replace(CATEGORY_PREFIX, '');
+
+  const words = h.split('-').filter(Boolean);
+  return words.length ? titleCase(words) : null;
 }
 
 // Fill in what a store row needs from what the state already holds.
@@ -189,7 +280,12 @@ export function enrichFromState(items) {
     const base = STORE_BASE[it.source];
     if (!base || !it.handle) continue;
     it.url = `${base}/products/${it.handle}`;
-    it.title = `${it.brand} ${titleFromHandle(it.handle)}`.trim();
+    // titleFromHandle now cuts the brand out, so prepending it names the house
+    // exactly once. It used to be prepended on top of a handle that still
+    // carried it, which read "Hermès Hermes Picotin" and "Louis Vuitton Louis
+    // Vuitton X TM Capucines" on every store row.
+    const named = titleFromHandle(it.handle, it.brand);
+    it.title = named ? `${it.brand} ${named}` : it.brand;
     if (it.currentPrice != null && it.price > 0) {
       it.markdownPct = +(((it.price - it.currentPrice) / it.price) * 100).toFixed(1);
     }

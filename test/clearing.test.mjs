@@ -127,6 +127,59 @@ assert.equal(titleFromHandle('handbags-hermes-birkin-handbag-light-ostrich-with-
 assert.equal(titleFromHandle('z158804-hermes-gold-togo-birkin-25-ghw'), 'Hermes Gold Togo Birkin 25 Ghw');
 assert.equal(titleFromHandle(null), null);
 
+// Passed a brand, the title drops it so the caller can prepend it exactly once.
+// Every case below is a real handle that produced a wrong title before.
+{
+  const t = (h, b) => titleFromHandle(h, b);
+
+  // A size fused to the sku: strip the digits, keep the size. Size is the one
+  // word on a Rebag handle worth keeping, since it tells a Birkin 25 from a 30.
+  assert.equal(t('handbags-hermes-picotin-lock-bag-tressage-epsom-pm3677833', 'Hermès'),
+    'Picotin Lock Bag Tressage Epsom PM', 'size survives, sku does not');
+
+  // The brand must not come back in the title, or the caller says it twice.
+  assert.equal(t('z147075-louis-vuitton-x-tm-black-taurillon-capucines-mm', 'Louis Vuitton'),
+    'X TM Black Taurillon Capucines MM');
+
+  // Cut to the FIRST mention, never the last: "Clash de Cartier" is the model,
+  // and cutting to the last one left a bare "Bracelet".
+  assert.equal(t('156589-cartier-yellow-gold-medium-model-clash-de-cartier-bracelet', 'Cartier'),
+    'Yellow Gold Medium Model Clash De Cartier Bracelet');
+
+  // Rebag repeats the brand after a gender word on 478 handles.
+  assert.equal(t('apparel-the-row-womens-the-row-utan-blue-wrap-coat-144188164', 'The Row'),
+    'Utan Blue Wrap Coat');
+
+  // Same, through an alias: Dior is written christian-dior here. The longest
+  // alias has to win, or matching 'dior-' inside it leaves "Christian" behind.
+  assert.equal(t('apparel-christian-dior-womens-christian-dior-sleeveless-denim-vest-in-pink-cotton-144187971', 'Dior'),
+    'Sleeveless Denim Vest In Pink Cotton');
+
+  // "on" is a word, "19" is a model number, and the brand recurring inside the
+  // model name stays. This read "Chanel 19 Wallet ON Chain" before.
+  assert.equal(t('152912-chanel-black-quilted-lambskin-chanel-19-wallet-on-chain', 'Chanel'),
+    'Black Quilted Lambskin Chanel 19 Wallet On Chain');
+
+  // A department Rebag also uses as the product word: the prefix goes, the
+  // product word stays. Fourteen departments were missing from the old list.
+  assert.equal(t('earrings-hermes-earrings-silver-tone-metal-1449517', 'Hermès'),
+    'Earrings Silver Tone Metal');
+
+  // A handle carrying no description beyond its department must not yield an
+  // empty title; enrichFromState falls back to the bare brand.
+  assert.equal(t('ring-hermes-ring-144103199', 'Hermès'), 'Ring');
+  assert.equal(t('bracelet-hermes-bracelet-14472348', 'Hermès'), 'Bracelet');
+
+  // A handle that ends on the brand itself. None exist today, but the cut used
+  // to miss this shape and fall through to the department strip, handing back
+  // "Hermes" for the caller to prepend to, which read "Hermès Hermes".
+  assert.equal(t('bracelet-hermes-14472348', 'Hermès'), null, 'nothing follows the brand');
+  const [bare] = enrichFromState([
+    { source: 'rebag', brand: 'Hermès', handle: 'bracelet-hermes-14472348', price: 1000 },
+  ]);
+  assert.equal(bare.title, 'Hermès', 'and the row falls back to the brand alone, said once');
+}
+
 {
   const [a, b] = enrichFromState([
     { source: 'rebag', brand: 'Hermès', handle: 'handbags-hermes-birkin-25-254648821', price: 20000, currentPrice: 17000 },
