@@ -377,6 +377,21 @@ async function main() {
       for (const [b, v] of Object.entries(prevState?.brands || {})) {
         if (!nextState.brands[b]) nextState.brands[b] = v;
       }
+      // A carried-forward brand must keep the time it was really captured.
+      // Without this its stored SKUs look freshly observed, and the next diff
+      // that does reach it measures the gap from this run: on 2026-12-11 Rebag's
+      // Louis Vuitton had been carried for nine days behind a state file that
+      // was hours old, so its next reading would have booked nine days of
+      // departures as one day's and then scaled that up to a 24h rate.
+      for (const [b, at] of Object.entries(prevState?.brandsAt || {})) {
+        if (!nextState.brandsAt[b]) nextState.brandsAt[b] = at;
+      }
+      // State written before brandsAt existed has no stamps at all. The file's
+      // own capturedAt is the best evidence for those, and the 14-day ceiling in
+      // diffLive catches any that are older than a window can describe.
+      for (const b of Object.keys(nextState.brands)) {
+        if (!nextState.brandsAt[b] && prevState?.capturedAt) nextState.brandsAt[b] = prevState.capturedAt;
+      }
       if (suspect.length) {
         // Why a brand was held back matters as much as that it was. A brand the
         // store rate-limited and one it has stopped carrying both arrive here

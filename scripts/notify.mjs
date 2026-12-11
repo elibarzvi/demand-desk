@@ -147,7 +147,13 @@ function build() {
       emit('sanity|zero-departures', 'Sell-through returned zero departures for every brand while reporting status ok. The SKU diff has probably broken.');
     }
     for (const [b, v] of brands) {
-      if (v.turnoverPct != null && v.turnoverPct > 10) emit(`sanity|turnover|${b}`, `${b} turnover of ${v.turnoverPct}% in one day is implausible and suggests a data problem.`);
+      // Judged on the per-day rate, not the raw figure. A brand whose window is
+      // genuinely longer than a day (the crawl could not reach it yesterday)
+      // will show a raw turnover well over 10% while its daily rate is normal,
+      // and alerting on that is crying wolf about the one thing this check
+      // exists to catch. Falls back to the raw figure when no window is known.
+      const rate = v.turnoverPctPerDay ?? v.turnoverPct;
+      if (rate != null && rate > 10) emit(`sanity|turnover|${b}`, `${b} turnover of ${rate}% per day is implausible and suggests a data problem.${v.windowHours ? ` (${v.windowHours}h window)` : ''}`);
       if (v.departures != null && v.live != null && v.departures > v.live) emit(`sanity|impossible|${b}`, `${b} reports ${v.departures} departures against ${v.live} live listings, which is impossible.`);
     }
   }

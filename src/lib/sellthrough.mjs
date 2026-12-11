@@ -68,10 +68,24 @@ function daysBetween(a, b) {
 // published_at. We prefer `listed` for days-to-sell because it predates our own
 // history, and fall back to firstSeen when it is missing. Departures for SKUs we
 // have never seen before cannot happen, so the first run only establishes state.
+// A window has to be long enough not to produce a wild multiplier and short
+// enough to describe one market period. The upper bound is per brand and wider
+// than the file-level one, because a brand the crawl could not reach keeps its
+// stored SKUs and legitimately comes back days later: on 2026-12-11 Rebag's
+// Louis Vuitton was nine days stale while the state file itself was hours old.
+const MIN_WINDOW_H = 2;
+const MAX_WINDOW_H = 96;         // file level: clock skew, or a same-day rerun
+const MAX_BRAND_GAP_H = 336;     // 14 days: beyond this a single window is a fiction
+
 export function diffLive(prev, captures, date, modelBySku = new Map(), now = new Date()) {
   const brands = {};
   const capturedAt = now.toISOString();
-  const nextState = { date, capturedAt, brands: {} };
+  // `brandsAt` stamps each brand with the moment IT was captured, which is not
+  // the moment the file was written: brands the crawl could not reach are
+  // carried forward by the caller and must keep their original stamp, or their
+  // next diff measures the gap from the wrong clock and books days of
+  // departures as one day's.
+  const nextState = { date, capturedAt, brands: {}, brandsAt: {} };
 
   // How long this diff actually covers. GitHub's cron drifts by hours, so the
   // gap between one capture and the next has ranged from 14h to 28h while every
@@ -84,13 +98,32 @@ export function diffLive(prev, captures, date, modelBySku = new Map(), now = new
   const prevAt = prev?.capturedAt ? new Date(prev.capturedAt) : null;
   const rawHours = prevAt ? (now - prevAt) / 3600000 : null;
   // Guard against a clock skew or a same-day rerun producing a wild multiplier.
-  const windowHours = (rawHours != null && rawHours >= 2 && rawHours <= 96) ? +rawHours.toFixed(2) : null;
-  const perDay = v => (v == null || windowHours == null) ? v : +(v * 24 / windowHours).toFixed(2);
+  const windowHours = (rawHours != null && rawHours >= MIN_WINDOW_H && rawHours <= MAX_WINDOW_H)
+    ? +rawHours.toFixed(2) : null;
+
+  // Hours since this particular brand was last captured. Falls back to the
+  // file's own stamp for state written before brandsAt existed.
+  const gapFor = brand => {
+    const at = prev?.brandsAt?.[brand] ?? prev?.capturedAt;
+    if (!at) return null;
+    const h = (now - new Date(at)) / 3600000;
+    return Number.isFinite(h) ? h : null;
+  };
 
   for (const cap of captures) {
     const prevBrand = prev?.brands?.[cap.brand] || null;
     const todaySkus = new Map(cap.skus.map(s => [s.sku, s]));
     const stateBrand = {};
+
+    // Measured against this brand's own baseline, not the file's.
+    const gapHours = gapFor(cap.brand);
+    const brandWindow = (gapHours != null && gapHours >= MIN_WINDOW_H && gapHours <= MAX_BRAND_GAP_H)
+      ? +gapHours.toFixed(2) : null;
+    // Past the ceiling the SKUs still carry forward, keeping firstSeen and the
+    // handle, but no rate is published: we cannot say when in those weeks the
+    // missing items left, and a guessed rate is worse than a gap in the series.
+    const tooStale = gapHours != null && gapHours > MAX_BRAND_GAP_H;
+    const perDay = v => (v == null || brandWindow == null) ? v : +(v * 24 / brandWindow).toFixed(2);
 
     let arrivals = 0;
     for (const [sku, s] of todaySkus) {
@@ -144,22 +177,26 @@ export function diffLive(prev, captures, date, modelBySku = new Map(), now = new
     }
 
     nextState.brands[cap.brand] = stateBrand;
+    nextState.brandsAt[cap.brand] = capturedAt;
     const turnoverRaw = prevBrand && Object.keys(prevBrand).length
       ? +(departures.length / Object.keys(prevBrand).length * 100).toFixed(2)
       : null;
     brands[cap.brand] = {
       live: cap.live,
       arrivals,
-      departures: departures.length,
+      departures: tooStale ? 0 : departures.length,
+      // Stated per brand, because brands no longer share one window.
+      windowHours: brandWindow,
+      ...(tooStale ? { staleHours: +gapHours.toFixed(2) } : {}),
       // Turnover is departures measured against yesterday's live pool: the share
       // of standing inventory that cleared over the window. `turnoverPct` is
       // what was actually observed; `turnoverPctPerDay` scales it to 24h and is
       // what the series should trend, since the window itself varies.
-      turnoverPct: turnoverRaw,
-      turnoverPctPerDay: perDay(turnoverRaw),
-      medianDaysToSell: median(departures.map(d => d.days).filter(d => d != null)),
-      medianDeparturePrice: median(departures.map(d => d.price).filter(p => p != null)),
-      events: departures
+      turnoverPct: tooStale ? null : turnoverRaw,
+      turnoverPctPerDay: tooStale ? null : perDay(turnoverRaw),
+      medianDaysToSell: tooStale ? null : median(departures.map(d => d.days).filter(d => d != null)),
+      medianDeparturePrice: tooStale ? null : median(departures.map(d => d.price).filter(p => p != null)),
+      events: tooStale ? [] : departures
     };
   }
 
