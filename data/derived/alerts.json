@@ -1,59 +1,111 @@
 {
-  "generatedAt": "2026-12-10T21:48:25.312Z",
-  "date": "2026-12-10",
-  "count": 28,
+  "generatedAt": "2026-12-11T01:34:02.242Z",
+  "date": "2026-12-11",
+  "count": 21,
   "alerts": [
     {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
+      "type": "breakout",
+      "severity": "high",
+      "series": "fp.daysToSell",
+      "metric": "Median days to sell",
+      "brand": "Chanel",
+      "value": 79,
+      "z": 5.56,
+      "baseline": 46,
+      "changePct": 71.74,
+      "message": "Chanel Median days to sell at 79 is +71.74% vs its 106-day normal of 46 (z=5.56)."
+    },
+    {
+      "date": "2026-12-11",
+      "type": "breakout",
+      "severity": "high",
+      "series": "fp.daysToSell",
+      "metric": "Median days to sell",
+      "brand": "Prada",
+      "value": 122,
+      "z": 4.64,
+      "baseline": 39.5,
+      "changePct": 208.86,
+      "message": "Prada Median days to sell at 122 is +208.86% vs its 93-day normal of 39.5 (z=4.64)."
+    },
+    {
+      "date": "2026-12-11",
+      "type": "breakout",
+      "severity": "high",
+      "series": "fp.daysToSell",
+      "metric": "Median days to sell",
+      "brand": "Celine",
+      "value": 131,
+      "z": 4.5,
+      "baseline": 51,
+      "changePct": 156.86,
+      "message": "Celine Median days to sell at 131 is +156.86% vs its 93-day normal of 51 (z=4.5)."
+    },
+    {
+      "date": "2026-12-11",
       "type": "breakout",
       "severity": "high",
       "series": "fp.p90Price",
       "metric": "Fashionphile 90th-pct price",
       "brand": "Hermès",
-      "value": 28500,
-      "z": 4.76,
-      "baseline": 26025,
-      "changePct": 9.51,
-      "message": "Hermès Fashionphile 90th-pct price at 28500 is +9.51% vs its 106-day normal of 26025 (z=4.76)."
+      "value": 27995,
+      "z": 3.72,
+      "baseline": 26055,
+      "changePct": 7.45,
+      "message": "Hermès Fashionphile 90th-pct price at 27995 is +7.45% vs its 107-day normal of 26055 (z=3.72)."
     },
     {
-      "date": "2026-12-10",
-      "type": "breakout",
-      "severity": "high",
-      "series": "fp.p90Price",
-      "metric": "Fashionphile 90th-pct price",
-      "brand": "Bottega Veneta",
-      "value": 3675,
-      "z": 4.12,
-      "baseline": 3395,
-      "changePct": 8.25,
-      "message": "Bottega Veneta Fashionphile 90th-pct price at 3675 is +8.25% vs its 93-day normal of 3395 (z=4.12)."
-    },
-    {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "type": "breakout",
       "severity": "high",
       "series": "fp.daysToSell",
       "metric": "Median days to sell",
-      "brand": "Cartier",
-      "value": 71,
-      "z": 4,
-      "baseline": 23.5,
-      "changePct": 202.13,
-      "message": "Cartier Median days to sell at 71 is +202.13% vs its 105-day normal of 23.5 (z=4)."
+      "brand": "Dior",
+      "value": 100,
+      "z": 3.37,
+      "baseline": 42.5,
+      "changePct": 135.29,
+      "message": "Dior Median days to sell at 100 is +135.29% vs its 106-day normal of 42.5 (z=3.37)."
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
+      "type": "breakout",
+      "severity": "high",
+      "series": "trends.interest",
+      "metric": "Google Trends relative interest",
+      "brand": "Prada",
+      "value": 1.3488,
+      "z": 3.35,
+      "baseline": 1.2,
+      "changePct": 12.02,
+      "message": "Prada Google Trends relative interest at 1.3488 is +12.02% vs its 31-day normal of 1.2 (z=3.35)."
+    },
+    {
+      "date": "2026-12-11",
       "type": "stale-source",
       "severity": "high",
       "series": "mirror",
       "brand": null,
-      "unchangedDays": 71,
+      "unchangedDays": 72,
       "lastChanged": "2026-09-30",
-      "message": "Source \"mirror\" has returned identical data for 71 consecutive days (last change 2026-09-30)."
+      "message": "Source \"mirror\" has returned identical data for 72 consecutive days (last change 2026-09-30)."
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
+      "type": "breakout",
+      "severity": "medium",
+      "series": "fp.p90Price",
+      "metric": "Fashionphile 90th-pct price",
+      "brand": "Bottega Veneta",
+      "value": 3595,
+      "z": 2.95,
+      "baseline": 3395,
+      "changePct": 5.89,
+      "message": "Bottega Veneta Fashionphile 90th-pct price at 3595 is +5.89% vs its 94-day normal of 3395 (z=2.95)."
+    },
+    {
+      "date": "2026-12-11",
       "type": "breakout",
       "severity": "medium",
       "series": "fp.p90Price",
@@ -63,36 +115,23 @@
       "z": -2.78,
       "baseline": 3595,
       "changePct": -5.56,
-      "message": "Goyard Fashionphile 90th-pct price at 3395 is -5.56% vs its 106-day normal of 3595 (z=-2.78)."
+      "message": "Goyard Fashionphile 90th-pct price at 3395 is -5.56% vs its 107-day normal of 3595 (z=-2.78)."
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "type": "breakout",
       "severity": "medium",
-      "series": "fp.daysToSell",
-      "metric": "Median days to sell",
-      "brand": "Dior",
-      "value": 14,
-      "z": -2.21,
-      "baseline": 43.5,
-      "changePct": -67.82,
-      "message": "Dior Median days to sell at 14 is -67.82% vs its 105-day normal of 43.5 (z=-2.21)."
+      "series": "fp.p90Price",
+      "metric": "Fashionphile 90th-pct price",
+      "brand": "Prada",
+      "value": 2295,
+      "z": 2.28,
+      "baseline": 2195,
+      "changePct": 4.56,
+      "message": "Prada Fashionphile 90th-pct price at 2295 is +4.56% vs its 94-day normal of 2195 (z=2.28)."
     },
     {
-      "date": "2026-12-10",
-      "type": "breakout",
-      "severity": "medium",
-      "series": "trends.interest",
-      "metric": "Google Trends relative interest",
-      "brand": "Goyard",
-      "value": 0.227,
-      "z": -2.17,
-      "baseline": 0.28,
-      "changePct": -18.35,
-      "message": "Goyard Google Trends relative interest at 0.227 is -18.35% vs its 31-day normal of 0.28 (z=-2.17)."
-    },
-    {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "type": "breakout",
       "severity": "medium",
       "series": "fp.medianPrice",
@@ -102,10 +141,10 @@
       "z": 2.02,
       "baseline": 2295,
       "changePct": 13.07,
-      "message": "Cartier Fashionphile median price at 2595 is +13.07% vs its 106-day normal of 2295 (z=2.02)."
+      "message": "Cartier Fashionphile median price at 2595 is +13.07% vs its 107-day normal of 2295 (z=2.02)."
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "type": "breakout",
       "severity": "medium",
       "series": "fp.medianPrice",
@@ -115,20 +154,20 @@
       "z": -2,
       "baseline": 2495,
       "changePct": -4.01,
-      "message": "Goyard Fashionphile median price at 2395 is -4.01% vs its 106-day normal of 2495 (z=-2)."
+      "message": "Goyard Fashionphile median price at 2395 is -4.01% vs its 107-day normal of 2495 (z=-2)."
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "type": "stale-source",
       "severity": "medium",
       "series": "search_volume",
       "brand": null,
-      "unchangedDays": 24,
+      "unchangedDays": 25,
       "lastChanged": "2026-11-16",
-      "message": "Source \"search_volume\" has returned identical data for 24 consecutive days (last change 2026-11-16)."
+      "message": "Source \"search_volume\" has returned identical data for 25 consecutive days (last change 2026-11-16)."
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "type": "stale-source",
       "severity": "medium",
       "series": "stockx_goyard",
@@ -138,7 +177,7 @@
       "message": "Source \"stockx_goyard\" has returned identical data for 3 consecutive days (last change 2026-10-09)."
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "type": "stale-source",
       "severity": "medium",
       "series": "stockx_brands",
@@ -148,180 +187,70 @@
       "message": "Source \"stockx_brands\" has returned identical data for 3 consecutive days (last change 2026-10-09)."
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "type": "weekly-move",
       "severity": "medium",
-      "series": "fp.turnover",
-      "metric": "Daily sell-through %",
+      "series": "fp.daysToSell",
+      "metric": "Median days to sell",
       "brand": "Goyard",
-      "value": 2.85,
-      "wowPct": -37.77,
-      "message": "Goyard Daily sell-through % moved -37.77% in 7 days to 2.85."
+      "value": 37,
+      "wowPct": -35.09,
+      "message": "Goyard Median days to sell moved -35.09% in 7 days to 37."
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "type": "weekly-move",
       "severity": "medium",
-      "series": "fp.turnover",
-      "metric": "Daily sell-through %",
-      "brand": "Dior",
-      "value": 1.62,
-      "wowPct": -53.58,
-      "message": "Dior Daily sell-through % moved -53.58% in 7 days to 1.62."
-    },
-    {
-      "date": "2026-12-10",
-      "type": "weekly-move",
-      "severity": "medium",
-      "series": "fp.turnover",
-      "metric": "Daily sell-through %",
-      "brand": "The Row",
-      "value": 4.7,
-      "wowPct": 502.56,
-      "message": "The Row Daily sell-through % moved +502.56% in 7 days to 4.7."
-    },
-    {
-      "date": "2026-12-10",
-      "type": "weekly-move",
-      "severity": "medium",
-      "series": "fp.turnover",
-      "metric": "Daily sell-through %",
+      "series": "fp.daysToSell",
+      "metric": "Median days to sell",
       "brand": "Cartier",
-      "value": 3.16,
-      "wowPct": 33.33,
-      "message": "Cartier Daily sell-through % moved +33.33% in 7 days to 3.16."
+      "value": 2,
+      "wowPct": -88.24,
+      "message": "Cartier Median days to sell moved -88.24% in 7 days to 2."
     },
     {
-      "date": "2026-12-10",
+      "date": "2026-12-11",
       "type": "weekly-move",
+      "severity": "medium",
+      "series": "fp.daysToSell",
+      "metric": "Median days to sell",
+      "brand": "Bottega Veneta",
+      "value": 18,
+      "wowPct": -66.67,
+      "message": "Bottega Veneta Median days to sell moved -66.67% in 7 days to 18."
+    },
+    {
+      "date": "2026-12-11",
+      "type": "systemic",
       "severity": "medium",
       "series": "fp.turnover",
+      "brand": null,
       "metric": "Daily sell-through %",
-      "brand": "Bottega Veneta",
-      "value": 3.15,
-      "wowPct": 59.9,
-      "message": "Bottega Veneta Daily sell-through % moved +59.9% in 7 days to 3.15."
+      "affected": 18,
+      "of": 11,
+      "message": "Daily sell-through % rose across 18 of 11 brands at once. A move that broad is usually a measurement or supply-side artifact rather than 18 separate market events."
     },
     {
-      "date": "2026-12-10",
-      "type": "weekly-move",
-      "severity": "medium",
-      "series": "fp.daysToSell",
-      "metric": "Median days to sell",
-      "brand": "Goyard",
-      "value": 66,
-      "wowPct": 312.5,
-      "message": "Goyard Median days to sell moved +312.5% in 7 days to 66."
-    },
-    {
-      "date": "2026-12-10",
-      "type": "weekly-move",
-      "severity": "medium",
-      "series": "fp.daysToSell",
-      "metric": "Median days to sell",
-      "brand": "The Row",
-      "value": 36,
-      "wowPct": 80,
-      "message": "The Row Median days to sell moved +80% in 7 days to 36."
-    },
-    {
-      "date": "2026-12-10",
-      "type": "weekly-move",
-      "severity": "medium",
-      "series": "fp.daysToSell",
-      "metric": "Median days to sell",
-      "brand": "Prada",
-      "value": 17,
-      "wowPct": -64.58,
-      "message": "Prada Median days to sell moved -64.58% in 7 days to 17."
-    },
-    {
-      "date": "2026-12-10",
-      "type": "weekly-move",
-      "severity": "medium",
-      "series": "fp.daysToSell",
-      "metric": "Median days to sell",
-      "brand": "Bottega Veneta",
-      "value": 23,
-      "wowPct": 283.33,
-      "message": "Bottega Veneta Median days to sell moved +283.33% in 7 days to 23."
-    },
-    {
-      "date": "2026-12-10",
-      "type": "weekly-move",
+      "date": "2026-12-11",
+      "type": "streak",
       "severity": "low",
       "series": "fp.listingsAll",
       "metric": "Fashionphile listings (all categories)",
-      "brand": "Cartier",
-      "value": 399,
-      "wowPct": 15.65,
-      "message": "Cartier Fashionphile listings (all categories) moved +15.65% in 7 days to 399."
+      "brand": "Louis Vuitton",
+      "value": 7563,
+      "streak": 4,
+      "message": "Louis Vuitton Fashionphile listings (all categories) has risen 4 days straight to 7563."
     },
     {
-      "date": "2026-12-10",
-      "type": "weekly-move",
-      "severity": "low",
-      "series": "fp.listings",
-      "metric": "Fashionphile listings (tracked segment)",
-      "brand": "Cartier",
-      "value": 334,
-      "wowPct": 16.38,
-      "message": "Cartier Fashionphile listings (tracked segment) moved +16.38% in 7 days to 334."
-    },
-    {
-      "date": "2026-12-10",
-      "type": "weekly-move",
-      "severity": "low",
-      "series": "fp.turnover",
-      "metric": "Daily sell-through %",
-      "brand": "Hermès",
-      "value": 4.28,
-      "wowPct": 20.22,
-      "message": "Hermès Daily sell-through % moved +20.22% in 7 days to 4.28."
-    },
-    {
-      "date": "2026-12-10",
-      "type": "weekly-move",
-      "severity": "low",
-      "series": "fp.turnover",
-      "metric": "Daily sell-through %",
-      "brand": "Chanel",
-      "value": 2.44,
-      "wowPct": -29.28,
-      "message": "Chanel Daily sell-through % moved -29.28% in 7 days to 2.44."
-    },
-    {
-      "date": "2026-12-10",
-      "type": "weekly-move",
-      "severity": "low",
-      "series": "fp.turnover",
-      "metric": "Daily sell-through %",
-      "brand": "Prada",
-      "value": 2.87,
-      "wowPct": 20.08,
-      "message": "Prada Daily sell-through % moved +20.08% in 7 days to 2.87."
-    },
-    {
-      "date": "2026-12-10",
-      "type": "weekly-move",
-      "severity": "low",
-      "series": "fp.turnover",
-      "metric": "Daily sell-through %",
-      "brand": "Celine",
-      "value": 1.7,
-      "wowPct": -15,
-      "message": "Celine Daily sell-through % moved -15% in 7 days to 1.7."
-    },
-    {
-      "date": "2026-12-10",
-      "type": "weekly-move",
+      "date": "2026-12-11",
+      "type": "streak",
       "severity": "low",
       "series": "fp.daysToSell",
       "metric": "Median days to sell",
       "brand": "Louis Vuitton",
-      "value": 48,
-      "wowPct": -26.15,
-      "message": "Louis Vuitton Median days to sell moved -26.15% in 7 days to 48."
+      "value": 58,
+      "streak": 4,
+      "message": "Louis Vuitton Median days to sell has risen 4 days straight to 58."
     }
   ]
 }
