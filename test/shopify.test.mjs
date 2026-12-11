@@ -90,6 +90,68 @@ assert.equal(ok.status, 'ok');
 assert.equal(ok.live, 4);
 assert.equal(ok.skus.length, 4, 'live SKUs must be carried for the diff');
 
+// --- rate limits ------------------------------------------------------------
+
+// A 429 is the store asking us to wait, not a catalogue that ended. Before
+// backoff, Rebag's limiter tripping around the 78th request of a sweep ended
+// every brand crawled after it: on 2026-12-11 that silently cost seven brands
+// of ten, including Louis Vuitton at 3,092 overdue rows.
+//
+// `limiter(n)` answers 429 for the first n requests, then serves normally.
+const limiter = (n, { status = 429, headers = null } = {}) => {
+  let seen = 0;
+  const inner = server(2);
+  return async (url) => (++seen <= n)
+    ? { ok: false, status, headers, json: async () => ({}) }
+    : inner(url);
+};
+
+const waited = await crawlCollection(store, 'hermes', { fetchImpl: limiter(2), delay: 0, backoff: 0 });
+assert.equal(waited.complete, true, 'a rate limit that clears must not end the crawl');
+assert.equal(waited.products.length, 4, 'and every page must still be collected');
+assert.equal(waited.retried, 2, 'both 429s counted as retries');
+assert.ok(waited.error === null, 'a limit that cleared is not an error');
+
+// The pause must actually be taken. With no wait we would simply hammer the
+// limiter, which is what tripped it in the first place.
+const slept = await crawlCollection(store, 'hermes', { fetchImpl: limiter(2), delay: 0, backoff: 10 });
+assert.equal(slept.waited, 10 + 20, 'backoff must double on each attempt');
+
+// Retry-After wins over the guess when the store sends one.
+const told = await crawlCollection(store, 'hermes', {
+  fetchImpl: limiter(1, { headers: new Headers({ 'retry-after': '0' }) }),
+  delay: 0, backoff: 99999
+});
+assert.equal(told.complete, true);
+assert.equal(told.waited, 0, 'Retry-After must override the backoff guess');
+
+// A limiter that never clears still has to fail closed: an unfetched catalogue
+// must never be mistaken for a complete one, however many times we asked.
+const stuck = await crawlCollection(store, 'hermes', { fetchImpl: limiter(Infinity), delay: 0, backoff: 0, retries: 2 });
+assert.equal(stuck.complete, false, 'an unrelieved rate limit must leave the crawl incomplete');
+assert.equal(stuck.products.length, 0);
+assert.match(stuck.error, /HTTP 429 after 2 retries/, 'the reason must name the rate limit, not read as absent');
+assert.equal(stuck.retried, 2, 'and must stop at the retry ceiling');
+
+// It must also stay distinguishable from an empty collection, which is the
+// confusion that made this look like "absent from this capture" for days.
+const limited = await captureStore(store, ['Hermès', 'Chanel'], {
+  fetchImpl: async (url) => url.includes('/collections/hermes/')
+    ? { ok: false, status: 429, json: async () => ({}) }
+    : server(1)(url),
+  delay: 0, backoff: 0, retries: 1
+});
+assert.equal(limited.status, 'partial', 'a rate-limited brand makes the capture partial');
+assert.ok(limited.failed.some(f => /Hermès.*429/.test(f)), 'the brand must be named as failed, with the status');
+assert.deepEqual(limited.empty, [], 'and must never be filed as an empty collection');
+assert.ok(limited.brands['Chanel'], 'the brands that did answer still report');
+
+// Only rate limits are worth waiting on. A 503 or a 404 will not improve, and
+// retrying them would just slow every genuine failure down by over a minute.
+const once = await crawlCollection(store, 'hermes', { fetchImpl: limiter(Infinity, { status: 503 }), delay: 0, backoff: 0 });
+assert.equal(once.retried, 0, 'a non-rate-limit status must not be retried');
+assert.match(once.error, /HTTP 503$/, 'and must be reported as it came');
+
 // --- brand normalisation ---------------------------------------------------
 
 // Rebag writes "Hermes", Fashionphile "Hermès". Splitting those is a brand whose

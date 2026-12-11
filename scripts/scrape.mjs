@@ -378,18 +378,34 @@ async function main() {
         if (!nextState.brands[b]) nextState.brands[b] = v;
       }
       if (suspect.length) {
-        errors.push({ source: store.id, error: `not diffed, implausible counts: ${suspect.join('; ')}` });
+        // Why a brand was held back matters as much as that it was. A brand the
+        // store rate-limited and one it has stopped carrying both arrive here
+        // as "absent from this capture"; until 2026-12-11 that was all we ever
+        // saw, so seven brands of ten failing on HTTP 429 read as a quiet
+        // market for days. `cap.failed` carries the real reason, so say it.
+        const why = cap.failed.length ? `; could not crawl: ${cap.failed.join('; ')}` : '';
+        errors.push({ source: store.id, error: `not diffed, implausible counts: ${suspect.join('; ')}${why}` });
         console.log(`[scrape] ${store.id}: held back ${suspect.length} brand(s): ${suspect.join('; ')}`);
+      }
+      // A crawl can fail without any brand being held back (nothing to
+      // contradict yet), so this is reported on its own terms, not under
+      // `suspect`.
+      if (cap.failed.length) {
+        console.log(`[scrape] ${store.id}: ${cap.failed.length} brand(s) could not be crawled: ${cap.failed.join('; ')}`);
       }
       writeLiveState(nextState, store.id);
       shops[store.id] = {
-        status: 'ok', label: store.label, pages: cap.pages,
+        // `captureStore` already decides this. Hardcoding 'ok' here threw away
+        // the one signal that said the sweep was incomplete.
+        status: cap.status, label: store.label, pages: cap.pages,
         products: cap.products, live: cap.live,
         focus: focus.map(({ skus, ...rest }) => rest),
-        empty: cap.empty, suspect,
+        empty: cap.empty, failed: cap.failed, suspect,
+        waited: cap.waited, retried: cap.retried,
         sellThrough: { status: baseline ? 'baseline' : 'ok', via: 'sku-diff', windowHours, brands }
       };
-      console.log(`[scrape] ${store.id}: ${cap.live} live over ${cap.pages} pages, ${Object.keys(cap.brands).length} brands`);
+      const slow = cap.retried ? `, ${cap.retried} retr${cap.retried === 1 ? 'y' : 'ies'} waiting ${Math.round(cap.waited / 1000)}s` : '';
+      console.log(`[scrape] ${store.id}: ${cap.live} live over ${cap.pages} pages, ${Object.keys(cap.brands).length} brands, status ${cap.status}${slow}`);
     } catch (e) {
       errors.push({ source: store.id, error: String(e.message || e) });
       shops[store.id] = prev?.sources?.[store.id]

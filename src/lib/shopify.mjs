@@ -22,6 +22,17 @@ const PAGE = 250;          // Shopify's maximum
 const MAX_PAGES = 60;      // 15,000 per collection; a brand ending is expected far sooner
 const DELAY_MS = 150;      // polite, and well under any sane rate limit
 
+// Rate limits are the store asking us to slow down, not a catalogue that ended.
+// Rebag answers 429 from roughly the 78th request of a sweep, and since its
+// Hermes and Chanel collections alone now run to 57 pages, every brand crawled
+// after them used to die on page 1. On 2026-12-11 that cost seven of ten
+// brands, and Louis Vuitton, the largest Rebag segment, had been captured once
+// in fourteen days. Waiting the limit out turns a lost brand into a slow one.
+// Only the rate-limit codes are retried: a 404 or a 500 will not improve.
+const RATE_LIMITED = new Set([429, 430]);
+const MAX_RETRIES = 4;
+const BACKOFF_MS = 5000;   // 5s, 10s, 20s, 40s, so a tripped limiter has 75s to clear
+
 // Shopify stops paginating products.json at page 100 and answers 400 beyond it,
 // and since_id is ignored on these storefronts, so a whole catalogue of 25,000+
 // is simply not reachable in one sweep. It does not need to be. Crawling one
@@ -69,33 +80,69 @@ export function normaliseBrand(vendor) {
   return CANON_BY_FOLD.get(f) ?? ALIAS.get(f) ?? vendor.trim();
 }
 
+// Carries the status, so the crawl can tell a rate limit from a dead collection.
+class HttpError extends Error {
+  constructor(status, retryAfter) {
+    super(`HTTP ${status}`);
+    this.status = status;
+    this.retryAfter = retryAfter;
+  }
+}
+
+// Neither store sends Retry-After today, so this is belt and braces: if one
+// starts, obeying it beats guessing. `headers` is absent on the test doubles.
+function retryAfterMs(res) {
+  const raw = res.headers?.get?.('retry-after');
+  if (!raw) return null;
+  const secs = Number(raw);
+  if (Number.isFinite(secs)) return Math.max(0, secs * 1000);
+  const at = Date.parse(raw);                      // the HTTP-date form
+  return Number.isFinite(at) ? Math.max(0, at - Date.now()) : null;
+}
+
 async function getJson(url, fetchImpl) {
   const r = await fetchImpl(url, { headers: { 'User-Agent': 'demand-desk/1.0 (+https://github.com/elibarzvi/demand-desk)' } });
-  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  if (!r.ok) throw new HttpError(r.status, retryAfterMs(r));
   return r.json();
 }
 
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
-// Walk the whole catalogue. Returns { complete, products, pages }. `complete` is
-// the only field callers should trust before diffing.
-export async function crawlCollection(store, handle, { fetchImpl = fetch, maxPages = MAX_PAGES, delay = DELAY_MS } = {}) {
+// Walk the whole catalogue. Returns { complete, products, pages, error, waited,
+// retried }. `complete` is the only field callers should trust before diffing:
+// a rate-limited crawl can return thousands of products and still be a
+// fragment. `waited`/`retried` are for the log, not for decisions.
+export async function crawlCollection(store, handle, {
+  fetchImpl = fetch, maxPages = MAX_PAGES, delay = DELAY_MS,
+  backoff = BACKOFF_MS, retries = MAX_RETRIES
+} = {}) {
   const products = [];
-  let pages = 0, complete = false, error = null;
-  for (let page = 1; page <= maxPages; page++) {
+  let pages = 0, complete = false, error = null, waited = 0, retried = 0;
+
+  crawl: for (let page = 1; page <= maxPages; page++) {
     let batch;
-    try {
-      batch = (await getJson(`${store.base}/collections/${handle}/products.json?limit=${PAGE}&page=${page}`, fetchImpl)).products;
-    } catch (e) {
-      error = `page ${page}: ${e.message}`;
-      break;                              // partial; `complete` stays false
+    for (let attempt = 0; ; attempt++) {
+      try {
+        batch = (await getJson(`${store.base}/collections/${handle}/products.json?limit=${PAGE}&page=${page}`, fetchImpl)).products;
+        break;
+      } catch (e) {
+        if (!RATE_LIMITED.has(e.status) || attempt >= retries) {
+          const gave = attempt ? ` after ${attempt} ${attempt === 1 ? 'retry' : 'retries'}` : '';
+          error = `page ${page}: ${e.message}${gave}`;
+          break crawl;                    // partial; `complete` stays false
+        }
+        const pause = e.retryAfter ?? backoff * 2 ** attempt;
+        waited += pause;
+        retried++;
+        if (pause) await sleep(pause);
+      }
     }
     pages = page;
     if (!batch || batch.length === 0) { complete = true; break; }
     products.push(...batch);
     if (delay) await sleep(delay);
   }
-  return { complete, pages, products, error };
+  return { complete, pages, products, error, waited, retried };
 }
 
 // Flatten to one row per sellable variant. Resale variants are one-of-one, so a
@@ -161,13 +208,15 @@ export function summarise(items) {
 // reports, so one bad collection costs one brand rather than the whole store.
 export async function captureStore(store, brands, opts = {}) {
   const kept = [], failed = [], empty = [];
-  let pages = 0, products = 0;
+  let pages = 0, products = 0, waited = 0, retried = 0;
 
   for (const brand of brands) {
     let got = null;
     for (const handle of handlesFor(brand)) {
       const r = await crawlCollection(store, handle, opts);
       pages += r.pages;
+      waited += r.waited ?? 0;
+      retried += r.retried ?? 0;
       if (!r.complete) { got = { error: r.error || 'hit the page cap' }; continue; }
       if (!r.products.length) { got = got || { empty: true }; continue; }   // try the next alias
       got = { products: r.products };
@@ -194,6 +243,9 @@ export async function captureStore(store, brands, opts = {}) {
     label: store.label,
     pages, products,
     live: live.length,
+    // How long the store made us wait, so a sweep that only just fits is
+    // visible in the log before it stops fitting.
+    waited, retried,
     failed, empty,
     brands: summarise(kept),
     skus: live.map(({ sku, brand, price, listed, handle }) => ({ sku, brand, price, listed, handle }))
