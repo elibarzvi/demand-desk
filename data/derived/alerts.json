@@ -1,47 +1,8 @@
 {
-  "generatedAt": "2026-12-11T01:34:02.242Z",
+  "generatedAt": "2026-12-11T07:11:46.064Z",
   "date": "2026-12-11",
-  "count": 21,
+  "count": 14,
   "alerts": [
-    {
-      "date": "2026-12-11",
-      "type": "breakout",
-      "severity": "high",
-      "series": "fp.daysToSell",
-      "metric": "Median days to sell",
-      "brand": "Chanel",
-      "value": 79,
-      "z": 5.56,
-      "baseline": 46,
-      "changePct": 71.74,
-      "message": "Chanel Median days to sell at 79 is +71.74% vs its 106-day normal of 46 (z=5.56)."
-    },
-    {
-      "date": "2026-12-11",
-      "type": "breakout",
-      "severity": "high",
-      "series": "fp.daysToSell",
-      "metric": "Median days to sell",
-      "brand": "Prada",
-      "value": 122,
-      "z": 4.64,
-      "baseline": 39.5,
-      "changePct": 208.86,
-      "message": "Prada Median days to sell at 122 is +208.86% vs its 93-day normal of 39.5 (z=4.64)."
-    },
-    {
-      "date": "2026-12-11",
-      "type": "breakout",
-      "severity": "high",
-      "series": "fp.daysToSell",
-      "metric": "Median days to sell",
-      "brand": "Celine",
-      "value": 131,
-      "z": 4.5,
-      "baseline": 51,
-      "changePct": 156.86,
-      "message": "Celine Median days to sell at 131 is +156.86% vs its 93-day normal of 51 (z=4.5)."
-    },
     {
       "date": "2026-12-11",
       "type": "breakout",
@@ -59,27 +20,14 @@
       "date": "2026-12-11",
       "type": "breakout",
       "severity": "high",
-      "series": "fp.daysToSell",
-      "metric": "Median days to sell",
-      "brand": "Dior",
-      "value": 100,
-      "z": 3.37,
-      "baseline": 42.5,
-      "changePct": 135.29,
-      "message": "Dior Median days to sell at 100 is +135.29% vs its 106-day normal of 42.5 (z=3.37)."
-    },
-    {
-      "date": "2026-12-11",
-      "type": "breakout",
-      "severity": "high",
-      "series": "trends.interest",
-      "metric": "Google Trends relative interest",
-      "brand": "Prada",
-      "value": 1.3488,
-      "z": 3.35,
-      "baseline": 1.2,
-      "changePct": 12.02,
-      "message": "Prada Google Trends relative interest at 1.3488 is +12.02% vs its 31-day normal of 1.2 (z=3.35)."
+      "series": "fp.p90Price",
+      "metric": "Fashionphile 90th-pct price",
+      "brand": "Goyard",
+      "value": 3370,
+      "z": -3.13,
+      "baseline": 3595,
+      "changePct": -6.26,
+      "message": "Goyard Fashionphile 90th-pct price at 3370 is -6.26% vs its 107-day normal of 3595 (z=-3.13)."
     },
     {
       "date": "2026-12-11",
@@ -103,19 +51,6 @@
       "baseline": 3395,
       "changePct": 5.89,
       "message": "Bottega Veneta Fashionphile 90th-pct price at 3595 is +5.89% vs its 94-day normal of 3395 (z=2.95)."
-    },
-    {
-      "date": "2026-12-11",
-      "type": "breakout",
-      "severity": "medium",
-      "series": "fp.p90Price",
-      "metric": "Fashionphile 90th-pct price",
-      "brand": "Goyard",
-      "value": 3395,
-      "z": -2.78,
-      "baseline": 3595,
-      "changePct": -5.56,
-      "message": "Goyard Fashionphile 90th-pct price at 3395 is -5.56% vs its 107-day normal of 3595 (z=-2.78)."
     },
     {
       "date": "2026-12-11",
@@ -188,58 +123,25 @@
     },
     {
       "date": "2026-12-11",
-      "type": "weekly-move",
-      "severity": "medium",
-      "series": "fp.daysToSell",
-      "metric": "Median days to sell",
-      "brand": "Goyard",
-      "value": 37,
-      "wowPct": -35.09,
-      "message": "Goyard Median days to sell moved -35.09% in 7 days to 37."
-    },
-    {
-      "date": "2026-12-11",
-      "type": "weekly-move",
-      "severity": "medium",
-      "series": "fp.daysToSell",
-      "metric": "Median days to sell",
-      "brand": "Cartier",
-      "value": 2,
-      "wowPct": -88.24,
-      "message": "Cartier Median days to sell moved -88.24% in 7 days to 2."
-    },
-    {
-      "date": "2026-12-11",
-      "type": "weekly-move",
-      "severity": "medium",
-      "series": "fp.daysToSell",
-      "metric": "Median days to sell",
-      "brand": "Bottega Veneta",
-      "value": 18,
-      "wowPct": -66.67,
-      "message": "Bottega Veneta Median days to sell moved -66.67% in 7 days to 18."
-    },
-    {
-      "date": "2026-12-11",
       "type": "systemic",
       "severity": "medium",
       "series": "fp.turnover",
       "brand": null,
       "metric": "Daily sell-through %",
-      "affected": 18,
+      "affected": 12,
       "of": 11,
-      "message": "Daily sell-through % rose across 18 of 11 brands at once. A move that broad is usually a measurement or supply-side artifact rather than 18 separate market events."
+      "message": "Daily sell-through % rose across 12 of 11 brands at once. A move that broad is usually a measurement or supply-side artifact rather than 12 separate market events."
     },
     {
       "date": "2026-12-11",
-      "type": "streak",
-      "severity": "low",
-      "series": "fp.listingsAll",
-      "metric": "Fashionphile listings (all categories)",
-      "brand": "Louis Vuitton",
-      "value": 7563,
-      "streak": 4,
-      "message": "Louis Vuitton Fashionphile listings (all categories) has risen 4 days straight to 7563."
+      "type": "systemic",
+      "severity": "medium",
+      "series": "fp.daysToSell",
+      "brand": null,
+      "metric": "Median days to sell",
+      "affected": 17,
+      "of": 11,
+      "message": "Median days to sell rose across 17 of 11 brands at once. A move that broad is usually a measurement or supply-side artifact rather than 17 separate market events."
     },
     {
       "date": "2026-12-11",
@@ -248,9 +150,20 @@
       "series": "fp.daysToSell",
       "metric": "Median days to sell",
       "brand": "Louis Vuitton",
-      "value": 58,
+      "value": 65,
       "streak": 4,
-      "message": "Louis Vuitton Median days to sell has risen 4 days straight to 58."
+      "message": "Louis Vuitton Median days to sell has risen 4 days straight to 65."
+    },
+    {
+      "date": "2026-12-11",
+      "type": "weekly-move",
+      "severity": "low",
+      "series": "trends.interest",
+      "metric": "Google Trends relative interest",
+      "brand": "Celine",
+      "value": 0.382,
+      "wowPct": -25.71,
+      "message": "Celine Google Trends relative interest moved -25.71% in 7 days to 0.382."
     }
   ]
 }
