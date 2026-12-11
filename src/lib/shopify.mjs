@@ -19,7 +19,15 @@
 // has seen a genuinely empty page, and callers must refuse to diff anything else.
 
 const PAGE = 250;          // Shopify's maximum
-const MAX_PAGES = 60;      // 15,000 per collection; a brand ending is expected far sooner
+// Shopify answers HTTP 400 beyond page 100, measured on 2026-12-11, so 99 is
+// the most that can be asked for and still leave a margin. The old cap of 60
+// was set believing "a brand ending is expected far sooner"; Rebag's Louis
+// Vuitton outgrew it, ending at page 61 with 243 items on it. It missed by two
+// pages, and because the rate limiter was killing that brand first, the cap
+// only became visible once 429s were retried. A collection that outgrows even
+// 99 pages (24,750 items) cannot be proven complete, so it fails closed and is
+// reported as "hit the page cap" rather than diffed as a smaller catalogue.
+const MAX_PAGES = 99;
 const DELAY_MS = 150;      // polite, and well under any sane rate limit
 
 // Rate limits are the store asking us to slow down, not a catalogue that ended.
