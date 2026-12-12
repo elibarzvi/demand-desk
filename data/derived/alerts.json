@@ -1,21 +1,8 @@
 {
-  "generatedAt": "2026-12-12T01:34:51.495Z",
+  "generatedAt": "2026-12-12T07:10:50.714Z",
   "date": "2026-12-12",
-  "count": 13,
+  "count": 14,
   "alerts": [
-    {
-      "date": "2026-12-12",
-      "type": "breakout",
-      "severity": "high",
-      "series": "fp.p90Price",
-      "metric": "Fashionphile 90th-pct price",
-      "brand": "Bottega Veneta",
-      "value": 3650,
-      "z": 3.76,
-      "baseline": 3395,
-      "changePct": 7.51,
-      "message": "Bottega Veneta Fashionphile 90th-pct price at 3650 is +7.51% vs its 95-day normal of 3395 (z=3.76)."
-    },
     {
       "date": "2026-12-12",
       "type": "breakout",
@@ -45,12 +32,38 @@
       "severity": "medium",
       "series": "fp.p90Price",
       "metric": "Fashionphile 90th-pct price",
+      "brand": "Bottega Veneta",
+      "value": 3595,
+      "z": 2.95,
+      "baseline": 3395,
+      "changePct": 5.89,
+      "message": "Bottega Veneta Fashionphile 90th-pct price at 3595 is +5.89% vs its 95-day normal of 3395 (z=2.95)."
+    },
+    {
+      "date": "2026-12-12",
+      "type": "breakout",
+      "severity": "medium",
+      "series": "fp.p90Price",
+      "metric": "Fashionphile 90th-pct price",
       "brand": "Prada",
       "value": 2320,
       "z": 2.85,
       "baseline": 2195,
       "changePct": 5.69,
       "message": "Prada Fashionphile 90th-pct price at 2320 is +5.69% vs its 95-day normal of 2195 (z=2.85)."
+    },
+    {
+      "date": "2026-12-12",
+      "type": "breakout",
+      "severity": "medium",
+      "series": "trends.interest",
+      "metric": "Google Trends relative interest",
+      "brand": "Celine",
+      "value": 0.3811,
+      "z": -2.72,
+      "baseline": 0.45,
+      "changePct": -14.7,
+      "message": "Celine Google Trends relative interest at 0.3811 is -14.7% vs its 31-day normal of 0.45 (z=-2.72)."
     },
     {
       "date": "2026-12-12",
@@ -71,25 +84,12 @@
       "severity": "medium",
       "series": "trends.interest",
       "metric": "Google Trends relative interest",
-      "brand": "Louis Vuitton",
-      "value": 1.5714,
-      "z": -2.51,
-      "baseline": 1.72,
-      "changePct": -8.46,
-      "message": "Louis Vuitton Google Trends relative interest at 1.5714 is -8.46% vs its 31-day normal of 1.72 (z=-2.51)."
-    },
-    {
-      "date": "2026-12-12",
-      "type": "breakout",
-      "severity": "medium",
-      "series": "trends.interest",
-      "metric": "Google Trends relative interest",
-      "brand": "Rolex",
-      "value": 1.4592,
-      "z": 2.32,
-      "baseline": 1.35,
-      "changePct": 7.93,
-      "message": "Rolex Google Trends relative interest at 1.4592 is +7.93% vs its 31-day normal of 1.35 (z=2.32)."
+      "brand": "Hermès",
+      "value": 1.0068,
+      "z": 2.24,
+      "baseline": 0.92,
+      "changePct": 9.93,
+      "message": "Hermès Google Trends relative interest at 1.0068 is +9.93% vs its 31-day normal of 0.92 (z=2.24)."
     },
     {
       "date": "2026-12-12",
@@ -103,6 +103,19 @@
       "baseline": 2250,
       "changePct": -5.11,
       "message": "The Row Fashionphile median price at 2135 is -5.11% vs its 108-day normal of 2250 (z=-2.22)."
+    },
+    {
+      "date": "2026-12-12",
+      "type": "breakout",
+      "severity": "medium",
+      "series": "trends.interest",
+      "metric": "Google Trends relative interest",
+      "brand": "Rolex",
+      "value": 1.4622,
+      "z": 2.11,
+      "baseline": 1.35,
+      "changePct": 8.44,
+      "message": "Rolex Google Trends relative interest at 1.4622 is +8.44% vs its 31-day normal of 1.35 (z=2.11)."
     },
     {
       "date": "2026-12-12",
@@ -141,9 +154,9 @@
       "series": "fp.turnover",
       "brand": null,
       "metric": "Daily sell-through %",
-      "affected": 16,
+      "affected": 13,
       "of": 11,
-      "message": "Daily sell-through % rose across 16 of 11 brands at once. A move that broad is usually a measurement or supply-side artifact rather than 16 separate market events."
+      "message": "Daily sell-through % rose across 13 of 11 brands at once. A move that broad is usually a measurement or supply-side artifact rather than 13 separate market events."
     },
     {
       "date": "2026-12-12",
@@ -152,9 +165,9 @@
       "series": "fp.daysToSell",
       "brand": null,
       "metric": "Median days to sell",
-      "affected": 10,
+      "affected": 9,
       "of": 11,
-      "message": "Median days to sell rose across 10 of 11 brands at once. A move that broad is usually a measurement or supply-side artifact rather than 10 separate market events."
+      "message": "Median days to sell rose across 9 of 11 brands at once. A move that broad is usually a measurement or supply-side artifact rather than 9 separate market events."
     }
   ]
 }
