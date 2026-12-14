@@ -9,6 +9,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { pathToFileURL } from 'node:url';
 import { ROOT, SNAP_DIR, today, ensureDir, writeFile, previousSnapshot } from '../src/lib/util.mjs';
 import { SEGMENTS, captureSegment, MODELS, captureModel } from '../src/lib/fashionphile.mjs';
 // Brand and keyword lists all resolve from src/data/tracking.json.
@@ -24,23 +25,50 @@ const cleanLines = t => t.split('\n').map(l => l.trim()).filter(Boolean);
 // The site's own backend. /api/hunt = live requests (with exact requestCount),
 // /api/products = sourcer inventory. Cleaner + more accurate than scraping the SPA.
 const MIRROR_API = 'https://mirror-api-109630828579.us-central1.run.app';
-async function scrapeMirror() {
+export async function scrapeMirror(fetchImpl = fetch) {
   const [hunt, products] = await Promise.all([
-    fetch(MIRROR_API + '/api/hunt').then(r => { if (!r.ok) throw new Error('hunt HTTP ' + r.status); return r.json(); }),
-    fetch(MIRROR_API + '/api/products').then(r => { if (!r.ok) throw new Error('products HTTP ' + r.status); return r.json(); })
+    fetchImpl(MIRROR_API + '/api/hunt').then(r => { if (!r.ok) throw new Error('hunt HTTP ' + r.status); return r.json(); }),
+    fetchImpl(MIRROR_API + '/api/products').then(r => { if (!r.ok) throw new Error('products HTTP ' + r.status); return r.json(); })
   ]);
   const huntOut = (hunt || []).map(h => ({
     brand: h.brand, item: h.title, requesters: h.requestCount ?? 0,
     color: h.color || null, category: (h.categoryTags || [])[0] || null
   })).sort((a, b) => b.requesters - a.requesters);
-  const inventoryPriced = (products || []).filter(p => p.price != null).map(p => ({
+  // A listing with no price is not a priced listing. This filter was
+  // `p.price != null`, and 0 != null, so listings carrying no price at all were
+  // published as costing nothing: on 2026-12-14, 15 of 24 live listings (Hermès,
+  // Cartier and Rolex, with originalPrice, display_price and buyer_price all null
+  // too) and 1,872 of the 3,188 rows in mirror-inventory-priced.csv, 58% of the
+  // file. A zero in a CSV is a number, not a blank, so nothing reading that export
+  // could tell a missing price from a free handbag.
+  const priced = (products || []).filter(p => Number(p.price) > 0);
+  const inventoryPriced = priced.map(p => ({
     brand: p.brand, item: p.title, price: p.price, category: (p.categoryTags || [])[0] || null
   }));
+  // Counted rather than dropped in silence. Excluding the unpriced moves the
+  // published figure from 24 to 9, and with no number saying where the other 15
+  // went that reads as an inventory collapse instead of a filter correction.
+  const inventoryUnpriced = (products || []).length - priced.length;
   const counts = {};
+  // Deliberately every product, priced or not: this is the supply mix, and a
+  // listing with no price is still a listing the sourcers are carrying.
   (products || []).forEach(p => { counts[p.brand] = (counts[p.brand] || 0) + 1; });
   const inventoryCounts = Object.entries(counts).map(([brand, count]) => ({ brand, count })).sort((a, b) => b.count - a.count);
-  if (huntOut.length === 0 && inventoryPriced.length === 0) throw new Error('Mirror API returned no data');
-  return { status: 'ok', via: 'api', site: 'https://mirrorconcierge.com', hunt: huntOut, inventoryPriced, inventoryCounts };
+  // The newest write upstream. Both endpoints stamp every record and this capture
+  // threw those stamps away, so when Mirror's derived fields sat byte-identical
+  // for 76 days nothing in the snapshot could say whether the business was dormant
+  // or a writer had stopped: the question needed someone's memory to answer. A
+  // stamp answers it from the data, and it moves on the day anyone touches a
+  // record even when brand, item and price do not change. ISO-8601 in UTC sorts
+  // lexicographically, so a plain sort finds the latest.
+  const lastWrite = [...(hunt || []), ...(products || [])]
+    .flatMap(r => [r.updatedAt, r.createdAt])
+    .filter(Boolean).map(String).sort().pop() || null;
+  // Judged on the raw payloads, not on the pricing filter: every product being
+  // unpriced is a story about pricing, not an empty API, and the old wording of
+  // this guard would have called it "no data" and carried yesterday's instead.
+  if (huntOut.length === 0 && (products || []).length === 0) throw new Error('Mirror API returned no data');
+  return { status: 'ok', via: 'api', site: 'https://mirrorconcierge.com', lastWrite, hunt: huntOut, inventoryPriced, inventoryUnpriced, inventoryCounts };
 }
 
 // ---- Fashionphile: public Algolia search index (search-only key, safe to commit) ----
@@ -289,7 +317,7 @@ async function main() {
   try { mirror = await scrapeMirror(); }
   catch (e) {
     errors.push({ source: 'mirror', error: String(e.message || e) });
-    mirror = prev?.sources?.mirror ? { ...prev.sources.mirror, status: 'carried' } : { status: 'error', hunt: [], inventoryPriced: [], inventoryCounts: [] };
+    mirror = prev?.sources?.mirror ? { ...prev.sources.mirror, status: 'carried' } : { status: 'error', lastWrite: null, hunt: [], inventoryPriced: [], inventoryUnpriced: 0, inventoryCounts: [] };
   }
 
   let fashionphile, sellThrough = { status: 'unavailable', brands: {} };
@@ -453,7 +481,13 @@ async function main() {
 
   ensureDir(SNAP_DIR);
   writeFile(path.join(SNAP_DIR, `${date}.json`), JSON.stringify(snapshot, null, 2) + '\n');
-  console.log(`[scrape] wrote ${date}.json — mirror:${mirror.status} hunt:${mirror.hunt?.length ?? 0} inv:${mirror.inventoryPriced?.length ?? 0} fashionphile:${fashionphile.status}(${fashionphile.focus?.length ?? 0}) ebay:${ebay.status}(${(ebay.focus || []).filter(f => f.total != null).length}) searchvol:${searchVolume.status}(${(searchVolume.focus || []).filter(f => f.volume != null).length}) trends:${googleTrends.status}(${(googleTrends.focus || []).filter(f => f.series?.length).length})` + (errors.length ? ` (errors: ${errors.map(e => e.source).join(', ')})` : ''));
+  console.log(`[scrape] wrote ${date}.json — mirror:${mirror.status} hunt:${mirror.hunt?.length ?? 0} inv:${mirror.inventoryPriced?.length ?? 0}${mirror.inventoryUnpriced ? `+${mirror.inventoryUnpriced} unpriced` : ''} fashionphile:${fashionphile.status}(${fashionphile.focus?.length ?? 0}) ebay:${ebay.status}(${(ebay.focus || []).filter(f => f.total != null).length}) searchvol:${searchVolume.status}(${(searchVolume.focus || []).filter(f => f.volume != null).length}) trends:${googleTrends.status}(${(googleTrends.focus || []).filter(f => f.series?.length).length})` + (errors.length ? ` (errors: ${errors.map(e => e.source).join(', ')})` : ''));
 }
 
-main().catch(e => { console.error(e); process.exit(1); });
+// Only run when invoked as a script. Importing this file used to start a real
+// capture: during the 2026-12-11 rate-limit work a syntax check done by importing
+// it crawled three retailers and overwrote two live state files before it could be
+// stopped. Tests import scrapeMirror; nothing should crawl because they did.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch(e => { console.error(e); process.exit(1); });
+}

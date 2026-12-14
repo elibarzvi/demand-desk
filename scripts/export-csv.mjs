@@ -13,11 +13,20 @@ function build() {
   const fp = [], trrClimb = [], vcRank = [], vcSelling = [], ebay = [], searchVol = [], gtrends = [];
   const fpCondition = [], sellThrough = [], shopPrices = [], shopSell = [], shopSold = [];
 
+  // The snapshot log is append-only and keeps whatever the API really returned,
+  // zero prices included, which is correct for a record of the day. An export is a
+  // derived view and has no business repeating the error: until 2026-12-14 the
+  // capture let `price: 0` through as a price, so 1,872 of the 3,188 rows here,
+  // 58% of the file, asserted that a Rolex cost nothing. Fixing the capture only
+  // helps the days after it, and these sheets are rebuilt from every snapshot
+  // ever taken, so the filter has to live here too or the history stays wrong.
+  const isPriced = p => Number(p.price) > 0;
+
   for (const s of snaps) {
     const d = s.date;
     const m = s.sources?.mirror || {};
     for (const h of m.hunt || []) hunt.push({ date: d, brand: h.brand, item: h.item, requesters: h.requesters });
-    for (const p of m.inventoryPriced || m.inventory || []) invPriced.push({ date: d, brand: p.brand, item: p.item, price: p.price ?? '' });
+    for (const p of (m.inventoryPriced || m.inventory || []).filter(isPriced)) invPriced.push({ date: d, brand: p.brand, item: p.item, price: p.price });
     for (const c of m.inventoryCounts || []) supply.push({ date: d, brand: c.brand, listing_count: c.count });
     // myGemma and Rebag, same shape for both so the two stores sit in one sheet
     // and can be compared against Fashionphile without a join.
@@ -114,7 +123,7 @@ function build() {
     const m = s.sources?.mirror || {};
     const dir = path.join(EXPORT_DIR, 'daily', date);
     writeFile(path.join(dir, 'hunt.csv'), toCsv(['brand', 'item', 'requesters'], (m.hunt || []).map(h => ({ brand: h.brand, item: h.item, requesters: h.requesters }))));
-    writeFile(path.join(dir, 'inventory.csv'), toCsv(['brand', 'item', 'price'], (m.inventoryPriced || m.inventory || []).map(p => ({ brand: p.brand, item: p.item, price: p.price ?? '' }))));
+    writeFile(path.join(dir, 'inventory.csv'), toCsv(['brand', 'item', 'price'], (m.inventoryPriced || m.inventory || []).filter(isPriced).map(p => ({ brand: p.brand, item: p.item, price: p.price }))));
   }
 
   writeFile(path.join(EXPORT_DIR, 'index.json'), JSON.stringify({

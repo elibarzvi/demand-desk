@@ -796,11 +796,20 @@ function render(latest, history, exports, metrics, alerts){
   $('#compLegend').innerHTML = segs.map((s,i)=>`<span><i style="background:${s.color}"></i>${esc(s.label)} · ${s.count}</span>`).join('');
 
   // ---- Inventory pricing ----
-  const inv = (m.inventoryPriced||m.inventory||[]).slice().sort((a,b)=>(b.price||0)-(a.price||0));
+  // A listing with no price upstream used to arrive here as `price: 0` and render
+  // as a dash, so the table looked complete while 15 of its 24 rows priced nothing.
+  // They are counted out loud instead of padding the list: captures from
+  // 2026-12-14 carry `inventoryUnpriced`, and for snapshots taken before that the
+  // zeros are still sitting in the stored array to be counted.
+  const invAll = (m.inventoryPriced||m.inventory||[]);
+  const inv = invAll.filter(p=>Number(p.price)>0).sort((a,b)=>b.price-a.price);
+  const unpriced = m.inventoryUnpriced ?? (invAll.length - inv.length);
   $('#invBody').innerHTML = inv.map(p=>`<tr>
     <td><span class="b">${esc(p.brand)}</span></td><td>${esc(p.item)}</td>
     <td><span class="chip">${esc(p.category||'—')}</span></td>
-    <td class="price">${p.price?fmt(p.price):'—'}</td></tr>`).join('');
+    <td class="price">${fmt(p.price)}</td></tr>`).join('')
+    + (unpriced ? `<tr><td colspan="4" style="color:var(--ink-3)">${unpriced} further listing${unpriced===1?'':'s'} carry no price upstream.</td></tr>` : '')
+    + (!inv.length && !unpriced ? '<tr><td colspan="4" style="color:var(--ink-3)">No inventory in this capture.</td></tr>' : '');
 
   // ---- Pre-owned marketplaces ----
   // Sorted by median: the actual price ladder of the market, expensive first.
