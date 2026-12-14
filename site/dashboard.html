@@ -258,7 +258,12 @@
 
   <section class="kpis" id="kpis"></section>
 
-  <div class="duo">
+  <!-- Deliberately not in a .duo. These two were a 2-up, and they are the one
+       pair on the page whose heights cannot match: the alert list runs to twenty
+       entries on a busy day while the read is always four or five bullets, so the
+       right column sat mostly empty and each card read in a narrow half-width
+       measure. Stacked, both get the full width and neither waits on the other.
+       The .duo below keeps its two charts, which are the same height by nature. -->
   <section class="card full" id="alertCard" style="margin-top:16px">
     <div class="chead"><h2>What changed today</h2><span class="src-tag" id="alertTag">vs each series' own baseline</span></div>
     <p class="cnote">Only series that broke out of their own normal range, moved several days in one direction, or stopped updating. Quiet here means nothing unusual, which is itself the answer.</p>
@@ -271,7 +276,6 @@
     <p class="cnote">Conclusions the desk draws from the data — demand pressure, momentum, and supply flow. A full weekly AI analyst brief is coming.</p>
     <ul class="read-list" id="readList"></ul>
   </section>
-  </div>
 
   <!-- ============ LIVE BAND — updates daily ============ -->
   <div class="band"><span class="lbl">Live signals</span><span class="rule"></span><span class="sub">updates every day</span></div>
