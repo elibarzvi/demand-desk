@@ -9,6 +9,7 @@
 // today against that history instead.
 import path from 'node:path';
 import crypto from 'node:crypto';
+import { pathToFileURL } from 'node:url';
 import { EXPORT_DIR, ROOT, readAllSnapshots, writeFile, toCsv } from '../src/lib/util.mjs';
 import { describe, median } from '../src/lib/stats.mjs';
 import { buildAnalytics, coreAffinity } from '../src/lib/analytics.mjs';
@@ -165,7 +166,7 @@ const MIN_MOVE_PCT = 4;
 // -19% collapse. Below this level, percentage moves are granularity, not demand.
 const MIN_LEVEL = { 'trends.interest': 0.25 };   // relative index centres on 1.0
 
-function buildAlerts(series, latest, snaps) {
+export function buildAlerts(series, latest, snaps) {
   let alerts = [];
   const push = (a) => alerts.push({ date: latest.date, ...a });
 
@@ -235,15 +236,27 @@ function buildAlerts(series, latest, snaps) {
   const absorbed = new Set();
   for (const [key, group] of Object.entries(bySeries)) {
     const total = Object.keys(series[key]?.brands || {}).length;
-    if (total < 4 || group.length < Math.ceil(total * SYSTEMIC_SHARE)) continue;
-    const up = group.filter(a => dirOf(a) > 0).length, down = group.length - up;
+    // Breadth is a count of BRANDS, so count brands. One brand can raise three
+    // alerts in the same series, because a breakout, a streak and a weekly move
+    // are three descriptions of one move; the block below collapses them, but it
+    // runs after this one. Counting alerts therefore counted some brands twice or
+    // three times, and on 2026-12-14 this published "Median days to sell rose
+    // across 12 of 11 brands at once", naming more brands than the panel holds. The
+    // count also gated the collapse, so a handful of brands raising three alerts
+    // each could pass a threshold meant to require most of the panel.
+    const perBrand = new Map();
+    for (const a of group) if (!perBrand.has(a.brand)) perBrand.set(a.brand, a);
+    const affected = [...perBrand.values()];
+    if (total < 4 || affected.length < Math.ceil(total * SYSTEMIC_SHARE)) continue;
+    // One vote per brand, for the same reason.
+    const up = affected.filter(a => dirOf(a) > 0).length, down = affected.length - up;
     const dir = up >= down ? 'rose' : 'fell';
-    if (Math.max(up, down) < Math.ceil(group.length * 0.8)) continue;   // mixed, not systemic
-    group.forEach(a => absorbed.add(a));
+    if (Math.max(up, down) < Math.ceil(affected.length * 0.8)) continue;   // mixed, not systemic
+    group.forEach(a => absorbed.add(a));   // every alert collapses, not just the counted one
     systemic.push({
       date: latest.date, type: 'systemic', severity: 'medium', series: key, brand: null,
-      metric: group[0].metric, affected: group.length, of: total,
-      message: `${group[0].metric} ${dir} across ${group.length} of ${total} brands at once. A move that broad is usually a measurement or supply-side artifact rather than ${group.length} separate market events.`
+      metric: group[0].metric, affected: affected.length, of: total,
+      message: `${group[0].metric} ${dir} across ${affected.length} of ${total} brands at once. A move that broad is usually a measurement or supply-side artifact rather than ${affected.length} separate market events.`
     });
   }
   alerts = alerts.filter(a => !absorbed.has(a)).concat(systemic);
@@ -375,4 +388,7 @@ function build() {
     + `${soldRows.length} sell-through events${daysToSell.length ? ` (median ${median(daysToSell)}d to sell)` : ''}`);
 }
 
-build();
+// Only run when invoked as a script. The tests import buildAlerts, and a bare
+// call here would make that import regenerate every derived file as a side
+// effect, the way importing scrape.mjs once launched a live capture.
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) build();
