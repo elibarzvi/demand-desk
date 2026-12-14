@@ -258,19 +258,12 @@
 
   <section class="kpis" id="kpis"></section>
 
-  <!-- Deliberately not in a .duo. These two were a 2-up, and they are the one
-       pair on the page whose heights cannot match: the alert list runs to twenty
-       entries on a busy day while the read is always four or five bullets, so the
-       right column sat mostly empty and each card read in a narrow half-width
-       measure. Stacked, both get the full width and neither waits on the other.
-       The .duo below keeps its two charts, which are the same height by nature. -->
-  <section class="card full" id="alertCard" style="margin-top:16px">
-    <div class="chead"><h2>What changed today</h2><span class="src-tag" id="alertTag">vs each series' own baseline</span></div>
-    <p class="cnote">Only series that broke out of their own normal range, moved several days in one direction, or stopped updating. Quiet here means nothing unusual, which is itself the answer.</p>
-    <div id="alertList"></div>
-    <div class="health" id="healthStrip"></div>
-  </section>
-
+  <!-- The read leads the page: it is the conclusion drawn from the day, four or
+       five bullets, and it is what the desk is actually for. The alert list that
+       backs it runs to twenty-odd entries, so it sits further down, after the
+       charts, rather than pushing every other section below a wall of alerts.
+       Neither is in a .duo: their heights cannot match, so a 2-up left the short
+       one beside a column of empty space and read both in a half-width measure. -->
   <section class="card full" id="readCard" style="margin-top:16px">
     <div class="chead"><h2>This Week's Read</h2><span class="src-tag" id="readTag">auto-derived</span></div>
     <p class="cnote">Conclusions the desk draws from the data — demand pressure, momentum, and supply flow. A full weekly AI analyst brief is coming.</p>
@@ -333,9 +326,18 @@
     <p class="cnote" style="margin:14px 0 0;color:var(--ink-3)">Other sources this week: Mirror requests held steady, Google search volume was flat (it's a monthly average), and eBay's huge listing base was within daily noise — so no trend chart for those yet. More signal will emerge as weeks accumulate.</p>
   </section>
 
-  <!-- ============ REFERENCE BAND — from published reports ============ -->
   </div>
 
+  <!-- The evidence behind This Week's Read at the top of the page. Long by
+       nature, so it ends the live material instead of leading it. -->
+  <section class="card full" id="alertCard" style="margin-top:16px">
+    <div class="chead"><h2>What changed today</h2><span class="src-tag" id="alertTag">vs each series' own baseline</span></div>
+    <p class="cnote">Only series that broke out of their own normal range, moved several days in one direction, or stopped updating. Quiet here means nothing unusual, which is itself the answer.</p>
+    <div id="alertList"></div>
+    <div class="health" id="healthStrip"></div>
+  </section>
+
+  <!-- ============ REFERENCE BAND — from published reports ============ -->
   <details class="fold" style="margin-top:22px">
     <summary>Reference indices <span class="dim" style="font-size:12px;color:var(--ink-3)">myGemma, Rebag, Lyst, The RealReal, Vestiaire</span></summary>
     <div class="foldbody">
