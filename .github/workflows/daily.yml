@@ -41,6 +41,11 @@ on:
       - 'site/**'
       - 'scripts/**'
       - 'src/**'
+      # Added with the test job below: without these, a change that touched only
+      # the suite or the script that runs it triggered no run at all, so the one
+      # job meant to check it never started.
+      - 'test/**'
+      - 'package.json'
       - '.github/workflows/daily.yml'
 
 permissions:
@@ -58,6 +63,28 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  # Beside the capture, never in front of it. The suite exists to catch a bad code
+  # change, and a bad code change is not a reason to lose a day of statistics: a
+  # snapshot missed today cannot be taken again tomorrow, which is why `overdue` is
+  # allowed to fail, why the deploy sits in its own job, and why the commit step
+  # rebases and retries. A failing test should be loud, not expensive, so it shows
+  # as a red X on the commit while the data still lands.
+  test:
+    runs-on: ubuntu-24.04
+    # The whole suite runs in about a second locally. Five minutes is pure headroom
+    # for a hang, so a wedged test cannot sit here for GitHub's six-hour default.
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          package-manager-cache: false
+      # The suite needs nothing but Node's own builtins today. Installing anyway
+      # keeps this job honest the first time something here does take a dependency.
+      - run: npm install --no-audit --no-fund
+      - run: npm test
+
   capture:
     # Pinned rather than ubuntu-latest, which GitHub migrates to Ubuntu 26 from
     # 2026-10-19. The original reason was the Chromium apt install, which has
