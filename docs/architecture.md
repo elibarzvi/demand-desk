@@ -31,6 +31,29 @@ calls GitHub's dispatches API with `event_type: watch-now`. Verified on
 the second. The repository cron stays configured as a floor in case the external
 caller stops. See `docs/apps-script/demand-desk.gs`.
 
+Since 2026-12-15 the same timer also drives the capture, once per UTC day, with
+`event_type: capture-now`. The capture's three cron slots were measured over the
+59 days to that date and were late rather than absent: median 3h41m past the slot,
+p90 6h28m, worst 9h52m, with 13% landing inside an hour and 58% more than three
+hours out. Volume was close to right, 175 runs against 177 slots due, and no date
+is missing from `data/snapshots` across 133 consecutive days. The failure mode is
+therefore not a lost day but a thin margin: on 2026-12-14 the 14:17 and 21:17 slots
+were both dropped and the capture sat 19 hours stale, one coin flip from a gap.
+
+The capture is dispatched at or after 08:00 UTC rather than at exactly 08:00. The
+hourly trigger lands at :56, three minutes from the hour boundary, so an exact-hour
+test would lose a whole day to one drifting execution. A stored date, written only
+once GitHub has accepted the dispatch, gates it to once per UTC day instead, which
+also means a rejected dispatch is retried the next hour. That logic is covered by
+`test/scheduler.test.mjs`, which loads the Apps Script source and runs it against a
+fake clock, because the script itself runs in Google where CI cannot reach it.
+
+All three crons stay in place as the floor. A dispatched capture and a late cron
+firing on the same day means the day is captured twice, which is harmless (the
+snapshot is one file per date, overwritten) and already routine at roughly three
+runs a day. Trimming a backup slot is the lever if that total ever needs to come
+down, but the floor is worth more than the duplicate costs.
+
 ## Sources
 
 | Source | What it gives | How |

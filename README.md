@@ -123,15 +123,29 @@ exists, otherwise to the alerts channel.
 
 GitHub's cron is best-effort, and on a shared runner pool it drops most firings.
 Measured over 36 hours, the watch's hourly schedule actually fired every 4.4 hours
-on average, worst gap 7h49m, roughly 5 runs a day rather than 24. That is fine for
-the daily capture and not fine for a watch whose whole point is catching a listing
-within the hour.
+on average, worst gap 7h49m, roughly 5 runs a day rather than 24. That is not fine
+for a watch whose whole point is catching a listing within the hour.
 
 The cron therefore stays only as a floor, and the real cadence comes from an
 external caller hitting `repository_dispatch` with event type `watch-now`. The
 script for that is [`docs/apps-script/demand-desk.gs`](docs/apps-script/demand-desk.gs),
 which runs on a Google Apps Script time trigger: reliable, free, and running inside
 Google rather than on anyone's laptop, so nothing depends on a machine being awake.
+
+The daily capture joined it on 2026-12-15, with event type `capture-now`, dispatched
+once per UTC day by the same hourly trigger. Its three cron slots turned out to be
+late rather than missing: over the 59 days to that date, median 3h41m past the slot,
+worst 9h52m, and only 13% within an hour. That never actually cost a day, and
+`data/snapshots` holds 133 consecutive dates with no gap, but it came close: on
+2026-12-14 two of the three slots were dropped and the capture went 19 hours without
+running. The crons stay as the floor, so a day can still be captured twice, which is
+harmless because the snapshot is one file per date and gets overwritten.
+
+Both halves run off one trigger and one token. Updating an existing install is a
+paste over the old script: the trigger installed in September calls `runWatch`,
+which still exists and delegates to the new `tick`, so the hourly cadence is not
+reset and nothing needs reinstalling. Dispatching a second event type needs no new
+token permission either.
 
 Nothing in this project runs locally. The capture, the watch, the derived layer and
 the deploy all run on GitHub's servers; the scheduler runs on Google's. A laptop is
