@@ -12,6 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import zlib from 'node:zlib';
+import { pathToFileURL } from 'node:url';
 import { ROOT, latestSnapshot, previousSnapshot } from '../src/lib/util.mjs';
 import { section, context, message, post } from '../src/lib/slack.mjs';
 
@@ -32,6 +33,34 @@ function readJson(p, fallback = null) {
 }
 
 const key = a => `${a.type}|${a.series}|${a.brand ?? ''}`;
+
+// A source whose upstream write stamp has moved since the previous capture.
+//
+// Separate from the freshness-based recovery above because the two answer
+// different questions. Freshness hashes the payload we store, so it moves when we
+// add a field to a capture: on 2026-12-15 two new Mirror fields reset a 76-day
+// freeze to zero unchanged days without a single record upstream having changed.
+// A write stamp only moves when somebody writes a record, which is the thing
+// worth announcing. Pure and exported so it can be tested without a filesystem.
+export function upstreamWriteRecoveries(sources, prevSources) {
+  const out = [];
+  for (const [name, src] of Object.entries(sources || {})) {
+    const now = src?.lastWrite, before = prevSources?.[name]?.lastWrite;
+    // A first-ever stamp is not a recovery: the field arriving is our change, not
+    // the source's, and announcing it would have fired on 2026-12-15 for a board
+    // nobody had touched since September.
+    if (!now || !before || now === before) continue;
+    if (!(new Date(now) > new Date(before))) continue;   // never announce a stamp going backwards
+    out.push({
+      // Keyed on the new stamp rather than on the source alone, so the next
+      // resumption after this one is still announced instead of being swallowed
+      // by the cooldown that this one set.
+      key: `written|${name}|${now}`,
+      message: `RECOVERED: "${name}" was written to upstream for the first time in ${daysApart(before, now)} days (newest record now ${now.slice(0, 10)}).`
+    });
+  }
+  return out;
+}
 
 // The workflow captures three times a day, and values sitting near a threshold
 // cross back and forth between runs. Comparing only against the previous
@@ -110,6 +139,15 @@ function build() {
       emit(`recovered|${name}`, `RECOVERED: "${name}" is publishing new data again after ${before.unchangedDays} static days.`);
     }
   }
+
+  // 2b. The same recovery, read from the upstream write stamp rather than from
+  //     our own hash of the payload. The hash moves when we add a field to a
+  //     capture, which is how Mirror's 76-day freeze silently reset to zero on
+  //     2026-12-15; a stamp only moves when somebody actually writes a record.
+  //     This is the one direction CHRONIC leaves open on purpose: a concierge
+  //     board that is quiet for a quarter is not news every morning, but the
+  //     morning it is touched again is.
+  for (const { key: k, message: m } of upstreamWriteRecoveries(latest.sources, prevSnap?.sources)) emit(k, m);
 
   // 3. Pipeline health. A silently broken capture looks identical to a calm
   //    market from the outside, which is the failure worth catching early.
@@ -204,5 +242,11 @@ async function main() {
   console.log(r.ok ? `[notify] sent ${payload.lines.length} item(s)` : `[notify] Slack rejected the post: HTTP ${r.status}`);
 }
 
+// Only run when invoked as a script. Importing this file used to post to Slack as
+// a side effect of the import, so the pure helper above could not be tested
+// without a webhook; the same guard was added to scrape.mjs and derive.mjs for the
+// same reason.
 // Never let notification trouble fail the capture.
-main().catch(e => console.log('[notify] skipped after error:', e.message));
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  main().catch(e => console.log('[notify] skipped after error:', e.message));
+}

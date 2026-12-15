@@ -214,6 +214,37 @@ export function buildAlerts(series, latest, snaps) {
     }
   }
 
+  // Dormancy judged by the upstream write stamp instead of by our own hash.
+  //
+  // The detector above compares the payload we store, which makes it blind in a
+  // way that showed up on 2026-12-15: adding `lastWrite` and `inventoryUnpriced`
+  // to the Mirror capture changed the hashed key set, so a 76-day freeze reset to
+  // 0 unchanged days and the alert vanished on the one morning the data had not
+  // changed at all. Any future field added to any source does the same thing. A
+  // stamp cannot be reset that way. A September date stays a September date
+  // however we reshape the record around it, so this says what the hash only
+  // inferred, and says it from the first capture rather than after a streak.
+  //
+  // Generic over sources rather than hardcoded to Mirror: nothing else reports a
+  // write stamp today, and whatever does next should be covered without a code
+  // change here.
+  for (const [name, src] of Object.entries(latest.sources || {})) {
+    if (!src?.lastWrite) continue;
+    const written = new Date(src.lastWrite);
+    if (Number.isNaN(written.getTime())) continue;
+    const days = Math.floor((new Date(latest.date + 'T23:59:59Z') - written) / 86400000);
+    if (days < staleDaysFor(name)) continue;
+    // Deliberately never 'high'. The CHRONIC set in notify.mjs exists because a
+    // daily high-severity notice about a source that is quiet by design trains
+    // the reader to ignore the channel, and this alert would reproduce exactly
+    // that: it is true every day until the source writes again. At medium it is a
+    // dated fact on the dashboard and no Slack message, while the resumption, the
+    // part that is actually news, is reported as a recovery by notify.mjs.
+    push({ type: 'dormant-source', severity: 'medium', series: name, brand: null,
+      lastWrite: src.lastWrite, dormantDays: days,
+      message: `Source "${name}" has not been written to upstream in ${days} days (newest record ${src.lastWrite.slice(0, 10)}). Its own timestamps say so, so this is the source standing still rather than our capture repeating itself.` });
+  }
+
   const rank = { high: 0, medium: 1, low: 2 };
 
   // When most brands in one series move the same way on the same day, that is one
