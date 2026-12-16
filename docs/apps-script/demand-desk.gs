@@ -16,7 +16,9 @@
  * outright and the capture sat 19 hours stale. No day has actually been lost in
  * 133 days, because three slots is enough redundancy that one of them usually
  * lands, but the day's statistics should not rest on which of three coin flips
- * comes up. The crons stay configured as a floor in case this script stops.
+ * comes up. Two of those slots were dropped on 2026-12-16, once a dispatched
+ * capture had run unattended; one stays at 21:17 UTC as a floor in case this
+ * script stops, which is the only thing that would notice if it did.
  *
  * It also has a second job later: reading The RealReal and Grailed alert emails.
  * Doing that here rather than in GitHub Actions means your mail credential never

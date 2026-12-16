@@ -133,13 +133,26 @@ which runs on a Google Apps Script time trigger: reliable, free, and running ins
 Google rather than on anyone's laptop, so nothing depends on a machine being awake.
 
 The daily capture joined it on 2026-12-15, with event type `capture-now`, dispatched
-once per UTC day by the same hourly trigger. Its three cron slots turned out to be
-late rather than missing: over the 59 days to that date, median 3h41m past the slot,
-worst 9h52m, and only 13% within an hour. That never actually cost a day, and
-`data/snapshots` holds 133 consecutive dates with no gap, but it came close: on
-2026-12-14 two of the three slots were dropped and the capture went 19 hours without
-running. The crons stay as the floor, so a day can still be captured twice, which is
-harmless because the snapshot is one file per date and gets overwritten.
+once per UTC day by the same hourly trigger. It had three cron slots at the time,
+and they turned out to be late rather than missing: over the 59 days to that date,
+median 3h41m past the slot, worst 9h52m, and only 13% within an hour. That never
+actually cost a day, and `data/snapshots` holds 133 consecutive dates with no gap,
+but it came close: on 2026-12-14 two of the three slots were dropped and the capture
+went 19 hours without running.
+
+The first unattended dispatch landed on 2026-12-16 at 08:56:59 UTC, one second after
+the same trigger's watch dispatch, and finished green in 7m27s. Two of the three
+crons were dropped the same day. What they were buying by then was visible in that
+morning's log: the dispatch captured the day at 08:56, and the 08:17 slot arrived at
+09:29 to re-scrape 72 pages of myGemma and 215 of Rebag, taking 13 retries and 85s
+of backoff on Rebag alone, for a snapshot that already existed. One slot stays, at
+21:17 UTC, as the floor. Nothing else here checks
+that a capture happened, since a capture is what raises the alerts, so without a
+cron a dead dispatcher would be a silent failure rather than a self-correcting one.
+21:17 is the slot kept because it is twelve hours from the dispatch, so the wait for
+the backstop is bounded wherever in the day the dispatcher stops. A day can still be
+captured twice, which is harmless because the snapshot is one file per date and gets
+overwritten.
 
 Both halves run off one trigger and one token. Updating an existing install is a
 paste over the old script: the trigger installed in September calls `runWatch`,
@@ -278,10 +291,13 @@ gh repo create demand-desk --private --source . --remote origin --push
 ```
 
 Then in the repo: **Settings → Pages → Build and deployment → Source: GitHub
-Actions**. The [daily workflow](.github/workflows/daily.yml) runs at 08:17 UTC,
-commits that day's snapshot, regenerates the CSVs, and redeploys the site. Run
-it immediately once from the **Actions** tab (**Daily capture → Run workflow**)
-to confirm the pipeline end to end.
+Actions**. The [daily workflow](.github/workflows/daily.yml) commits that day's
+snapshot, regenerates the CSVs, and redeploys the site. Until you set up the
+external trigger described in [Scheduling](#scheduling-why-an-external-trigger)
+it runs on one cron slot, 21:17 UTC, and GitHub will usually fire that hours
+late; with the trigger in place it runs at 08:56 UTC and the cron sits under it
+as a floor. Run it immediately once from the **Actions** tab (**Daily capture
+→ Run workflow**) to confirm the pipeline end to end.
 
 ## A note on sources
 

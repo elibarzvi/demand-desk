@@ -2,21 +2,36 @@ name: Daily capture
 
 on:
   schedule:
-    # GitHub cron is best-effort (often delayed hours, sometimes skipped), so run a
-    # few times a day for redundancy. The job is idempotent — one snapshot per day,
-    # overwritten — so extra runs just make sure the day gets captured.
-    - cron: '17 8 * * *'    # 08:17 UTC
-    - cron: '17 14 * * *'   # 14:17 UTC (backup)
-    - cron: '17 21 * * *'   # 21:17 UTC (backup)
-  # The punctual trigger, and the reason the crons above are only a floor. The same
+    # The floor, not the cadence. The dispatcher below drives the real capture, and
+    # this one slot exists so that a dispatcher failure is self-correcting rather
+    # than silent: nothing else in this repository checks that a capture happened,
+    # because a capture is what raises the alerts, so if captures stop then so do
+    # the alerts that would say they had.
+    #
+    # Trimmed from three slots to one on 2026-12-16, the day after the dispatched
+    # capture proved out. The extra slots were re-scraping 72 pages of myGemma and
+    # 215 of Rebag two or three more times a day to redo work the dispatch had
+    # already done, against two sites that already make us back off: the duplicate
+    # run on 2026-12-16 took 5 retries on myGemma and 13 on Rebag, 35s and 85s of
+    # backoff waits, for a snapshot that already existed. 21:17 is the keeper
+    # because it sits twelve hours from the
+    # 08:56 dispatch, so wherever in the day the dispatcher stops, the wait for the
+    # backstop is bounded instead of landing on top of a capture that just ran. The
+    # job is idempotent (one snapshot per date, overwritten), so a late cron firing
+    # on an already-captured day costs one duplicate run and nothing else.
+    - cron: '17 21 * * *'   # 21:17 UTC
+  # The punctual trigger, and the reason the slot above is only a floor. The same
   # Google Apps Script timer that has driven the grail watch since September calls
   # GitHub's dispatches API with this event type, so the capture no longer waits on
-  # GitHub's scheduler. Measured on the three slots above over the 59 days to
-  # 2026-12-15: median 3h41m late, p90 6h28m, worst 9h52m, and only 13% of firings
-  # landed within an hour of their slot. On 2026-12-14 the 14:17 and 21:17 slots
-  # were both dropped outright, leaving a 19h gap with nothing captured. The
+  # GitHub's scheduler. Measured on the three slots this replaced, over the 59 days
+  # to 2026-12-15: median 3h41m late, p90 6h28m, worst 9h52m, and only 13% of
+  # firings landed within an hour of their slot. On 2026-12-14 the 14:17 and 21:17
+  # slots were both dropped outright, leaving a 19h gap with nothing captured. The
   # redundancy held (133 consecutive days, no date missing from data/snapshots),
   # but it held with one slot of margin, and that margin is what this removes.
+  #
+  # First unattended dispatch, 2026-12-16: run 49758462170, created 08:56:59 UTC,
+  # one second after the same tick's watch dispatch, finished green in 7m27s.
   #
   # Nothing below needs to know about this event: every step here gates on
   # `github.event_name != 'push'` or on an input, and on repository_dispatch the

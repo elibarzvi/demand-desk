@@ -32,10 +32,11 @@ the second. The repository cron stays configured as a floor in case the external
 caller stops. See `docs/apps-script/demand-desk.gs`.
 
 Since 2026-12-15 the same timer also drives the capture, once per UTC day, with
-`event_type: capture-now`. The capture's three cron slots were measured over the
-59 days to that date and were late rather than absent: median 3h41m past the slot,
-p90 6h28m, worst 9h52m, with 13% landing inside an hour and 58% more than three
-hours out. Volume was close to right, 175 runs against 177 slots due, and no date
+`event_type: capture-now`. The capture had three cron slots at the time, and they
+were measured over the 59 days to that date and found late rather than absent:
+median 3h41m past the slot, p90 6h28m, worst 9h52m, with 13% landing inside an
+hour and 58% more than three hours out. Volume was close to right, 175 runs
+against 177 slots due, and no date
 is missing from `data/snapshots` across 133 consecutive days. The failure mode is
 therefore not a lost day but a thin margin: on 2026-12-14 the 14:17 and 21:17 slots
 were both dropped and the capture sat 19 hours stale, one coin flip from a gap.
@@ -48,11 +49,30 @@ also means a rejected dispatch is retried the next hour. That logic is covered b
 `test/scheduler.test.mjs`, which loads the Apps Script source and runs it against a
 fake clock, because the script itself runs in Google where CI cannot reach it.
 
-All three crons stay in place as the floor. A dispatched capture and a late cron
-firing on the same day means the day is captured twice, which is harmless (the
-snapshot is one file per date, overwritten) and already routine at roughly three
-runs a day. Trimming a backup slot is the lever if that total ever needs to come
-down, but the floor is worth more than the duplicate costs.
+That lever was pulled on 2026-12-16, the day the first unattended dispatch landed
+(run 49758462170, created 08:56:59 UTC, one second after the same tick's watch
+dispatch, green in 7m27s). The 08:17 and 14:17 slots came out; 21:17 stays.
+
+The morning of the trim showed what the extra slots were still costing. Four
+captures ran: scheduled at 03:42 and 06:59, dispatched at 08:56, then the 08:17
+slot arriving at 09:29, 72 minutes late and 33 minutes after the day had already
+been captured, to re-scrape 72 pages of myGemma and 215 of Rebag (5 retries on
+the first and 13 on the second, 35s and 85s of backoff waits, for a snapshot that
+already existed) and commit another 50k lines of export churn. The 14:17
+slot had still not fired by 16:11. Actions minutes are not the cost on a public
+repository; the repeated scraping of two sites that already make us back off is.
+
+One slot stays because the dispatcher is a single external dependency and this
+repository holds no heartbeat. There are two workflows here and neither checks
+that a capture happened, which it cannot usefully do anyway: a capture is what
+runs `derive` and `notify`, so if captures stop then so do the alerts that would
+report it, and the failure would surface as a dashboard quietly going stale. A
+cron floor makes that case self-correcting instead. 21:17 is the one kept because
+it sits twelve hours from the 08:56 dispatch, so wherever in the day the
+dispatcher stops, the wait for the backstop is bounded rather than landing on top
+of a capture that has just run. A dispatched capture and a late cron firing on
+the same day still means the day is captured twice, which is harmless: the
+snapshot is one file per date, overwritten.
 
 ## Sources
 
