@@ -20,6 +20,14 @@
  * capture had run unattended; one stays at 21:17 UTC as a floor in case this
  * script stops, which is the only thing that would notice if it did.
  *
+ * Since 2026-12-24 it also carries the heartbeat. Nothing inside the repository
+ * can report that captures have stopped, because a capture is what runs derive and
+ * notify: when captures stop, so do the alerts that would have said so, and the
+ * failure shows up only as a dashboard quietly going stale. A cron cannot report
+ * that cron is broken either. The check has to sit outside GitHub Actions, and this
+ * script is the only thing that already does, so it reads the deployed dashboard
+ * once an hour and says something if the newest capture is more than a day old.
+ *
  * It also has a second job later: reading The RealReal and Grailed alert emails.
  * Doing that here rather than in GitHub Actions means your mail credential never
  * leaves Google. GitHub only ever receives listings, and the token stored here can
@@ -31,8 +39,17 @@
  *       GITHUB_TOKEN   a fine-grained personal access token limited to the
  *                      demand-desk repository, with Contents: read and write.
  *                      github.com/settings/personal-access-tokens/new
+ *       SLACK_WEBHOOK_URL   the same incoming webhook the capture already posts
+ *                      through, so a heartbeat alert arrives from the app rather
+ *                      than from you. Copy it straight from the repository secret
+ *                      into Script Properties; it never needs to pass through a
+ *                      chat window. Without it the heartbeat can detect a stopped
+ *                      capture but has no way to tell you, so it only logs.
  *  3. Run installTriggers once and approve the permissions prompt.
  *  4. Check Executions after an hour to confirm it is firing.
+ *  5. Run heartbeatNow by hand once. It reports what it can see and whether the
+ *     webhook is configured, which is the only way to find out before the day you
+ *     actually need it.
  *
  * UPDATING AN EXISTING INSTALL
  *  Paste this file over the old one and save. That is the whole change: the
@@ -41,6 +58,11 @@
  *  not reset. The token needs no new permission either, because dispatching a
  *  second event type uses the same Contents: write it already has. To confirm the
  *  new half without waiting for 08:00 UTC, run captureNow by hand.
+ *
+ *  The 2026-12-24 heartbeat needs one new Script Property, SLACK_WEBHOOK_URL, and
+ *  no new token permission: it reads the public dashboard, not the API. Until that
+ *  property is set the heartbeat runs and logs but cannot notify, so set it and
+ *  then run heartbeatNow to confirm the whole path works.
  *
  * Verified live on 2026-09-22. Three consecutive dispatches landed at 21:56:56,
  * 22:56:56 and 23:56:56 UTC, so the hourly cadence anchors to the install time
@@ -59,6 +81,24 @@ var CAPTURE_EVENT = 'capture-now';
 // floor rather than an appointment: see maybeDispatchCapture for why.
 var CAPTURE_HOUR_UTC = 8;
 var CAPTURE_DATE_PROP = 'LAST_CAPTURE_DATE';
+
+// The deployed dashboard's own index of captured dates, about 2KB.
+//
+// Deliberately the deployed site and not the GitHub API. The question worth asking
+// is "is the thing Eli looks at standing still", and the site answers it one layer
+// further out: it catches a capture that stopped AND a capture that still runs
+// while the Pages deploy fails, which reading the repository would miss. It also
+// needs no token, so a heartbeat outage cannot be caused by the credential whose
+// health it is partly there to report on.
+var SITE_INDEX_URL = 'https://elibarzvi.github.io/demand-desk/data/index.json';
+
+// How many days behind the dashboard may fall before this says something. One, not
+// zero: for the first nine hours of every UTC day today's snapshot legitimately
+// does not exist yet, because the dispatch lands at 08:56, so alerting on "today is
+// missing" would fire every single morning. Yesterday missing as well is not
+// normal at any hour of any day.
+var HEARTBEAT_MAX_DAYS_BEHIND = 1;
+var HEARTBEAT_ALERT_PROP = 'LAST_HEARTBEAT_ALERT';
 
 /** Run once, by hand, to install the schedule. Safe to run again; it replaces. */
 function installTriggers() {
@@ -79,6 +119,9 @@ function tick() {
   var err = null;
   try { dispatch(DISPATCH_EVENT); } catch (e) { err = e; }
   try { maybeDispatchCapture(); } catch (e) { if (!err) err = e; }
+  // Last, and guarded like the others. The heartbeat only reports on the other
+  // two; it must never be the reason one of them did not run.
+  try { maybeHeartbeat(); } catch (e) { if (!err) err = e; }
   if (err) throw err;
 }
 
@@ -129,6 +172,113 @@ function dispatch(eventType) {
   // GitHub answers 204 with no body when the dispatch is accepted.
   if (code === 204) { Logger.log(eventType + ' dispatched'); return; }
   throw new Error('dispatch failed: HTTP ' + code + ' ' + res.getContentText().slice(0, 200));
+}
+
+/**
+ * Say something if the dashboard has stopped moving. At most once per UTC day.
+ *
+ * The suppression is keyed on the date the alert was sent rather than on a boolean,
+ * so a capture that stays broken reports once a morning instead of once an hour,
+ * and the property doubles as the record of whether a recovery is still owed.
+ *
+ * Three deliberate silences:
+ *  - An unreachable or unparseable dashboard says nothing. A Pages outage or a
+ *    network blip is not evidence that the capture stopped, and a heartbeat that
+ *    cries wolf at its own transport is worse than none.
+ *  - A dashboard one day behind says nothing: see HEARTBEAT_MAX_DAYS_BEHIND.
+ *  - A failed Slack post leaves the marker unset, so the next hour tries again
+ *    rather than recording an alert that nobody ever received.
+ */
+function maybeHeartbeat() {
+  var props = PropertiesService.getScriptProperties();
+  var today = Utilities.formatDate(new Date(), 'UTC', 'yyyy-MM-dd');
+  var latest = latestCapturedDate();
+  if (!latest) return;
+
+  var behind = daysBetween(latest, today);
+  var alerted = props.getProperty(HEARTBEAT_ALERT_PROP);
+
+  if (behind > HEARTBEAT_MAX_DAYS_BEHIND) {
+    if (alerted === today) return;
+    var sent = postSlack('DEMAND DESK IS NOT CAPTURING: the newest snapshot is '
+      + latest + ' and today is ' + today + ', so the dashboard is ' + behind
+      + ' days behind. Both the 08:56 UTC dispatch and the 21:17 UTC cron have'
+      + ' failed to produce one. Check the repository Actions tab, and this'
+      + ' script Executions log. https://elibarzvi.github.io/demand-desk/');
+    if (sent) props.setProperty(HEARTBEAT_ALERT_PROP, today);
+    return;
+  }
+
+  // Fresh again, and an alert is outstanding. Worth one line: the thing you were
+  // told about is fixed, and nobody had to go and check by hand.
+  if (alerted) {
+    if (postSlack('RECOVERED: Demand Desk is capturing again. Newest snapshot is '
+      + latest + '.')) props.deleteProperty(HEARTBEAT_ALERT_PROP);
+  }
+}
+
+/**
+ * The newest date the deployed dashboard knows about, or null if it cannot be
+ * read. Takes the maximum rather than the last element: the file happens to be
+ * sorted, but a heartbeat should not be the thing that breaks if that changes.
+ */
+function latestCapturedDate() {
+  var res = UrlFetchApp.fetch(SITE_INDEX_URL, { muteHttpExceptions: true });
+  if (res.getResponseCode() !== 200) {
+    Logger.log('heartbeat: dashboard index HTTP ' + res.getResponseCode());
+    return null;
+  }
+  var dates;
+  try { dates = JSON.parse(res.getContentText()).dates; } catch (e) {
+    Logger.log('heartbeat: dashboard index did not parse: ' + e.message);
+    return null;
+  }
+  if (!dates || !dates.length) { Logger.log('heartbeat: dashboard index has no dates'); return null; }
+  var newest = dates[0];
+  for (var i = 1; i < dates.length; i++) if (dates[i] > newest) newest = dates[i];
+  return newest;
+}
+
+/** Whole days from one yyyy-MM-dd to another, both read as UTC midnight. */
+function daysBetween(fromDate, toDate) {
+  return Math.round((new Date(toDate + 'T00:00:00Z').getTime()
+    - new Date(fromDate + 'T00:00:00Z').getTime()) / 86400000);
+}
+
+/**
+ * Post one line to the project's Slack webhook. Returns whether Slack took it.
+ *
+ * The webhook, not the Slack connector: a connector authenticates as Eli, so
+ * everything it sends arrives as a DM from his own account to himself, which is
+ * exactly what he asked these alerts not to be. An incoming webhook posts under
+ * the app's own name, and it is the same one the capture already uses, so a
+ * heartbeat lands in the same channel as everything else.
+ */
+function postSlack(text) {
+  var hook = PropertiesService.getScriptProperties().getProperty('SLACK_WEBHOOK_URL');
+  if (!hook) { Logger.log('heartbeat: SLACK_WEBHOOK_URL is not set, cannot notify: ' + text); return false; }
+  var res = UrlFetchApp.fetch(hook, {
+    method: 'post', contentType: 'application/json',
+    payload: JSON.stringify({ text: text }), muteHttpExceptions: true
+  });
+  if (res.getResponseCode() === 200) { Logger.log('heartbeat: posted'); return true; }
+  Logger.log('heartbeat: Slack rejected the post: HTTP ' + res.getResponseCode());
+  return false;
+}
+
+/**
+ * Check the heartbeat by hand. Reports what it can see and whether it could
+ * actually tell you, which is worth knowing before the morning it matters.
+ */
+function heartbeatNow() {
+  var latest = latestCapturedDate();
+  var today = Utilities.formatDate(new Date(), 'UTC', 'yyyy-MM-dd');
+  var hook = PropertiesService.getScriptProperties().getProperty('SLACK_WEBHOOK_URL');
+  Logger.log('newest capture on the dashboard: ' + (latest || 'could not read it'));
+  if (latest) Logger.log('that is ' + daysBetween(latest, today) + ' day(s) behind ' + today
+    + '; this alerts above ' + HEARTBEAT_MAX_DAYS_BEHIND);
+  Logger.log(hook ? 'SLACK_WEBHOOK_URL is set, so an alert can be delivered'
+    : 'SLACK_WEBHOOK_URL is NOT set: a stopped capture would be detected and not reported');
 }
 
 /** Check the wiring without waiting an hour. Run this by hand after setup. */

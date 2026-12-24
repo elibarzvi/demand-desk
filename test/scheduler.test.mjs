@@ -15,19 +15,46 @@ const src = fs.readFileSync(SRC, 'utf8');
 
 // Drives `hours` consecutive hourly ticks from 2026-12-15T00:56Z, the minute the
 // live trigger actually lands on. `failAt` makes GitHub reject one dispatch, keyed
-// `YYYY-MM-DDTHH|event-type`. `startDate` seeds the once-a-day marker.
-function run(hours, { failAt = new Set(), startDate = null } = {}) {
-  const store = startDate ? { LAST_CAPTURE_DATE: startDate } : {};
-  const sent = [];
+// `YYYY-MM-DDTHH|event-type`, or the Slack post when it holds 'slack'. `startDate`
+// seeds the once-a-day capture marker and `startAlert` the heartbeat's.
+//
+// The fake dashboard defaults to reporting the clock's own date, so every test
+// that is not about the heartbeat sees a healthy site and stays silent.
+function run(hours, {
+  failAt = new Set(), startDate = null, startAlert = null,
+  siteDates = null, siteStatus = 200, siteBody = null, siteThrow = false,
+  webhook = true
+} = {}) {
+  const store = {};
+  if (startDate) store.LAST_CAPTURE_DATE = startDate;
+  if (startAlert) store.LAST_HEARTBEAT_ALERT = startAlert;
+  const sent = [], posts = [];
   let clock = Date.UTC(2026, 11, 15, 0, 56, 0);
+  const today = () => new Date(clock).toISOString().slice(0, 10);
+  const HOOK = 'https://hooks.slack.test/x';
   const env = {
     PropertiesService: { getScriptProperties: () => ({
-      getProperty: k => (k === 'GITHUB_TOKEN' ? 'tok' : (store[k] ?? null)),
-      setProperty: (k, v) => { store[k] = v; }
+      getProperty: k => {
+        if (k === 'GITHUB_TOKEN') return 'tok';
+        if (k === 'SLACK_WEBHOOK_URL') return webhook ? HOOK : null;
+        return store[k] ?? null;
+      },
+      setProperty: (k, v) => { store[k] = v; },
+      deleteProperty: k => { delete store[k]; }
     })},
     Utilities: { formatDate: d => new Date(d).toISOString().slice(0, 10) },
     Logger: { log: () => {} },
     UrlFetchApp: { fetch: (url, opt) => {
+      if (url === 'https://elibarzvi.github.io/demand-desk/data/index.json') {
+        if (siteThrow) throw new Error('dns');
+        const body = siteBody != null ? siteBody : JSON.stringify({ dates: siteDates ?? [today()] });
+        return { getResponseCode: () => siteStatus, getContentText: () => body };
+      }
+      if (url === HOOK) {
+        const ok = !failAt.has('slack');
+        if (ok) posts.push(JSON.parse(opt.payload).text);
+        return { getResponseCode: () => (ok ? 200 : 500), getContentText: () => 'rejected' };
+      }
       assert.equal(url, 'https://api.github.com/repos/elibarzvi/demand-desk/dispatches');
       const type = JSON.parse(opt.payload).event_type;
       const rejected = failAt.has(`${new Date(clock).toISOString().slice(0, 13)}|${type}`);
@@ -36,7 +63,7 @@ function run(hours, { failAt = new Set(), startDate = null } = {}) {
     }},
     Date: class extends Date { constructor(...a) { super(...(a.length ? a : [clock])); } static now() { return clock; } }
   };
-  const load = new Function(...Object.keys(env), `${src}\n;return { tick, runWatch, captureNow };`);
+  const load = new Function(...Object.keys(env), `${src}\n;return { tick, runWatch, captureNow, heartbeatNow };`);
   const api = load(...Object.values(env));
   for (const h of hours) {
     clock = Date.UTC(2026, 11, 15 + Math.floor(h / 24), h % 24, 56, 0);
@@ -44,7 +71,7 @@ function run(hours, { failAt = new Set(), startDate = null } = {}) {
     // trigger still fires, so a throw must not end the loop.
     try { api.tick(); } catch { /* reported in Executions, not fatal to the schedule */ }
   }
-  return { sent, store, api };
+  return { sent, posts, store, api };
 }
 
 const of = (sent, type) => sent.filter(s => s.type === type);
@@ -120,5 +147,117 @@ const of = (sent, type) => sent.filter(s => s.type === type);
     'and claims the day, so the hourly tick does not capture again');
 }
 
+// ---- heartbeat -------------------------------------------------------------
+// The only check in this project that can notice the project has stopped. Its
+// failure mode is silence, so every branch is pinned here rather than trusted.
+
+// A healthy dashboard says nothing, which is the state it is in almost every day.
+{
+  assert.deepEqual(run([...Array(24).keys()]).posts, [],
+    'a dashboard captured up to today must never post');
+}
+
+// One day behind is normal for the first nine hours of any day: the dispatch has
+// not happened yet. Alerting here would fire every single morning.
+{
+  assert.deepEqual(run([0, 4, 7], { siteDates: ['2026-12-14'] }).posts, [],
+    'one day behind is the normal overnight state, not a fault');
+}
+
+// Two days behind is not normal at any hour. Exactly one alert, carrying both
+// dates and the gap, because a heartbeat with no numbers in it cannot be acted on.
+{
+  const { posts, store } = run([0], { siteDates: ['2026-12-13'] });
+  assert.equal(posts.length, 1, `two days behind should alert once, got ${posts.length}`);
+  assert.match(posts[0], /NOT CAPTURING/, 'the alert should say what is wrong up front');
+  assert.match(posts[0], /2026-12-13/, 'and name the newest snapshot it can see');
+  assert.match(posts[0], /2026-12-15/, 'and name the date it compared against');
+  assert.match(posts[0], /2 days behind/, 'and state the gap');
+  assert.equal(store.LAST_HEARTBEAT_ALERT, '2026-12-15', 'and record the day it alerted');
+}
+
+// Still broken an hour later: no second alert. Once a morning, not once an hour.
+{
+  assert.equal(run([0, 1, 2, 3], { siteDates: ['2026-12-13'] }).posts.length, 1,
+    'a continuing outage must report once a day, not once an hour');
+}
+
+// Still broken tomorrow: it speaks again. The marker is a date, not a done flag,
+// which is the same mistake the capture gate was written to avoid.
+{
+  assert.equal(run([0, 24], { siteDates: ['2026-12-13'] }).posts.length, 2,
+    'a second day of outage deserves a second alert');
+}
+
+// An unreachable or unreadable dashboard is not evidence that the capture stopped.
+{
+  assert.deepEqual(run([0], { siteDates: ['2026-12-13'], siteStatus: 503 }).posts, [],
+    'a Pages outage must not be reported as a stopped capture');
+  assert.deepEqual(run([0], { siteBody: 'not json' }).posts, [],
+    'an unparseable index must not be reported as a stopped capture');
+  assert.deepEqual(run([0], { siteBody: '{"dates":[]}' }).posts, [],
+    'an empty index must not be reported as a stopped capture');
+}
+
+// A Slack post that fails must not be recorded as an alert that happened, or the
+// outage would be reported to nobody and then suppressed for the rest of the day.
+{
+  const { posts, store } = run([0], { siteDates: ['2026-12-13'], failAt: new Set(['slack']) });
+  assert.deepEqual(posts, [], 'the post was made to fail');
+  assert.equal(store.LAST_HEARTBEAT_ALERT, undefined,
+    'a failed post must leave the day unmarked so the next hour retries');
+}
+
+// No webhook configured: detected, not reported, and still not marked. This is the
+// state a fresh install is in until SLACK_WEBHOOK_URL is added.
+{
+  const { posts, store } = run([0], { siteDates: ['2026-12-13'], webhook: false });
+  assert.deepEqual(posts, [], 'without a webhook there is nothing to post through');
+  assert.equal(store.LAST_HEARTBEAT_ALERT, undefined,
+    'and the day must stay unmarked, so adding the webhook later still alerts');
+}
+
+// Recovery: one line when it comes back, and the marker cleared so the next
+// outage is announced rather than swallowed.
+{
+  const { posts, store } = run([0], { startAlert: '2026-12-14' });
+  assert.equal(posts.length, 1, 'coming back deserves exactly one line');
+  assert.match(posts[0], /^RECOVERED: Demand Desk is capturing again/, 'and should read as a recovery');
+  assert.equal(store.LAST_HEARTBEAT_ALERT, undefined, 'and must clear the outstanding alert');
+}
+
+// No recovery when none was owed: a healthy dashboard with no alert outstanding
+// is the ordinary case and must stay silent.
+{
+  assert.deepEqual(run([0]).posts, [], 'a recovery is only owed after an alert');
+}
+
+// The newest date is the maximum, not the last element. The file happens to be
+// sorted today; the heartbeat should not be what breaks if that ever changes.
+{
+  // The gap between the two readings has to straddle the threshold, or the test
+  // passes whichever way the code picks: 12-12 as the newest is three days behind
+  // and would alert, while the real newest, 12-15, is today.
+  assert.deepEqual(run([0], { siteDates: ['2026-12-15', '2026-12-12'] }).posts, [],
+    'an unsorted index must still be read by its newest date');
+}
+
+// The heartbeat reports on the other two jobs. It must never be why one of them
+// did not run, even when its own fetch throws outright.
+{
+  const { sent } = run([8], { siteThrow: true });
+  assert.equal(of(sent, 'watch-now').length, 1, 'a broken heartbeat must not stop the watch');
+  assert.equal(of(sent, 'capture-now').length, 1, 'nor the capture');
+}
+
+// heartbeatNow is the only way to find out the heartbeat works before the day it
+// is needed, so it has to survive being called by hand.
+{
+  const { api } = run([]);
+  assert.equal(typeof api.heartbeatNow, 'function', 'heartbeatNow must exist to be run by hand');
+  api.heartbeatNow();
+}
+
 console.log('[test] scheduler: capture dispatched once per UTC day, 08:00 floor, retried when rejected, '
-  + 'independent of the watch (12 checks)');
+  + 'independent of the watch; heartbeat alerts once a day above one day behind, stays silent on a '
+  + 'transport failure, and never blocks a dispatch (42 checks)');

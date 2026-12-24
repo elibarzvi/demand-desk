@@ -62,17 +62,57 @@ already existed) and commit another 50k lines of export churn. The 14:17
 slot had still not fired by 16:11. Actions minutes are not the cost on a public
 repository; the repeated scraping of two sites that already make us back off is.
 
-One slot stays because the dispatcher is a single external dependency and this
-repository holds no heartbeat. There are two workflows here and neither checks
-that a capture happened, which it cannot usefully do anyway: a capture is what
-runs `derive` and `notify`, so if captures stop then so do the alerts that would
-report it, and the failure would surface as a dashboard quietly going stale. A
-cron floor makes that case self-correcting instead. 21:17 is the one kept because
+One slot stays because the dispatcher is a single external dependency. Nothing
+inside this repository can report that captures have stopped: a capture is what
+runs `derive` and `notify`, so when captures stop the alerts that would say so
+stop with them, and a cron cannot report that cron is broken. The failure would
+surface only as a dashboard quietly going stale. A cron floor at least makes that
+case self-correcting. 21:17 is the one kept because
 it sits twelve hours from the 08:56 dispatch, so wherever in the day the
 dispatcher stops, the wait for the backstop is bounded rather than landing on top
 of a capture that has just run. A dispatched capture and a late cron firing on
 the same day still means the day is captured twice, which is harmless: the
 snapshot is one file per date, overwritten.
+
+### The heartbeat
+
+The floor keeps captures happening; it does not tell anybody when they stop. That
+needs a check outside GitHub Actions, and since 2026-12-24 the Apps Script timer
+carries one, because it was already the only thing running outside.
+
+Once an hour it reads `data/index.json` from the deployed dashboard and compares
+the newest date there against today. Deliberately the deployed site rather than
+the GitHub API: the question worth asking is whether the thing Eli looks at is
+standing still, and the site answers it one layer further out, catching both a
+capture that stopped and a capture that still runs while the Pages deploy fails.
+It needs no token either, so the heartbeat cannot be taken down by the credential
+whose health it partly exists to report on.
+
+The threshold is more than one day behind, not any staleness. For the first nine
+hours of every UTC day today's snapshot legitimately does not exist yet, because
+the dispatch lands at 08:56, so alerting on "today is missing" would fire every
+morning. Yesterday missing as well has never happened in 143 days.
+
+Three silences are deliberate, and all three are pinned by tests. An unreachable
+or unparseable dashboard says nothing, because a Pages outage is not evidence that
+the capture stopped. The alert is suppressed to one per UTC day, keyed on the date
+it was sent rather than a flag, so a continuing outage reports each morning rather
+than each hour and the stored date doubles as the record that a recovery is still
+owed. And a Slack post that fails leaves the day unmarked, so the next hour retries
+instead of recording an alert nobody received; the same applies when
+`SLACK_WEBHOOK_URL` is missing, which is the state a fresh install is in.
+
+It posts through the project's own webhook, the one the capture already uses, so
+the message arrives under the app's name in the same channel. A Slack connector
+would authenticate as Eli and arrive as a DM from himself, which is what these
+alerts were asked not to be.
+
+`test/scheduler.test.mjs` covers it by loading the Apps Script source and driving
+it an hour at a time against a fake clock, a fake dashboard and a fake webhook.
+Six mutations were run against the heartbeat and all six were caught, including
+one that initially survived: an unsorted index test whose two dates sat on the
+same side of the threshold, so it passed whether the code took the newest date or
+the last one.
 
 ## Sources
 

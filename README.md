@@ -146,13 +146,24 @@ crons were dropped the same day. What they were buying by then was visible in th
 morning's log: the dispatch captured the day at 08:56, and the 08:17 slot arrived at
 09:29 to re-scrape 72 pages of myGemma and 215 of Rebag, taking 13 retries and 85s
 of backoff on Rebag alone, for a snapshot that already existed. One slot stays, at
-21:17 UTC, as the floor. Nothing else here checks
-that a capture happened, since a capture is what raises the alerts, so without a
+21:17 UTC, as the floor, because a capture is what raises the alerts, so without a
 cron a dead dispatcher would be a silent failure rather than a self-correcting one.
 21:17 is the slot kept because it is twelve hours from the dispatch, so the wait for
 the backstop is bounded wherever in the day the dispatcher stops. A day can still be
 captured twice, which is harmless because the snapshot is one file per date and gets
-overwritten.
+overwritten. Over the eight nights to 2026-12-24 the remaining slot fired every
+time, median 3h42m late, which is within a minute of what the three slots averaged
+before the trim.
+
+The floor keeps captures happening but cannot announce that they stopped, so since
+2026-12-24 the same Apps Script timer also carries a heartbeat. Once an hour it
+reads the deployed dashboard's own date index and, if the newest capture is more
+than a day behind, posts one line to the project's Slack webhook. More than a day,
+not any staleness: for the first nine hours of each UTC day today's snapshot does
+not exist yet, so "today is missing" would fire every morning. It stays quiet when
+the dashboard is merely unreachable, alerts at most once a day, and leaves the day
+unmarked if the post fails so the next hour retries. See
+[docs/architecture.md](docs/architecture.md#the-heartbeat).
 
 Both halves run off one trigger and one token. Updating an existing install is a
 paste over the old script: the trigger installed in September calls `runWatch`,
