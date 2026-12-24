@@ -130,6 +130,44 @@ The Fashionphile diff is the closest thing to a transaction feed obtainable
 without private data, and it is why the tool can say how long something takes to
 sell rather than only what it costs.
 
+### What we know about the eBay Browse API
+
+Collected here because it is the one source whose quirks have cost real rework,
+and because some of it was measured elsewhere rather than here.
+
+**A listing can vanish from search while it is still for sale.** This is why an
+eBay departure needs absence on two consecutive runs and then a direct item
+lookup before anything is said, rather than a single check. We reached that by
+rework; the comp tool measured it directly on 2026-12-24, taking 2 listings that
+had dropped out of its overnight search and finding both still for sale on a
+`get_item_by_legacy_id` call. Two of two is a small sample and the conclusion does
+not rest on it, but it points the same way from the other end.
+
+The inverse bites too, and nothing here relies on it: a listing reappearing in
+search is not evidence that it ever left. Two searches a day apart can
+manufacture a departure and a relisting that never happened, which is the reason
+the rule is absence twice AND a confirm, not either one alone.
+
+**Sold prices are not available.** Browse cannot tell a sale from a withdrawal.
+Marketplace Insights carries the real thing and was requested and refused, so
+every eBay departure is reported as no longer listed and never as sold.
+
+**Quota, measured by the comp tool and not by this repository:** 5,000 Browse
+calls a day, read from eBay's own `rate_limit` API on 2026-12-24. Nothing here
+has ever approached that: the daily capture asks for `limit=1` per brand purely
+to read `total` and the floor price, and the watch runs seven queries at
+`limit=100`. Across 143 snapshots to 2026-12-24 the eBay source reported `ok` on
+all 140 that carried it, the other three being 2026-08-04 to 2026-08-06, before the
+source was wired, with no per-brand error ever recorded.
+
+**Unverified, recorded so nobody measures it twice by accident:** offset paging
+is believed to stop working somewhere around 10,000 results. That figure comes
+from the comp tool's recollection of eBay's documentation, not from a
+measurement; its price bands each returned under 3,000 results, so it never
+reached the ceiling it was avoiding. This repository cannot confirm it either way
+because it never passes `offset` at all. If it ever matters, page past it on
+purpose rather than trusting this paragraph.
+
 ## What gets computed
 
 Nine series, each tracked per brand: listings, tracked-segment listings, median
