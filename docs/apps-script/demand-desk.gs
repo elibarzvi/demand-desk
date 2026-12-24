@@ -41,10 +41,15 @@
  *                      github.com/settings/personal-access-tokens/new
  *       SLACK_WEBHOOK_URL   the same incoming webhook the capture already posts
  *                      through, so a heartbeat alert arrives from the app rather
- *                      than from you. Copy it straight from the repository secret
- *                      into Script Properties; it never needs to pass through a
- *                      chat window. Without it the heartbeat can detect a stopped
- *                      capture but has no way to tell you, so it only logs.
+ *                      than from you. Get it from the Slack app that owns it,
+ *                      api.slack.com/apps, under Features, Incoming Webhooks,
+ *                      and copy the URL for the alerts channel. Not from the
+ *                      GitHub secret of the same name: Actions secrets are
+ *                      write-only and cannot be read back, which is the point of
+ *                      them. Paste it into Script Properties directly; it never
+ *                      needs to pass through a chat window. Without it the
+ *                      heartbeat can detect a stopped capture but has no way to
+ *                      tell you, so it only logs.
  *  3. Run installTriggers once and approve the permissions prompt.
  *  4. Check Executions after an hour to confirm it is firing.
  *  5. Run heartbeatNow by hand once. It reports what it can see and whether the
