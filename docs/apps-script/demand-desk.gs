@@ -55,6 +55,10 @@
  *  5. Run heartbeatNow by hand once. It reports what it can see and whether the
  *     webhook is configured, which is the only way to find out before the day you
  *     actually need it.
+ *  6. Run heartbeatTestPost once too. heartbeatNow proves the property is set;
+ *     this proves a message actually arrives, which is the half you cannot see
+ *     from the Executions log. It is clearly labelled as a test and leaves no
+ *     state behind, so it is safe to run whenever you want reassurance.
  *
  * UPDATING AN EXISTING INSTALL
  *  Paste this file over the old one and save. That is the whole change: the
@@ -269,6 +273,36 @@ function postSlack(text) {
   if (res.getResponseCode() === 200) { Logger.log('heartbeat: posted'); return true; }
   Logger.log('heartbeat: Slack rejected the post: HTTP ' + res.getResponseCode());
   return false;
+}
+
+/**
+ * Force one heartbeat message into Slack, to prove the delivery path works.
+ *
+ * Manual only, never called from tick. heartbeatNow tells you whether the webhook
+ * is configured; this tells you whether a message actually arrives, which is not
+ * the same thing and is the half you cannot confirm from the Executions log.
+ *
+ * Carries the real reading rather than dummy text, so one message proves both
+ * halves of the chain at once: that the dashboard could be read, and that Slack
+ * took the post. Marked plainly as a test, because a line about captures having
+ * stopped is alarming to anybody else who sees the channel.
+ *
+ * Deliberately does not touch LAST_HEARTBEAT_ALERT. Writing it would suppress a
+ * genuine alert for the rest of the day, and clearing it would swallow a recovery
+ * that was owed, so a test of the plumbing would quietly disable the thing being
+ * tested.
+ */
+function heartbeatTestPost() {
+  var latest = latestCapturedDate();
+  var today = Utilities.formatDate(new Date(), 'UTC', 'yyyy-MM-dd');
+  var reading = latest
+    ? 'the newest capture is ' + latest + ', ' + daysBetween(latest, today)
+      + ' day(s) behind ' + today + ', and it alerts above ' + HEARTBEAT_MAX_DAYS_BEHIND
+    : 'it could NOT read the dashboard just now, which it treats as unknown rather than as a fault';
+  var ok = postSlack('TEST, no action needed: the Demand Desk heartbeat can reach this channel. Right now '
+    + reading + '.');
+  Logger.log(ok ? 'Posted. Check the channel; if the line is there, the whole path works.'
+    : 'Nothing was posted. Fix what the line above says, then run this again.');
 }
 
 /**

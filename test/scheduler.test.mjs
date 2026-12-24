@@ -63,7 +63,7 @@ function run(hours, {
     }},
     Date: class extends Date { constructor(...a) { super(...(a.length ? a : [clock])); } static now() { return clock; } }
   };
-  const load = new Function(...Object.keys(env), `${src}\n;return { tick, runWatch, captureNow, heartbeatNow };`);
+  const load = new Function(...Object.keys(env), `${src}\n;return { tick, runWatch, captureNow, heartbeatNow, heartbeatTestPost };`);
   const api = load(...Object.values(env));
   for (const h of hours) {
     clock = Date.UTC(2026, 11, 15 + Math.floor(h / 24), h % 24, 56, 0);
@@ -258,6 +258,54 @@ const of = (sent, type) => sent.filter(s => s.type === type);
   api.heartbeatNow();
 }
 
+// heartbeatTestPost proves the half heartbeatNow cannot: that a message actually
+// arrives. It carries the real reading, so one post exercises both the dashboard
+// read and the Slack write.
+{
+  const { api, posts } = run([]);
+  api.heartbeatTestPost();
+  assert.equal(posts.length, 1, 'the test post should send exactly one message');
+  assert.match(posts[0], /^TEST, no action needed/, 'and must read as a test, not as an outage');
+  assert.match(posts[0], /2026-12-15/, 'and carry the date it actually read');
+  assert.match(posts[0], /0 day\(s\) behind/, 'and the gap it computed from it');
+}
+
+// The test post must not write the alert marker. Doing so would suppress a real
+// alert for the rest of the day: a test of the plumbing disabling the plumbing.
+{
+  const { api, store } = run([]);
+  api.heartbeatTestPost();
+  assert.equal(store.LAST_HEARTBEAT_ALERT, undefined,
+    'a test post must not claim the day as alerted');
+}
+
+// Nor clear one that is outstanding, which would swallow the recovery that was
+// owed and leave the outage unreported as resolved.
+{
+  const { api, store, posts } = run([], { startAlert: '2026-12-14' });
+  api.heartbeatTestPost();
+  assert.equal(store.LAST_HEARTBEAT_ALERT, '2026-12-14',
+    'a test post must leave an outstanding alert alone');
+  assert.equal(posts.length, 1, 'and send only its own message, not a recovery');
+}
+
+// An unreadable dashboard still posts, and says so. The point of the test is the
+// delivery path, which is worth confirming even when the read half is down.
+{
+  const { api, posts } = run([], { siteStatus: 503 });
+  api.heartbeatTestPost();
+  assert.equal(posts.length, 1, 'the delivery path is still worth testing');
+  assert.match(posts[0], /could NOT read the dashboard/, 'and the message should admit it');
+}
+
+// No webhook: nothing is posted and nothing throws, so the function is safe to
+// run as the first thing after setup, which is exactly when it will be run.
+{
+  const { api, posts } = run([], { webhook: false });
+  api.heartbeatTestPost();
+  assert.deepEqual(posts, [], 'without a webhook there is nothing to post through');
+}
+
 console.log('[test] scheduler: capture dispatched once per UTC day, 08:00 floor, retried when rejected, '
   + 'independent of the watch; heartbeat alerts once a day above one day behind, stays silent on a '
-  + 'transport failure, and never blocks a dispatch (42 checks)');
+  + 'transport failure, and never blocks a dispatch, and a forced test post never touches the alert marker (52 checks)');

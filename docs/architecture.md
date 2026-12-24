@@ -107,12 +107,24 @@ the message arrives under the app's name in the same channel. A Slack connector
 would authenticate as Eli and arrive as a DM from himself, which is what these
 alerts were asked not to be.
 
+Two manual functions exist because the two halves fail separately.
+`heartbeatNow()` reports what the dashboard says and whether `SLACK_WEBHOOK_URL`
+is set, all to the Executions log, sending nothing. `heartbeatTestPost()` forces
+one message into Slack carrying that same reading, which is the only way to
+confirm delivery actually works without waiting for a real outage. It is labelled
+as a test in the message itself, and it deliberately leaves `LAST_HEARTBEAT_ALERT`
+untouched in both directions: writing it would suppress a genuine alert for the
+rest of the day and clearing it would swallow a recovery that was owed, so a test
+of the plumbing would quietly disable the plumbing.
+
 `test/scheduler.test.mjs` covers it by loading the Apps Script source and driving
 it an hour at a time against a fake clock, a fake dashboard and a fake webhook.
 Six mutations were run against the heartbeat and all six were caught, including
 one that initially survived: an unsorted index test whose two dates sat on the
 same side of the threshold, so it passed whether the code took the newest date or
-the last one.
+the last one. Four more were run against the test post, covering both directions
+of the marker it must not write, a message that reads as a real outage, and
+giving up when the dashboard cannot be read. All four were caught.
 
 ## Sources
 
