@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-12-26T01:16:54.891Z",
+  "generatedAt": "2026-12-26T09:02:55.195Z",
   "date": "2026-12-26",
-  "count": 33,
+  "count": 30,
   "alerts": [
     {
       "date": "2026-12-26",
@@ -9,12 +9,12 @@
       "severity": "high",
       "series": "trends.interest",
       "metric": "Google Trends relative interest",
-      "brand": "Louis Vuitton",
-      "value": 1.9894,
-      "z": 4.96,
-      "baseline": 1.75,
-      "changePct": 13.92,
-      "message": "Louis Vuitton Google Trends relative interest at 1.9894 is +13.92% vs its 31-day normal of 1.75 (z=4.96)."
+      "brand": "Cartier",
+      "value": 1.1094,
+      "z": 5.69,
+      "baseline": 0.9,
+      "changePct": 23.28,
+      "message": "Cartier Google Trends relative interest at 1.1094 is +23.28% vs its 31-day normal of 0.9 (z=5.69)."
     },
     {
       "date": "2026-12-26",
@@ -22,12 +22,25 @@
       "severity": "high",
       "series": "trends.interest",
       "metric": "Google Trends relative interest",
-      "brand": "Cartier",
-      "value": 1.0953,
-      "z": 4.84,
-      "baseline": 0.91,
-      "changePct": 20.55,
-      "message": "Cartier Google Trends relative interest at 1.0953 is +20.55% vs its 31-day normal of 0.91 (z=4.84)."
+      "brand": "Louis Vuitton",
+      "value": 1.9794,
+      "z": 3.83,
+      "baseline": 1.74,
+      "changePct": 13.55,
+      "message": "Louis Vuitton Google Trends relative interest at 1.9794 is +13.55% vs its 31-day normal of 1.74 (z=3.83)."
+    },
+    {
+      "date": "2026-12-26",
+      "type": "breakout",
+      "severity": "high",
+      "series": "trends.interest",
+      "metric": "Google Trends relative interest",
+      "brand": "Celine",
+      "value": 0.3154,
+      "z": -3.83,
+      "baseline": 0.43,
+      "changePct": -26.37,
+      "message": "Celine Google Trends relative interest at 0.3154 is -26.37% vs its 31-day normal of 0.43 (z=-3.83)."
     },
     {
       "date": "2026-12-26",
@@ -36,24 +49,11 @@
       "series": "fp.listings",
       "metric": "Fashionphile listings (tracked segment)",
       "brand": "Cartier",
-      "value": 385,
-      "z": 3.49,
+      "value": 389,
+      "z": 3.65,
       "baseline": 297,
-      "changePct": 29.63,
-      "message": "Cartier Fashionphile listings (tracked segment) at 385 is +29.63% vs its 122-day normal of 297 (z=3.49)."
-    },
-    {
-      "date": "2026-12-26",
-      "type": "breakout",
-      "severity": "high",
-      "series": "trends.interest",
-      "metric": "Google Trends relative interest",
-      "brand": "Goyard",
-      "value": 0.3353,
-      "z": 3.23,
-      "baseline": 0.27,
-      "changePct": 24.97,
-      "message": "Goyard Google Trends relative interest at 0.3353 is +24.97% vs its 31-day normal of 0.27 (z=3.23)."
+      "changePct": 30.98,
+      "message": "Cartier Fashionphile listings (tracked segment) at 389 is +30.98% vs its 122-day normal of 297 (z=3.65)."
     },
     {
       "date": "2026-12-26",
@@ -62,11 +62,11 @@
       "series": "fp.listingsAll",
       "metric": "Fashionphile listings (all categories)",
       "brand": "Cartier",
-      "value": 449,
-      "z": 3.15,
+      "value": 454,
+      "z": 3.34,
       "baseline": 362.5,
-      "changePct": 23.86,
-      "message": "Cartier Fashionphile listings (all categories) at 449 is +23.86% vs its 145-day normal of 362.5 (z=3.15)."
+      "changePct": 25.24,
+      "message": "Cartier Fashionphile listings (all categories) at 454 is +25.24% vs its 145-day normal of 362.5 (z=3.34)."
     },
     {
       "date": "2026-12-26",
@@ -75,24 +75,11 @@
       "series": "ebay.listings",
       "metric": "eBay active listings",
       "brand": "Hermès",
-      "value": 307969,
-      "z": 3.14,
+      "value": 307689,
+      "z": 3.09,
       "baseline": 289792.5,
-      "changePct": 6.27,
-      "message": "Hermès eBay active listings at 307969 is +6.27% vs its 142-day normal of 289792.5 (z=3.14)."
-    },
-    {
-      "date": "2026-12-26",
-      "type": "breakout",
-      "severity": "high",
-      "series": "ebay.listings",
-      "metric": "eBay active listings",
-      "brand": "Louis Vuitton",
-      "value": 630291,
-      "z": -3.06,
-      "baseline": 671416,
-      "changePct": -6.13,
-      "message": "Louis Vuitton eBay active listings at 630291 is -6.13% vs its 142-day normal of 671416 (z=-3.06)."
+      "changePct": 6.18,
+      "message": "Hermès eBay active listings at 307689 is +6.18% vs its 142-day normal of 289792.5 (z=3.09)."
     },
     {
       "date": "2026-12-26",
@@ -111,14 +98,14 @@
       "date": "2026-12-26",
       "type": "breakout",
       "severity": "high",
-      "series": "fp.daysToSell",
-      "metric": "Median days to sell",
-      "brand": "Chanel",
-      "value": 81,
-      "z": 3.04,
-      "baseline": 45,
-      "changePct": 80,
-      "message": "Chanel Median days to sell at 81 is +80% vs its 121-day normal of 45 (z=3.04)."
+      "series": "ebay.listings",
+      "metric": "eBay active listings",
+      "brand": "Louis Vuitton",
+      "value": 631198,
+      "z": -3,
+      "baseline": 671416,
+      "changePct": -5.99,
+      "message": "Louis Vuitton eBay active listings at 631198 is -5.99% vs its 142-day normal of 671416 (z=-3)."
     },
     {
       "date": "2026-12-26",
@@ -137,24 +124,11 @@
       "series": "ebay.listings",
       "metric": "eBay active listings",
       "brand": "Goyard",
-      "value": 9973,
-      "z": 2.8,
+      "value": 9965,
+      "z": 2.75,
       "baseline": 9445,
-      "changePct": 5.59,
-      "message": "Goyard eBay active listings at 9973 is +5.59% vs its 142-day normal of 9445 (z=2.8)."
-    },
-    {
-      "date": "2026-12-26",
-      "type": "breakout",
-      "severity": "medium",
-      "series": "trends.interest",
-      "metric": "Google Trends relative interest",
-      "brand": "Celine",
-      "value": 0.3286,
-      "z": -2.45,
-      "baseline": 0.42,
-      "changePct": -20.98,
-      "message": "Celine Google Trends relative interest at 0.3286 is -20.98% vs its 31-day normal of 0.42 (z=-2.45)."
+      "changePct": 5.51,
+      "message": "Goyard eBay active listings at 9965 is +5.51% vs its 142-day normal of 9445 (z=2.75)."
     },
     {
       "date": "2026-12-26",
@@ -162,25 +136,12 @@
       "severity": "medium",
       "series": "fp.daysToSell",
       "metric": "Median days to sell",
-      "brand": "Dior",
-      "value": 80,
-      "z": 2.44,
-      "baseline": 33,
-      "changePct": 142.42,
-      "message": "Dior Median days to sell at 80 is +142.42% vs its 121-day normal of 33 (z=2.44)."
-    },
-    {
-      "date": "2026-12-26",
-      "type": "breakout",
-      "severity": "medium",
-      "series": "trends.interest",
-      "metric": "Google Trends relative interest",
-      "brand": "Prada",
-      "value": 1.1512,
-      "z": -2.24,
-      "baseline": 1.23,
-      "changePct": -6.05,
-      "message": "Prada Google Trends relative interest at 1.1512 is -6.05% vs its 31-day normal of 1.23 (z=-2.24)."
+      "brand": "Chanel",
+      "value": 70,
+      "z": 2.11,
+      "baseline": 45,
+      "changePct": 55.56,
+      "message": "Chanel Median days to sell at 70 is +55.56% vs its 121-day normal of 45 (z=2.11)."
     },
     {
       "date": "2026-12-26",
@@ -188,25 +149,12 @@
       "severity": "medium",
       "series": "fp.daysToSell",
       "metric": "Median days to sell",
-      "brand": "Goyard",
-      "value": 109,
-      "z": 2.12,
-      "baseline": 44.5,
-      "changePct": 144.94,
-      "message": "Goyard Median days to sell at 109 is +144.94% vs its 121-day normal of 44.5 (z=2.12)."
-    },
-    {
-      "date": "2026-12-26",
-      "type": "breakout",
-      "severity": "medium",
-      "series": "fp.daysToSell",
-      "metric": "Median days to sell",
-      "brand": "Hermès",
-      "value": 63,
-      "z": 2.07,
-      "baseline": 40,
-      "changePct": 57.5,
-      "message": "Hermès Median days to sell at 63 is +57.5% vs its 121-day normal of 40 (z=2.07)."
+      "brand": "Bottega Veneta",
+      "value": 66,
+      "z": 2,
+      "baseline": 26,
+      "changePct": 153.85,
+      "message": "Bottega Veneta Median days to sell at 66 is +153.85% vs its 108-day normal of 26 (z=2)."
     },
     {
       "date": "2026-12-26",
@@ -245,9 +193,9 @@
       "series": "fp.turnover",
       "metric": "Daily sell-through %",
       "brand": "Goyard",
-      "value": 4.2,
-      "wowPct": 90.05,
-      "message": "Goyard Daily sell-through % moved +90.05% in 7 days to 4.2."
+      "value": 5.21,
+      "wowPct": 135.75,
+      "message": "Goyard Daily sell-through % moved +135.75% in 7 days to 5.21."
     },
     {
       "date": "2026-12-26",
@@ -256,9 +204,9 @@
       "series": "fp.turnover",
       "metric": "Daily sell-through %",
       "brand": "The Row",
-      "value": 2.13,
-      "wowPct": -42.59,
-      "message": "The Row Daily sell-through % moved -42.59% in 7 days to 2.13."
+      "value": 2.16,
+      "wowPct": -41.78,
+      "message": "The Row Daily sell-through % moved -41.78% in 7 days to 2.16."
     },
     {
       "date": "2026-12-26",
@@ -267,9 +215,9 @@
       "series": "fp.turnover",
       "metric": "Daily sell-through %",
       "brand": "Cartier",
-      "value": 2.26,
-      "wowPct": -56.62,
-      "message": "Cartier Daily sell-through % moved -56.62% in 7 days to 2.26."
+      "value": 1.53,
+      "wowPct": -70.63,
+      "message": "Cartier Daily sell-through % moved -70.63% in 7 days to 1.53."
     },
     {
       "date": "2026-12-26",
@@ -278,9 +226,9 @@
       "series": "fp.turnover",
       "metric": "Daily sell-through %",
       "brand": "Prada",
-      "value": 1.57,
-      "wowPct": -55.4,
-      "message": "Prada Daily sell-through % moved -55.4% in 7 days to 1.57."
+      "value": 2.12,
+      "wowPct": -39.77,
+      "message": "Prada Daily sell-through % moved -39.77% in 7 days to 2.12."
     },
     {
       "date": "2026-12-26",
@@ -288,10 +236,43 @@
       "severity": "medium",
       "series": "fp.turnover",
       "metric": "Daily sell-through %",
-      "brand": "Bottega Veneta",
-      "value": 5.05,
-      "wowPct": 35.03,
-      "message": "Bottega Veneta Daily sell-through % moved +35.03% in 7 days to 5.05."
+      "brand": "Celine",
+      "value": 3.26,
+      "wowPct": 30.4,
+      "message": "Celine Daily sell-through % moved +30.4% in 7 days to 3.26."
+    },
+    {
+      "date": "2026-12-26",
+      "type": "weekly-move",
+      "severity": "medium",
+      "series": "fp.daysToSell",
+      "metric": "Median days to sell",
+      "brand": "Hermès",
+      "value": 53,
+      "wowPct": 112,
+      "message": "Hermès Median days to sell moved +112% in 7 days to 53."
+    },
+    {
+      "date": "2026-12-26",
+      "type": "weekly-move",
+      "severity": "medium",
+      "series": "fp.daysToSell",
+      "metric": "Median days to sell",
+      "brand": "Goyard",
+      "value": 29,
+      "wowPct": -43.14,
+      "message": "Goyard Median days to sell moved -43.14% in 7 days to 29."
+    },
+    {
+      "date": "2026-12-26",
+      "type": "weekly-move",
+      "severity": "medium",
+      "series": "fp.daysToSell",
+      "metric": "Median days to sell",
+      "brand": "Dior",
+      "value": 60,
+      "wowPct": 87.5,
+      "message": "Dior Median days to sell moved +87.5% in 7 days to 60."
     },
     {
       "date": "2026-12-26",
@@ -300,9 +281,9 @@
       "series": "fp.daysToSell",
       "metric": "Median days to sell",
       "brand": "The Row",
-      "value": 7,
-      "wowPct": -87.93,
-      "message": "The Row Median days to sell moved -87.93% in 7 days to 7."
+      "value": 10,
+      "wowPct": -82.76,
+      "message": "The Row Median days to sell moved -82.76% in 7 days to 10."
     },
     {
       "date": "2026-12-26",
@@ -322,20 +303,9 @@
       "series": "fp.daysToSell",
       "metric": "Median days to sell",
       "brand": "Prada",
-      "value": 9,
-      "wowPct": -84.48,
-      "message": "Prada Median days to sell moved -84.48% in 7 days to 9."
-    },
-    {
-      "date": "2026-12-26",
-      "type": "weekly-move",
-      "severity": "medium",
-      "series": "fp.daysToSell",
-      "metric": "Median days to sell",
-      "brand": "Bottega Veneta",
-      "value": 47,
-      "wowPct": 176.47,
-      "message": "Bottega Veneta Median days to sell moved +176.47% in 7 days to 47."
+      "value": 23,
+      "wowPct": -60.34,
+      "message": "Prada Median days to sell moved -60.34% in 7 days to 23."
     },
     {
       "date": "2026-12-26",
@@ -344,9 +314,9 @@
       "series": "fp.daysToSell",
       "metric": "Median days to sell",
       "brand": "Celine",
-      "value": 81,
-      "wowPct": 62,
-      "message": "Celine Median days to sell moved +62% in 7 days to 81."
+      "value": 67,
+      "wowPct": 34,
+      "message": "Celine Median days to sell moved +34% in 7 days to 67."
     },
     {
       "date": "2026-12-26",
@@ -355,9 +325,9 @@
       "series": "fp.turnover",
       "metric": "Daily sell-through %",
       "brand": "Hermès",
-      "value": 3.49,
-      "wowPct": -16.11,
-      "message": "Hermès Daily sell-through % moved -16.11% in 7 days to 3.49."
+      "value": 3.07,
+      "wowPct": -26.2,
+      "message": "Hermès Daily sell-through % moved -26.2% in 7 days to 3.07."
     },
     {
       "date": "2026-12-26",
@@ -365,32 +335,21 @@
       "severity": "low",
       "series": "fp.turnover",
       "metric": "Daily sell-through %",
-      "brand": "Chanel",
-      "value": 4.33,
-      "wowPct": 18.96,
-      "message": "Chanel Daily sell-through % moved +18.96% in 7 days to 4.33."
+      "brand": "Louis Vuitton",
+      "value": 3.03,
+      "wowPct": -17.66,
+      "message": "Louis Vuitton Daily sell-through % moved -17.66% in 7 days to 3.03."
     },
     {
       "date": "2026-12-26",
       "type": "weekly-move",
       "severity": "low",
-      "series": "fp.turnover",
-      "metric": "Daily sell-through %",
-      "brand": "Dior",
-      "value": 3.59,
-      "wowPct": 17.32,
-      "message": "Dior Daily sell-through % moved +17.32% in 7 days to 3.59."
-    },
-    {
-      "date": "2026-12-26",
-      "type": "weekly-move",
-      "severity": "low",
-      "series": "fp.turnover",
-      "metric": "Daily sell-through %",
-      "brand": "Celine",
-      "value": 3.12,
-      "wowPct": 24.8,
-      "message": "Celine Daily sell-through % moved +24.8% in 7 days to 3.12."
+      "series": "trends.interest",
+      "metric": "Google Trends relative interest",
+      "brand": "Goyard",
+      "value": 0.3045,
+      "wowPct": 15.21,
+      "message": "Goyard Google Trends relative interest moved +15.21% in 7 days to 0.3045."
     }
   ]
 }
